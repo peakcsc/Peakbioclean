@@ -209,6 +209,42 @@ ul { list-style: none; }
     linear-gradient(0deg, rgba(11,38,66,0.85) 0%, rgba(11,38,66,0.15) 45%, rgba(25,101,177,0.20) 100%);
 }
 .hero-inner { position: relative; z-index: 2; max-width: 660px; }
+.hero-grid { position: relative; z-index: 2; display: flex; align-items: flex-start; justify-content: space-between; gap: 2.5rem; flex-wrap: wrap; }
+.hero-grid .hero-inner { flex: 1 1 480px; }
+.hero-quote-card { flex: 0 1 380px; min-width: 320px; background: rgba(11,38,66,0.55); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.18); border-radius: var(--radius); padding: 1.75rem; box-shadow: var(--shadow-lg); }
+.quote-title { color: #fff; font-size: 1.3rem; margin-bottom: 0.9rem; }
+.quote-chip-label { color: #cfe0f4; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin: 0.9rem 0 0.5rem; }
+.quote-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.quote-chip { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.3); border-radius: 50px; padding: 0.45rem 0.9rem; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+.quote-chip:hover { background: rgba(255,255,255,0.22); }
+.quote-chip.is-selected { background: var(--red); border-color: var(--red); color: #fff; }
+.quote-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.1rem; }
+.quote-row input { flex: 1 1 150px; }
+.quote-form input[type="text"], .quote-form input[type="tel"] { width: 100%; padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.95); color: var(--ink); font-family: var(--font); font-size: 0.95rem; }
+.quote-submit { width: 100%; margin-top: 1.1rem; }
+.quote-note { color: #cfe0f4; font-size: 0.78rem; text-align: center; margin-top: 0.7rem; }
+.quote-success { background: rgba(11,38,66,0.55); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.18); border-radius: var(--radius); padding: 2.5rem 1.75rem; text-align: center; flex: 0 1 380px; min-width: 320px; }
+.qs-check { width: 56px; height: 56px; border-radius: 50%; background: var(--red); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
+.quote-success h3 { color: #fff; margin-bottom: 0.5rem; }
+.quote-success p { color: #eef4fc; }
+.quote-success a { color: #fff; text-decoration: underline; font-weight: 700; }
+/* Light variant: used when the quote widget sits on a white section (e.g. #contact) */
+.quote-widget--light { background: #fff; }
+.quote-widget--light .quote-title { color: var(--ink); }
+.quote-widget--light .quote-chip-label { color: var(--gray); }
+.quote-widget--light .quote-chip { background: var(--blue-light); color: var(--blue); border: 1px solid transparent; }
+.quote-widget--light .quote-chip:hover { background: var(--blue); color: #fff; }
+.quote-widget--light .quote-chip.is-selected { background: var(--red); color: #fff; }
+.quote-widget--light .quote-form input[type="text"], .quote-widget--light .quote-form input[type="tel"] { border: 1px solid var(--border); }
+.quote-widget--light .quote-note { color: var(--gray); }
+.quote-widget--light .quote-success { background: var(--gray-light); backdrop-filter: none; border: 1px solid var(--border); }
+.quote-widget--light .quote-success h3 { color: var(--ink); }
+.quote-widget--light .quote-success p { color: var(--text); }
+.quote-widget--light .quote-success a { color: var(--blue); }
+@media (max-width: 900px) {
+  .hero-grid { flex-direction: column; }
+  .hero-quote-card, .quote-success { flex-basis: auto; width: 100%; }
+}
 .hero .eyebrow { color: #cfe0f4; }
 .hero h1 { font-size: 3.15rem; font-weight: 800; line-height: 1.08; text-transform: capitalize; margin-bottom: 1rem; text-shadow: 0 2px 18px rgba(0,0,0,0.35); }
 .hero p.lead { font-size: 1.2rem; margin-bottom: 2rem; color: #eef4fc; text-shadow: 0 1px 10px rgba(0,0,0,0.3); max-width: 540px; }

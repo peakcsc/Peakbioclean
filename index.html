@@ -266,6 +266,42 @@ ul { list-style: none; }
     linear-gradient(0deg, rgba(11,38,66,0.85) 0%, rgba(11,38,66,0.15) 45%, rgba(25,101,177,0.20) 100%);
 }
 .hero-inner { position: relative; z-index: 2; max-width: 660px; }
+.hero-grid { position: relative; z-index: 2; display: flex; align-items: flex-start; justify-content: space-between; gap: 2.5rem; flex-wrap: wrap; }
+.hero-grid .hero-inner { flex: 1 1 480px; }
+.hero-quote-card { flex: 0 1 380px; min-width: 320px; background: rgba(11,38,66,0.55); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.18); border-radius: var(--radius); padding: 1.75rem; box-shadow: var(--shadow-lg); }
+.quote-title { color: #fff; font-size: 1.3rem; margin-bottom: 0.9rem; }
+.quote-chip-label { color: #cfe0f4; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin: 0.9rem 0 0.5rem; }
+.quote-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.quote-chip { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.3); border-radius: 50px; padding: 0.45rem 0.9rem; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+.quote-chip:hover { background: rgba(255,255,255,0.22); }
+.quote-chip.is-selected { background: var(--red); border-color: var(--red); color: #fff; }
+.quote-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.1rem; }
+.quote-row input { flex: 1 1 150px; }
+.quote-form input[type="text"], .quote-form input[type="tel"] { width: 100%; padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.95); color: var(--ink); font-family: var(--font); font-size: 0.95rem; }
+.quote-submit { width: 100%; margin-top: 1.1rem; }
+.quote-note { color: #cfe0f4; font-size: 0.78rem; text-align: center; margin-top: 0.7rem; }
+.quote-success { background: rgba(11,38,66,0.55); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.18); border-radius: var(--radius); padding: 2.5rem 1.75rem; text-align: center; flex: 0 1 380px; min-width: 320px; }
+.qs-check { width: 56px; height: 56px; border-radius: 50%; background: var(--red); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
+.quote-success h3 { color: #fff; margin-bottom: 0.5rem; }
+.quote-success p { color: #eef4fc; }
+.quote-success a { color: #fff; text-decoration: underline; font-weight: 700; }
+/* Light variant: used when the quote widget sits on a white section (e.g. #contact) */
+.quote-widget--light { background: #fff; }
+.quote-widget--light .quote-title { color: var(--ink); }
+.quote-widget--light .quote-chip-label { color: var(--gray); }
+.quote-widget--light .quote-chip { background: var(--blue-light); color: var(--blue); border: 1px solid transparent; }
+.quote-widget--light .quote-chip:hover { background: var(--blue); color: #fff; }
+.quote-widget--light .quote-chip.is-selected { background: var(--red); color: #fff; }
+.quote-widget--light .quote-form input[type="text"], .quote-widget--light .quote-form input[type="tel"] { border: 1px solid var(--border); }
+.quote-widget--light .quote-note { color: var(--gray); }
+.quote-widget--light .quote-success { background: var(--gray-light); backdrop-filter: none; border: 1px solid var(--border); }
+.quote-widget--light .quote-success h3 { color: var(--ink); }
+.quote-widget--light .quote-success p { color: var(--text); }
+.quote-widget--light .quote-success a { color: var(--blue); }
+@media (max-width: 900px) {
+  .hero-grid { flex-direction: column; }
+  .hero-quote-card, .quote-success { flex-basis: auto; width: 100%; }
+}
 .hero .eyebrow { color: #cfe0f4; }
 .hero h1 { font-size: 3.15rem; font-weight: 800; line-height: 1.08; text-transform: capitalize; margin-bottom: 1rem; text-shadow: 0 2px 18px rgba(0,0,0,0.35); }
 .hero p.lead { font-size: 1.2rem; margin-bottom: 2rem; color: #eef4fc; text-shadow: 0 1px 10px rgba(0,0,0,0.3); max-width: 540px; }
@@ -506,7 +542,8 @@ ul { list-style: none; }
   <section class="hero">
     <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" poster="assets/photos/hero-bg.webp" aria-hidden="true"></video>
     <div class="hero-overlay"></div>
-    <div class="container hero-inner">
+    <div class="container hero-grid">
+    <div class="hero-inner">
       <p class="eyebrow">Compassionate &amp; Professional</p>
       <h1>Biohazard Cleanup, Hoarding Cleanup, &amp; Trauma Cleanup</h1>
       <p class="lead">Peak Bio-Clean is here to help — 24/7. Discreet, certified, and respectful service when you need it most.</p>
@@ -514,6 +551,46 @@ ul { list-style: none; }
         <a href="tel:+14077580682" class="btn btn-red">Call Now — (407) 758-0682</a>
         <a href="#contact" class="btn btn-outline">Request Cleanup Assistance</a>
       </div>
+    </div>
+    <div class="hero-quote-card quote-widget">
+      <form class="quote-form" data-quote-form data-source="Homepage Hero">
+        <h2 class="quote-title">Request Help Now</h2>
+        <p class="quote-chip-label">What do you need help with?</p>
+        <div class="quote-chips" data-chip-group="service">
+          <button type="button" class="quote-chip" data-value="Crime Scene Cleanup">Crime Scene</button>
+          <button type="button" class="quote-chip" data-value="Unattended Death Cleanup">Unattended Death</button>
+          <button type="button" class="quote-chip" data-value="Suicide Cleanup">Suicide Cleanup</button>
+          <button type="button" class="quote-chip" data-value="Trauma Cleanup">Trauma Cleanup</button>
+          <button type="button" class="quote-chip" data-value="Hoarding Cleanup">Hoarding Cleanup</button>
+          <button type="button" class="quote-chip" data-value="Biohazard Cleanup">Biohazard Cleanup</button>
+          <button type="button" class="quote-chip" data-value="Something Else">Something Else</button>
+        </div>
+        <input type="hidden" name="service" required />
+        <p class="quote-chip-label">Where in Florida?</p>
+        <div class="quote-chips" data-chip-group="area">
+          <button type="button" class="quote-chip" data-value="South Florida">South Florida</button>
+          <button type="button" class="quote-chip" data-value="Southwest Florida">Southwest Florida</button>
+          <button type="button" class="quote-chip" data-value="Tampa Bay">Tampa Bay</button>
+          <button type="button" class="quote-chip" data-value="Central Florida">Central Florida</button>
+          <button type="button" class="quote-chip" data-value="North Florida">North Florida</button>
+          <button type="button" class="quote-chip" data-value="Panhandle">Panhandle</button>
+        </div>
+        <input type="hidden" name="area" required />
+        <div class="quote-row">
+          <input type="text" name="name" required placeholder="Your name" autocomplete="name" />
+          <input type="tel" name="phone" required placeholder="Phone number" autocomplete="tel" inputmode="tel" />
+        </div>
+        <button type="submit" class="btn btn-red quote-submit">Request Help Now</button>
+        <p class="quote-note">Available 24/7. We respond right away.</p>
+      </form>
+      <div class="quote-success" hidden>
+        <div class="qs-check" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3>Thank you — we've got it.</h3>
+        <p>We'll call you shortly. Need us sooner? <a href="tel:+14077580682">(407) 758-0682</a></p>
+      </div>
+    </div>
     </div>
     <a href="#about" class="scroll-cue" aria-label="Scroll down"><span></span></a>
   </section>
@@ -716,42 +793,45 @@ ul { list-style: none; }
           <li>Fully Licensed, Insured &amp; Bondable</li>
         </ul>
       </div>
-      <form class="lead-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you">
-        <input type="hidden" name="form-name" value="contact" />
-        <p style="display:none;"><input name="bot-field" /></p>
-        <div class="form-row">
-          <div class="form-group"><label for="name">Full Name *</label><input id="name" name="name" required placeholder="Jane Doe" /></div>
-          <div class="form-group"><label for="phone">Phone *</label><input id="phone" name="phone" type="tel" required placeholder="(407) 555-0000" /></div>
-        </div>
-        <div class="form-row">
-          <div class="form-group"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@email.com" /></div>
-          <div class="form-group">
-            <label for="service">Service Needed</label>
-            <select id="service" name="service">
-              <option value="">Select a service…</option>
-              <option>Crime Scene Cleanup</option>
-              <option>Trauma Cleanup</option>
-              <option>Unattended Death Cleanup</option>
-              <option>Suicide Cleanup</option>
-              <option>Hoarding Cleanup</option>
-              <option>Biohazard Waste Disposal</option>
-              <option>Other / Not Sure</option>
-            </select>
+      <div class="quote-widget quote-widget--light lead-form">
+        <form class="quote-form" data-quote-form data-source="Contact Section">
+          <h2 class="quote-title">Request Help Now</h2>
+          <p class="quote-chip-label">What do you need help with?</p>
+          <div class="quote-chips" data-chip-group="service">
+            <button type="button" class="quote-chip" data-value="Crime Scene Cleanup">Crime Scene</button>
+            <button type="button" class="quote-chip" data-value="Unattended Death Cleanup">Unattended Death</button>
+            <button type="button" class="quote-chip" data-value="Suicide Cleanup">Suicide Cleanup</button>
+            <button type="button" class="quote-chip" data-value="Trauma Cleanup">Trauma Cleanup</button>
+            <button type="button" class="quote-chip" data-value="Hoarding Cleanup">Hoarding Cleanup</button>
+            <button type="button" class="quote-chip" data-value="Biohazard Cleanup">Biohazard Cleanup</button>
+            <button type="button" class="quote-chip" data-value="Something Else">Something Else</button>
           </div>
+          <input type="hidden" name="service" required />
+          <p class="quote-chip-label">Where in Florida?</p>
+          <div class="quote-chips" data-chip-group="area">
+            <button type="button" class="quote-chip" data-value="South Florida">South Florida</button>
+            <button type="button" class="quote-chip" data-value="Southwest Florida">Southwest Florida</button>
+            <button type="button" class="quote-chip" data-value="Tampa Bay">Tampa Bay</button>
+            <button type="button" class="quote-chip" data-value="Central Florida">Central Florida</button>
+            <button type="button" class="quote-chip" data-value="North Florida">North Florida</button>
+            <button type="button" class="quote-chip" data-value="Panhandle">Panhandle</button>
+          </div>
+          <input type="hidden" name="area" required />
+          <div class="quote-row">
+            <input type="text" name="name" required placeholder="Your name" autocomplete="name" />
+            <input type="tel" name="phone" required placeholder="Phone number" autocomplete="tel" inputmode="tel" />
+          </div>
+          <button type="submit" class="btn btn-red quote-submit">Request Help Now</button>
+          <p class="quote-note">Your information is always kept private. We typically respond within minutes.</p>
+        </form>
+        <div class="quote-success" hidden>
+          <div class="qs-check" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h3>Thank you — we've got it.</h3>
+          <p>We'll call you shortly. Need us sooner? <a href="tel:+14077580682">(407) 758-0682</a></p>
         </div>
-        <div class="form-group full"><label for="address">Service Address</label><input id="address" name="address" placeholder="Street address" /></div>
-        <div class="form-row">
-          <div class="form-group"><label for="city">City</label><input id="city" name="city" placeholder="City" /></div>
-          <div class="form-group"><label for="state">State</label><input id="state" name="state" placeholder="State" value="FL" /></div>
-        </div>
-        <div class="form-row">
-          <div class="form-group"><label for="zip">ZIP Code</label><input id="zip" name="zip" placeholder="ZIP code" /></div>
-          <div class="form-group"><label for="county">County</label><input id="county" name="county" placeholder="County" /></div>
-        </div>
-        <div class="form-group full"><label for="message">How Can We Help?</label><textarea id="message" name="message" rows="4" placeholder="Briefly describe the situation. Everything is kept confidential."></textarea></div>
-        <button type="submit" class="btn btn-red btn-full">Request Confidential Assessment</button>
-        <p class="form-note">Your information is always kept private. We typically respond within minutes.</p>
-      </form>
+      </div>
     </div>
   </section>
 
@@ -934,6 +1014,50 @@ Array.prototype.forEach.call(document.querySelectorAll('.has-dropdown'), functio
 
 // Year in footer
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// Quote widget: single-select chip groups, works for any number of instances on the page
+document.querySelectorAll('.quote-chips').forEach(function (group) {
+  var form = group.closest('form');
+  var hidden = form && form.querySelector('input[name="' + group.dataset.chipGroup + '"]');
+  if (!hidden) return;
+  var chips = group.querySelectorAll('.quote-chip');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.classList.remove('is-selected'); c.setAttribute('aria-pressed', 'false'); });
+      chip.classList.add('is-selected');
+      chip.setAttribute('aria-pressed', 'true');
+      hidden.value = chip.dataset.value;
+    });
+  });
+});
+
+document.querySelectorAll('[data-quote-form]').forEach(function (form) {
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var service = form.querySelector('input[name="service"]').value;
+    var area = form.querySelector('input[name="area"]').value;
+    if (!service) { alert('Please choose what you need help with.'); return; }
+    if (!area) { alert('Please choose your area of Florida.'); return; }
+    var name = form.querySelector('input[name="name"]').value;
+    var phone = form.querySelector('input[name="phone"]').value;
+    var btn = form.querySelector('.quote-submit');
+    var originalText = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Sending…';
+    fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ name: name, phone: phone, service: service, area: area, source: form.dataset.source || 'website' })
+    }).then(function (res) {
+      if (!res.ok) throw new Error('request failed');
+      form.hidden = true;
+      var success = form.parentElement.querySelector('.quote-success');
+      if (success) success.hidden = false;
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = originalText;
+      alert("Something went wrong sending your request. Please call (407) 758-0682 directly — we're available 24/7.");
+    });
+  });
+});
 
 // Load hero video only on desktop / fast connections (keeps mobile fast)
 (function () {
