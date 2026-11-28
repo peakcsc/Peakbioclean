@@ -103,6 +103,8 @@ const EXTRA_CSS = `
 .quick-facts li { color: #eaf1fb; font-size: 0.92rem; margin-bottom: 0.4rem; }
 .quick-facts li strong { color: #fff; }
 .quick-facts a { color: #fff; text-decoration: underline; }
+.yt-short { position: relative; width: 100%; max-width: 320px; aspect-ratio: 9/16; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); margin: 1rem 0 0.5rem; background: #000; }
+.yt-short iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
 `;
 
 function breadcrumbJsonLd(crumbs) {
@@ -277,6 +279,12 @@ function addSitemap(urlPath, priority, lastmod) {
   sitemapUrls.push({ loc: DOMAIN + urlPath, priority: priority || '0.7', changefreq: 'monthly', lastmod });
 }
 
+// YouTube Shorts tied to a specific service page (slug -> YouTube video ID)
+const VIDEOS = {
+  'hoarding-cleanup': 'n00LklTgoEE',
+  'rodent-waste-removal': 'Sf78qeJIEvY'
+};
+
 // ============================= SERVICE PAGES =============================
 SERVICES.forEach(([name, slug]) => {
   const d = SVC[slug];
@@ -284,6 +292,12 @@ SERVICES.forEach(([name, slug]) => {
   const title = `${d.title} in Florida | 24/7 Peak Bio-Clean`;
   const description = `${d.sub} Available 24/7 across all of Florida. Licensed, insured, and discreet. Call ${PHONE_DISPLAY} for immediate help.`;
   const canonical = `${DOMAIN}/${slug}/`;
+  const videoId = VIDEOS[slug];
+  const videoHtml = videoId ? `
+      <h2 style="margin-top:2rem;">Watch: ${esc(d.title)}</h2>
+      <div class="yt-short">
+        <iframe src="https://www.youtube.com/embed/${videoId}" title="${esc(d.title)} — Peak Bio-Clean" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+      </div>` : '';
   const serviceLd = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -330,7 +344,7 @@ SERVICES.forEach(([name, slug]) => {
 <section class="section">
   <div class="container sub-grid">
     <div>
-      ${d.intros.map(p => `<p>${esc(p)}</p>`).join('')}
+      ${d.intros.map(p => `<p>${esc(p)}</p>`).join('')}${videoHtml}
       <h2 style="margin-top:2rem;">What's Included</h2>
       <ul class="sub-list">${d.incl.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
       <h2>Insurance &amp; Cost</h2>
