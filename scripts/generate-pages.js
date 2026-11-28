@@ -358,6 +358,7 @@ SERVICES.forEach(([name, slug]) => {
       </div>
       <h2>We Also Help With</h2>
       <div class="pill-row">${otherServices}</div>
+      ${CITY_SERVICE_SLUGS.includes(slug) ? `<h2>Available in These Cities</h2><div class="pill-row">${CITIES.map(c => `<a class="svc-pill" href="/${slug}-${c.slug}/">${esc(d.title)} — ${esc(c.name)}</a>`).join('')}</div>` : ''}
     </div>
     <div>
       <div class="side-card">
@@ -529,6 +530,12 @@ COUNTIES.forEach(name => {
         <details class="faq-item"><summary>Are you licensed and insured in ${esc(name)} County?</summary><p>Yes. Peak Bio-Clean is licensed, insured, and bondable in Florida, and our technicians are OSHA trained and EPA compliant.</p></details>
         <details class="faq-item"><summary>Will my insurance cover cleanup in ${esc(name)} County?</summary><p>Most crime scene, trauma, and biohazard cleanup is covered by homeowners, renters, or auto insurance. We document everything and coordinate directly with your provider.</p></details>
       </div>
+      ${(() => {
+        const citiesInCounty = CITIES.filter(c => c.county === name);
+        if (!citiesInCounty.length) return '';
+        const links = citiesInCounty.map(c => `<a class="svc-pill" href="/${CITY_SERVICE_SLUGS[0]}-${c.slug}/">${esc(c.name)}</a>`).join('');
+        return `<h2>Cities We Serve in ${esc(name)} County</h2><div class="pill-row">${links}</div>`;
+      })()}
       <h2>We Also Serve</h2>
       <div class="pill-row">${otherCounties}</div>
     </div>

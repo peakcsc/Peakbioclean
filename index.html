@@ -35,6 +35,11 @@
   <meta name="twitter:description" content="Certified, compassionate 24/7 biohazard and crime scene cleanup across all of Florida. Call (407) 758-0682." />
   <meta name="twitter:image" content="https://www.peakbioclean.com/og-image.png" />
 
+  <!-- Structured Data: WebSite (site name signal, matches og:site_name) -->
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "WebSite", "name": "Peak Bio-Clean", "alternateName": "Peak Bio-Clean — Florida Crime Scene & Biohazard Cleanup", "url": "https://www.peakbioclean.com/" }
+  </script>
+
   <!-- Structured Data: Local Business -->
   <script type="application/ld+json">
   {
@@ -79,6 +84,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" href="assets/photos/hero-bg.webp" as="image" fetchpriority="high" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
 <style>
@@ -498,9 +504,7 @@ ul { list-style: none; }
 
   <!-- ═══ HERO ═══ -->
   <section class="hero">
-    <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
-      <source src="assets/video/hero.mp4" type="video/mp4" />
-    </video>
+    <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" poster="assets/photos/hero-bg.webp" aria-hidden="true"></video>
     <div class="hero-overlay"></div>
     <div class="container hero-inner">
       <p class="eyebrow">Compassionate &amp; Professional</p>
@@ -930,6 +934,23 @@ Array.prototype.forEach.call(document.querySelectorAll('.has-dropdown'), functio
 
 // Year in footer
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// Load hero video only on desktop / fast connections (keeps mobile fast)
+(function () {
+  var v = document.getElementById('heroVideo');
+  if (!v) return;
+  var wide = window.matchMedia('(min-width: 768px)');
+  var slow = navigator.connection && (navigator.connection.saveData ||
+             /2g|slow-2g|3g/.test(navigator.connection.effectiveType || ''));
+  if (wide.matches && !slow) {
+    var s = document.createElement('source');
+    s.src = 'assets/video/hero.mp4';
+    s.type = 'video/mp4';
+    v.appendChild(s);
+    v.setAttribute('autoplay', '');
+    try { v.load(); var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  }
+})();
 
 // Mobile nav toggle
 const hamburger = document.getElementById('hamburger');
