@@ -61,4 +61,21 @@
       });
     });
   }
+
+  // Tap-to-play lite YouTube embed: loads the iframe only after a click
+  Array.prototype.forEach.call(document.querySelectorAll('.yt-short[data-yt-id]'), function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.dataset.ytId;
+      var wrap = document.createElement('div');
+      wrap.className = 'yt-short';
+      var iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1';
+      iframe.title = btn.getAttribute('aria-label') || 'Video';
+      iframe.setAttribute('frameborder', '0');
+      iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      iframe.setAttribute('allowfullscreen', '');
+      wrap.appendChild(iframe);
+      btn.replaceWith(wrap);
+    });
+  });
 })();

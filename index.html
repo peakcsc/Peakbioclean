@@ -437,7 +437,10 @@ ul { list-style: none; }
 .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); margin-top: 3rem; padding: 1.5rem 0; text-align: center; font-size: 0.85rem; color: #8593a3; }
 
 /* ═══ STICKY MOBILE CALL BAR ═══ */
-.mobile-cta { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; background: var(--red); color: #fff; text-align: center; padding: 0.9rem; font-weight: 700; box-shadow: 0 -4px 16px rgba(0,0,0,.2); }
+.mobile-cta-bar { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; box-shadow: 0 -4px 16px rgba(0,0,0,.2); }
+.mobile-cta-bar a { flex: 1; text-align: center; padding: 0.9rem; font-weight: 700; color: #fff; }
+.mobile-cta-bar .mobile-cta-call { background: var(--ink); }
+.mobile-cta-bar .mobile-cta-quote { background: var(--red); }
 
 /* ═══ RESPONSIVE ═══ */
 @media (max-width: 900px) {
@@ -461,7 +464,7 @@ ul { list-style: none; }
   .section-title { font-size: 1.7rem; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .form-row { grid-template-columns: 1fr; }
-  .mobile-cta { display: block; }
+  .mobile-cta-bar { display: flex; }
   body { padding-bottom: 3.5rem; }
 }
 @media (max-width: 520px) {
@@ -908,7 +911,10 @@ ul { list-style: none; }
     </div>
   </footer>
 
-  <a href="tel:+14077580682" class="mobile-cta">Call 24/7 — (407) 758-0682</a>
+  <div class="mobile-cta-bar">
+    <a href="tel:+14077580682" class="mobile-cta-call">Call 24/7</a>
+    <a href="#contact" class="mobile-cta-quote">Get Instant Quote →</a>
+  </div>
 
   
 </div>

@@ -104,8 +104,11 @@ const EXTRA_CSS = `
 .quick-facts li { color: #eaf1fb; font-size: 0.92rem; margin-bottom: 0.4rem; }
 .quick-facts li strong { color: #fff; }
 .quick-facts a { color: #fff; text-decoration: underline; }
-.yt-short { position: relative; width: 100%; max-width: 320px; aspect-ratio: 9/16; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); margin: 1rem 0 0.5rem; background: #000; }
+.yt-short { position: relative; width: 100%; max-width: 320px; aspect-ratio: 9/16; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); margin: 1rem 0 0.5rem; background: #000; cursor: pointer; border: 0; padding: 0; display: block; }
 .yt-short iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+.yt-short img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.yt-short .yt-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.25); }
+.yt-short .yt-play svg { width: 54px; height: 54px; }
 `;
 
 function breadcrumbJsonLd(crumbs) {
@@ -261,7 +264,10 @@ ${bodyHtml}
   </div>
 </footer>
 
-<a href="tel:${PHONE_TEL}" class="mobile-cta">Call 24/7 — ${PHONE_DISPLAY}</a>
+<div class="mobile-cta-bar">
+  <a href="tel:${PHONE_TEL}" class="mobile-cta-call">Call 24/7</a>
+  <a href="/#contact" class="mobile-cta-quote">Get Instant Quote →</a>
+</div>
 <script src="/assets/js/nav.js" defer></script>
 </body>
 </html>
@@ -299,9 +305,10 @@ SERVICES.forEach(([name, slug]) => {
   const videoId = VIDEOS[slug];
   const videoHtml = videoId ? `
       <h2 style="margin-top:2rem;">Watch: ${esc(d.title)}</h2>
-      <div class="yt-short">
-        <iframe src="https://www.youtube.com/embed/${videoId}" title="${esc(d.title)} — Peak Bio-Clean" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
-      </div>` : '';
+      <button type="button" class="yt-short" data-yt-id="${videoId}" aria-label="Play video: ${esc(d.title)}">
+        <img src="https://img.youtube.com/vi/${videoId}/hqdefault.jpg" alt="${esc(d.title)} — Peak Bio-Clean video thumbnail" loading="lazy" />
+        <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="rgba(0,0,0,0.45)"/><path d="M10 8l6 4-6 4V8z" fill="#fff"/></svg></span>
+      </button>` : '';
   const image = IMAGES[slug];
   const imageHtml = image ? `
       <img src="${image.src}" alt="${esc(image.alt)}" style="width:100%;max-width:480px;border-radius:var(--radius);box-shadow:var(--shadow);margin:1rem 0 0.5rem;" />` : '';
