@@ -60,6 +60,19 @@ module.exports = async function handler(req, res) {
       html
     });
 
+    // Also text the owner via Verizon's email-to-SMS gateway (best-effort — don't
+    // fail the lead if the carrier gateway rejects or delays it).
+    try {
+      await transporter.sendMail({
+        from: `Peak Bio-Clean Website <${GMAIL_USER}>`,
+        to: '4077580682@vtext.com',
+        subject: '',
+        text: `New lead: ${service} (${area}). ${name}, ${phone}.`
+      });
+    } catch (smsErr) {
+      console.error('SMS gateway send failed:', smsErr);
+    }
+
     res.statusCode = 200; res.setHeader('content-type', 'application/json'); res.setHeader('cache-control', 'no-store');
     res.end(JSON.stringify({ ok: true }));
   } catch (e) {
