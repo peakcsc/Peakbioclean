@@ -306,20 +306,15 @@ ul { list-style: none; }
 .hero h1 { font-size: 3.15rem; font-weight: 800; line-height: 1.08; text-transform: capitalize; margin-bottom: 1rem; text-shadow: 0 2px 18px rgba(0,0,0,0.35); }
 .hero p.lead { font-size: 1.2rem; margin-bottom: 2rem; color: #eef4fc; text-shadow: 0 1px 10px rgba(0,0,0,0.3); max-width: 540px; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 0.9rem; }
-.hero-spotlight { display: inline-flex; align-items: center; gap: 0.9rem; margin-top: 1.5rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); border-radius: 50px; padding: 0.4rem 1.2rem 0.4rem 0.4rem; max-width: 100%; transition: background 0.15s ease; }
-.hero-spotlight:hover { background: rgba(255,255,255,0.18); }
-.hero-spotlight img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
-.hero-spotlight-eyebrow { display: block; color: #cfe0f4; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
-.hero-spotlight-title { display: block; color: #fff; font-weight: 700; font-size: 0.95rem; }
-.vehicle-widget { display: flex; align-items: center; gap: 2rem; background: #f7f9fc; border: 1px solid #e2e8f0; border-radius: 18px; padding: 1.75rem; margin-top: 2.5rem; flex-wrap: wrap; }
-.vehicle-widget-img { width: 230px; height: 172px; object-fit: cover; border-radius: 14px; flex-shrink: 0; }
-.vehicle-widget-body { flex: 1; min-width: 260px; }
-.vehicle-widget-eyebrow { color: #c0392b; font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 0.3rem; }
-.vehicle-widget-title { margin: 0 0 0.6rem; font-size: 1.4rem; }
-.vehicle-widget-text { margin: 0 0 0.9rem; color: #4a5568; }
-.vehicle-widget-list { margin: 0 0 1.2rem; padding-left: 1.2rem; color: #2d3748; }
-.vehicle-widget-list li { margin-bottom: 0.3rem; }
-@media (max-width: 640px) { .vehicle-widget { flex-direction: column; } .vehicle-widget-img { width: 100%; height: 200px; } }
+.hero-spotlight { display: inline-flex; align-items: center; gap: 1.1rem; margin-top: 1.75rem; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); border-radius: 16px; padding: 0.75rem 1.4rem 0.75rem 0.75rem; max-width: 100%; transition: background 0.15s ease, transform 0.15s ease; }
+.hero-spotlight:hover { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
+.hero-spotlight-thumb { position: relative; width: 84px; height: 84px; border-radius: 12px; overflow: hidden; flex-shrink: 0; }
+.hero-spotlight-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-spotlight-thumb .play-badge { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.25); }
+.hero-spotlight-thumb .play-badge svg { width: 30px; height: 30px; }
+.hero-spotlight-eyebrow { display: block; color: #cfe0f4; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.15rem; }
+.hero-spotlight-title { display: block; color: #fff; font-weight: 800; font-size: 1.15rem; line-height: 1.2; }
+.hero-spotlight-sub { display: block; color: #e2ecf7; font-size: 0.85rem; margin-top: 0.25rem; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; }
 .cta-band .cta-row { justify-content: center; margin-top: 1.25rem; }
 /* Scroll-down cue */
@@ -566,10 +561,14 @@ ul { list-style: none; }
         <a href="#contact" class="btn btn-outline">Request Cleanup Assistance</a>
       </div>
       <a href="/vehicle-cleanup/" class="hero-spotlight">
-        <img src="assets/photos/vehicle-cleaning.webp" alt="Peak Bio-Clean technician cleaning a vehicle interior" />
+        <span class="hero-spotlight-thumb">
+          <img src="assets/photos/vehicle-cleaning.webp" alt="Peak Bio-Clean technician cleaning a vehicle interior" />
+          <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="12" r="11" fill="rgba(0,0,0,0.35)"/><path d="M10 8l6 4-6 4V8z" fill="#fff"/></svg></span>
+        </span>
         <span>
           <span class="hero-spotlight-eyebrow">Now Offering</span>
-          <span class="hero-spotlight-title">Vehicle &amp; Allergen Cleanup →</span>
+          <span class="hero-spotlight-title">Biohazard Vehicle Cleanup</span>
+          <span class="hero-spotlight-sub">See how it works →</span>
         </span>
       </a>
     </div>
@@ -646,23 +645,6 @@ ul { list-style: none; }
       </div>
       <p class="services-note">Most of our services <strong>ARE COVERED</strong> by your insurance. We work directly with your homeowners, renters, or auto insurance — with little to <strong>NO out-of-pocket cost</strong> to you.</p>
       <div class="svc-marquee"><div class="svc-track" id="servicesTrack"></div></div>
-
-      <div class="vehicle-widget">
-        <img src="assets/photos/vehicle-cleaning.webp" alt="Peak Bio-Clean technician cleaning a vehicle interior" class="vehicle-widget-img" loading="lazy" width="400" height="300" />
-        <div class="vehicle-widget-body">
-          <p class="vehicle-widget-eyebrow">Now Offering</p>
-          <h3 class="vehicle-widget-title">Biohazard Vehicle Cleanup</h3>
-          <p class="vehicle-widget-text">Blood, bodily fluids, odor, or other biohazard contamination in a car, truck, or fleet vehicle — we decontaminate the interior and remove the contamination at the source, not just mask it.</p>
-          <ul class="vehicle-widget-list">
-            <li>Biohazard &amp; bodily-fluid decontamination</li>
-            <li>Odor and allergen removal</li>
-            <li>Seats, carpet, and trunk treated</li>
-            <li>Often covered by auto insurance</li>
-          </ul>
-          <a href="/vehicle-cleanup/" class="btn btn-red">Learn About Vehicle Cleanup →</a>
-        </div>
-      </div>
-
       <div class="text-center" style="margin-top:2rem;"><a href="/services/" class="btn btn-red">All Services</a></div>
     </div>
   </section>
