@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Biohazard Cleanup &amp; Hoarding Cleanup in Florida | Peak Bio-Clean</title>
+  <title>Biohazard, Hoarding &amp; Specialty Cleaning in Florida | Peak Bio-Clean</title>
   <meta name="description" content="Peak Bio-Clean provides certified crime scene, trauma, and biohazard cleanup across all of Florida. Available 24/7 — compassionate, discreet, licensed and insured. We work with your insurance. Call (407) 758-0682." />
   <meta name="keywords" content="biohazard cleanup Florida, crime scene cleanup Florida, trauma cleanup Florida, unattended death cleanup, hoarding cleanup, suicide cleanup, blood cleanup, decomposition cleanup, sewage cleanup Florida" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -21,7 +21,7 @@
 
   <!-- Open Graph -->
   <meta property="og:site_name" content="Peak Bio-Clean" />
-  <meta property="og:title" content="Biohazard Cleanup &amp; Hoarding Cleanup in Florida | Peak Bio-Clean" />
+  <meta property="og:title" content="Biohazard, Hoarding &amp; Specialty Cleaning in Florida | Peak Bio-Clean" />
   <meta property="og:description" content="Certified crime scene, trauma, and biohazard cleanup across all of Florida. Available 24/7 — compassionate, discreet, licensed and insured. Call (407) 758-0682." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="en_US" />
@@ -306,9 +306,15 @@ ul { list-style: none; }
 .hero h1 { font-size: 3.15rem; font-weight: 800; line-height: 1.08; text-transform: capitalize; margin-bottom: 1rem; text-shadow: 0 2px 18px rgba(0,0,0,0.35); }
 .hero p.lead { font-size: 1.2rem; margin-bottom: 2rem; color: #eef4fc; text-shadow: 0 1px 10px rgba(0,0,0,0.3); max-width: 540px; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 0.9rem; }
-.hero-vehicle-note { margin-top: 1.1rem; color: #cfe0f4; font-size: 0.95rem; }
-.hero-vehicle-note a { color: #fff; font-weight: 700; text-decoration: underline; }
-.hero-vehicle-note a:hover { color: #cfe0f4; }
+.hero-tiles-label { margin: 1.4rem 0 0.6rem; color: #cfe0f4; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.hero-tiles { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+.hero-tile { display: flex; align-items: center; gap: 0.7rem; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); border-radius: 50px; padding: 0.4rem 1.1rem 0.4rem 0.4rem; cursor: pointer; transition: background 0.15s ease, transform 0.15s ease; font-family: var(--font); }
+.hero-tile:hover { background: rgba(255,255,255,0.22); transform: translateY(-2px); }
+.hero-tile-img { width: 46px; height: 46px; border-radius: 50%; overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.hero-tile-img img { width: 100%; height: 100%; object-fit: cover; }
+.hero-tile-icon { background: rgba(255,255,255,0.18); }
+.hero-tile-icon svg { width: 24px; height: 24px; }
+.hero-tile-label { color: #fff; font-weight: 700; font-size: 0.9rem; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; }
 .cta-band .cta-row { justify-content: center; margin-top: 1.25rem; }
 /* Scroll-down cue */
@@ -548,13 +554,23 @@ ul { list-style: none; }
     <div class="container hero-grid">
     <div class="hero-inner">
       <p class="eyebrow">Compassionate &amp; Professional</p>
-      <h1>Biohazard Cleanup &amp; Hoarding Cleanup</h1>
+      <h1>Biohazard Cleanup, Hoarding Cleanup &amp; Specialty Cleaning</h1>
       <p class="lead">Peak Bio-Clean is here to help — 24/7. Discreet, certified, and respectful service when you need it most.</p>
       <div class="hero-cta">
         <a href="tel:+14077580682" class="btn btn-red">Call Now — (407) 758-0682</a>
         <a href="#contact" class="btn btn-outline">Request Cleanup Assistance</a>
       </div>
-      <p class="hero-vehicle-note">Also offering <a href="/vehicle-cleanup/">BioClean Vehicle Cleanup →</a></p>
+      <p class="hero-tiles-label">Tap a service to get started:</p>
+      <div class="hero-tiles">
+        <button type="button" class="hero-tile" data-select-service="Vehicle Cleanup">
+          <span class="hero-tile-img"><img src="assets/photos/vehicle-cleaning.webp" alt="Vehicle cleanup" loading="lazy" /></span>
+          <span class="hero-tile-label">Vehicle Cleanup</span>
+        </button>
+        <button type="button" class="hero-tile" data-select-service="Rodent Waste Removal">
+          <span class="hero-tile-img hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="13" r="5"/><circle cx="6.5" cy="8.5" r="2"/><path d="M14 14c3.5 0 5.5 2 6.5 4"/></svg></span>
+          <span class="hero-tile-label">Rodent Waste Removal</span>
+        </button>
+      </div>
     </div>
     <div class="hero-quote-card quote-widget">
       <form class="quote-form" data-quote-form data-source="Homepage Hero">
@@ -570,6 +586,7 @@ ul { list-style: none; }
           <button type="button" class="quote-chip" data-value="Vehicle Cleanup">Vehicle Cleanup</button>
           <button type="button" class="quote-chip" data-value="Mold Remediation">Mold Remediation</button>
           <button type="button" class="quote-chip" data-value="Water Damage">Water Damage</button>
+          <button type="button" class="quote-chip" data-value="Rodent Waste Removal">Rodent Waste Removal</button>
           <button type="button" class="quote-chip" data-value="Something Else">Something Else</button>
         </div>
         <input type="hidden" name="service" required />
@@ -814,6 +831,7 @@ ul { list-style: none; }
             <button type="button" class="quote-chip" data-value="Vehicle Cleanup">Vehicle Cleanup</button>
             <button type="button" class="quote-chip" data-value="Mold Remediation">Mold Remediation</button>
             <button type="button" class="quote-chip" data-value="Water Damage">Water Damage</button>
+            <button type="button" class="quote-chip" data-value="Rodent Waste Removal">Rodent Waste Removal</button>
             <button type="button" class="quote-chip" data-value="Something Else">Something Else</button>
           </div>
           <input type="hidden" name="service" required />
@@ -1039,6 +1057,17 @@ document.querySelectorAll('.quote-chips').forEach(function (group) {
       chip.setAttribute('aria-pressed', 'true');
       hidden.value = chip.dataset.value;
     });
+  });
+});
+
+// Hero service tiles: clicking one jumps to the hero form and pre-selects that service
+document.querySelectorAll('[data-select-service]').forEach(function (tile) {
+  tile.addEventListener('click', function () {
+    var heroForm = document.querySelector('.hero-quote-card .quote-form');
+    if (!heroForm) return;
+    var chip = heroForm.querySelector('.quote-chip[data-value="' + tile.dataset.selectService + '"]');
+    if (chip) chip.click();
+    heroForm.closest('.hero-quote-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 });
 
