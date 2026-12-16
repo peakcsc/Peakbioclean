@@ -268,7 +268,7 @@ ul { list-style: none; }
 .hero-inner { position: relative; z-index: 2; max-width: 660px; }
 .hero-grid { position: relative; z-index: 2; display: flex; align-items: flex-start; justify-content: space-between; gap: 2.5rem; flex-wrap: wrap; }
 .hero-grid .hero-inner { flex: 1 1 480px; }
-.hero-quote-card { flex: 0 1 300px; min-width: 260px; background: rgba(11,38,66,0.55); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.18); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow-lg); }
+.hero-quote-card { flex: 0 1 300px; min-width: 260px; background: rgba(11,38,66,0.55); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.18); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow-lg); scroll-margin-top: 90px; }
 .quote-title { color: #fff; font-size: 1.05rem; margin-bottom: 0.6rem; }
 .quote-chip-label { color: #cfe0f4; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin: 0.65rem 0 0.4rem; }
 .quote-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
@@ -554,7 +554,7 @@ ul { list-style: none; }
     <div class="container hero-grid">
     <div class="hero-inner">
       <p class="eyebrow">Compassionate &amp; Professional</p>
-      <h1>Biohazard Cleanup, Hoarding Cleanup &amp; Specialty Cleaning</h1>
+      <h1>Biohazard, Hoarding &amp; Specialty Cleaning</h1>
       <p class="lead">Peak Bio-Clean is here to help — 24/7. Discreet, certified, and respectful service when you need it most.</p>
       <div class="hero-cta">
         <a href="tel:+14077580682" class="btn btn-red">Call Now — (407) 758-0682</a>
@@ -577,16 +577,11 @@ ul { list-style: none; }
         <h2 class="quote-title">Request Help Now</h2>
         <p class="quote-chip-label">What do you need help with?</p>
         <div class="quote-chips" data-chip-group="service">
-          <button type="button" class="quote-chip" data-value="Crime Scene Cleanup">Crime Scene</button>
-          <button type="button" class="quote-chip" data-value="Unattended Death Cleanup">Unattended Death</button>
-          <button type="button" class="quote-chip" data-value="Suicide Cleanup">Suicide Cleanup</button>
-          <button type="button" class="quote-chip" data-value="Trauma Cleanup">Trauma Cleanup</button>
-          <button type="button" class="quote-chip" data-value="Hoarding Cleanup">Hoarding Cleanup</button>
           <button type="button" class="quote-chip" data-value="Biohazard Cleanup">Biohazard Cleanup</button>
+          <button type="button" class="quote-chip" data-value="Crime Scene Cleanup">Crime Scene</button>
+          <button type="button" class="quote-chip" data-value="Hoarding Cleanup">Hoarding Cleanup</button>
           <button type="button" class="quote-chip" data-value="Vehicle Cleanup">Vehicle Cleanup</button>
-          <button type="button" class="quote-chip" data-value="Mold Remediation">Mold Remediation</button>
-          <button type="button" class="quote-chip" data-value="Water Damage">Water Damage</button>
-          <button type="button" class="quote-chip" data-value="Rodent Waste Removal">Rodent Waste Removal</button>
+          <button type="button" class="quote-chip" data-value="Trauma Cleanup">Trauma Cleanup</button>
           <button type="button" class="quote-chip" data-value="Something Else">Something Else</button>
         </div>
         <input type="hidden" name="service" required />
@@ -822,16 +817,11 @@ ul { list-style: none; }
           <h2 class="quote-title">Request Help Now</h2>
           <p class="quote-chip-label">What do you need help with?</p>
           <div class="quote-chips" data-chip-group="service">
-            <button type="button" class="quote-chip" data-value="Crime Scene Cleanup">Crime Scene</button>
-            <button type="button" class="quote-chip" data-value="Unattended Death Cleanup">Unattended Death</button>
-            <button type="button" class="quote-chip" data-value="Suicide Cleanup">Suicide Cleanup</button>
-            <button type="button" class="quote-chip" data-value="Trauma Cleanup">Trauma Cleanup</button>
-            <button type="button" class="quote-chip" data-value="Hoarding Cleanup">Hoarding Cleanup</button>
             <button type="button" class="quote-chip" data-value="Biohazard Cleanup">Biohazard Cleanup</button>
+            <button type="button" class="quote-chip" data-value="Crime Scene Cleanup">Crime Scene</button>
+            <button type="button" class="quote-chip" data-value="Hoarding Cleanup">Hoarding Cleanup</button>
             <button type="button" class="quote-chip" data-value="Vehicle Cleanup">Vehicle Cleanup</button>
-            <button type="button" class="quote-chip" data-value="Mold Remediation">Mold Remediation</button>
-            <button type="button" class="quote-chip" data-value="Water Damage">Water Damage</button>
-            <button type="button" class="quote-chip" data-value="Rodent Waste Removal">Rodent Waste Removal</button>
+            <button type="button" class="quote-chip" data-value="Trauma Cleanup">Trauma Cleanup</button>
             <button type="button" class="quote-chip" data-value="Something Else">Something Else</button>
           </div>
           <input type="hidden" name="service" required />
@@ -1065,9 +1055,19 @@ document.querySelectorAll('[data-select-service]').forEach(function (tile) {
   tile.addEventListener('click', function () {
     var heroForm = document.querySelector('.hero-quote-card .quote-form');
     if (!heroForm) return;
-    var chip = heroForm.querySelector('.quote-chip[data-value="' + tile.dataset.selectService + '"]');
-    if (chip) chip.click();
-    heroForm.closest('.hero-quote-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var group = heroForm.querySelector('.quote-chips[data-chip-group="service"]');
+    var hidden = heroForm.querySelector('input[name="service"]');
+    var chip = group && group.querySelector('.quote-chip[data-value="' + tile.dataset.selectService + '"]');
+    if (chip) {
+      chip.click();
+    } else if (group && hidden) {
+      group.querySelectorAll('.quote-chip').forEach(function (c) { c.classList.remove('is-selected'); c.setAttribute('aria-pressed', 'false'); });
+      hidden.value = tile.dataset.selectService;
+    }
+    var card = heroForm.closest('.hero-quote-card');
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var nameInput = heroForm.querySelector('input[name="name"]');
+    if (nameInput) setTimeout(function () { nameInput.focus({ preventScroll: true }); }, 450);
   });
 });
 
@@ -1088,17 +1088,13 @@ document.querySelectorAll('[data-quote-form]').forEach(function (form) {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ name: name, phone: phone, service: service, area: area, source: form.dataset.source || 'website' })
     }).then(function (res) {
-      if (!res.ok) {
-        return res.json().catch(function () { return {}; }).then(function (body) {
-          throw new Error(body && body.error ? body.error : 'request failed (' + res.status + ')');
-        });
-      }
+      if (!res.ok) throw new Error('request failed');
       form.hidden = true;
       var success = form.parentElement.querySelector('.quote-success');
       if (success) success.hidden = false;
-    }).catch(function (err) {
+    }).catch(function () {
       btn.disabled = false; btn.textContent = originalText;
-      alert("Something went wrong sending your request: " + (err && err.message ? err.message : 'unknown error') + "\n\nPlease call (407) 758-0682 directly — we're available 24/7.");
+      alert("Something went wrong sending your request. Please call (407) 758-0682 directly — we're available 24/7.");
     });
   });
 });
