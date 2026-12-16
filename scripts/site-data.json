@@ -203,6 +203,10 @@
     [
       "Jail & Detention Cell Cleanup",
       "jail-cell-cleanup"
+    ],
+    [
+      "Commercial Steam Cleaning & Carpet Extraction",
+      "carpet-extraction-cleaning"
     ]
   ],
   "SVC": {
@@ -970,6 +974,21 @@
         "Regulated waste disposal",
         "Facility service contracts"
       ]
+    },
+    "carpet-extraction-cleaning": {
+      "title": "Commercial Steam Cleaning & Carpet Extraction",
+      "sub": "Hot-water extraction cleaning for carpets, rugs, and upholstery.",
+      "intros": [
+        "Carpets and upholstery trap odor, stains, and contamination that routine vacuuming can't reach. Peak Bio-Clean uses professional hot-water extraction to lift dirt and residue from deep in the fibers.",
+        "We serve homes, offices, and commercial spaces — including the deep cleaning that follows a biohazard or decomposition job."
+      ],
+      "incl": [
+        "Hot-water carpet extraction",
+        "Upholstery and rug steam cleaning",
+        "Stain and residue treatment",
+        "Odor neutralization",
+        "Homes, offices, and commercial spaces"
+      ]
     }
   },
   "ICONS": {
@@ -1023,21 +1042,22 @@
     "industrial-accident-cleanup": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5M12 18h.01\"/></svg>",
     "attic-crawlspace-decontamination": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 11l9-7 9 7\"/><path d=\"M5 10v10h14V10\"/><path d=\"M10 20v-6h4v6\"/></svg>",
     "junk-debris-removal": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"13\" width=\"7\" height=\"7\"/><rect x=\"13.5\" y=\"13\" width=\"7\" height=\"7\"/><rect x=\"8.5\" y=\"5\" width=\"7\" height=\"7\"/></svg>",
-    "jail-cell-cleanup": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"1\"/><path d=\"M8 3v18M12 3v18M16 3v18\"/></svg>"
+    "jail-cell-cleanup": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"1\"/><path d=\"M8 3v18M12 3v18M16 3v18\"/></svg>",
+    "carpet-extraction-cleaning": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 9h4l1 11a1 1 0 01-1 1h-4a1 1 0 01-1-1z\"/><path d=\"M10 9V6h3M13 6l3-2M13 4h3\"/></svg>"
   },
   "CORE_SLUGS": [
     "crime-scene-cleanup",
-    "homicide-cleanup",
-    "suicide-cleanup",
-    "unattended-death-cleanup",
+    "biohazard-waste-disposal",
+    "vehicle-cleanup",
     "trauma-cleanup",
+    "unattended-death-cleanup",
+    "suicide-cleanup",
+    "hoarding-cleanup",
     "blood-cleanup",
     "decomposition-cleanup",
-    "biohazard-waste-disposal",
-    "hoarding-cleanup",
-    "infectious-disease-cleanup",
-    "tear-gas-cleanup",
-    "rodent-waste-removal"
+    "mold-remediation",
+    "water-damage-cleanup",
+    "carpet-extraction-cleaning"
   ],
   "COUNTIES": [
     "Alachua",

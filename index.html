@@ -311,6 +311,15 @@ ul { list-style: none; }
 .hero-spotlight img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
 .hero-spotlight-eyebrow { display: block; color: #cfe0f4; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
 .hero-spotlight-title { display: block; color: #fff; font-weight: 700; font-size: 0.95rem; }
+.vehicle-widget { display: flex; align-items: center; gap: 2rem; background: #f7f9fc; border: 1px solid #e2e8f0; border-radius: 18px; padding: 1.75rem; margin-top: 2.5rem; flex-wrap: wrap; }
+.vehicle-widget-img { width: 230px; height: 172px; object-fit: cover; border-radius: 14px; flex-shrink: 0; }
+.vehicle-widget-body { flex: 1; min-width: 260px; }
+.vehicle-widget-eyebrow { color: #c0392b; font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 0.3rem; }
+.vehicle-widget-title { margin: 0 0 0.6rem; font-size: 1.4rem; }
+.vehicle-widget-text { margin: 0 0 0.9rem; color: #4a5568; }
+.vehicle-widget-list { margin: 0 0 1.2rem; padding-left: 1.2rem; color: #2d3748; }
+.vehicle-widget-list li { margin-bottom: 0.3rem; }
+@media (max-width: 640px) { .vehicle-widget { flex-direction: column; } .vehicle-widget-img { width: 100%; height: 200px; } }
 .cta-row { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; }
 .cta-band .cta-row { justify-content: center; margin-top: 1.25rem; }
 /* Scroll-down cue */
@@ -637,6 +646,23 @@ ul { list-style: none; }
       </div>
       <p class="services-note">Most of our services <strong>ARE COVERED</strong> by your insurance. We work directly with your homeowners, renters, or auto insurance — with little to <strong>NO out-of-pocket cost</strong> to you.</p>
       <div class="svc-marquee"><div class="svc-track" id="servicesTrack"></div></div>
+
+      <div class="vehicle-widget">
+        <img src="assets/photos/vehicle-cleaning.webp" alt="Peak Bio-Clean technician cleaning a vehicle interior" class="vehicle-widget-img" loading="lazy" width="400" height="300" />
+        <div class="vehicle-widget-body">
+          <p class="vehicle-widget-eyebrow">Now Offering</p>
+          <h3 class="vehicle-widget-title">Biohazard Vehicle Cleanup</h3>
+          <p class="vehicle-widget-text">Blood, bodily fluids, odor, or other biohazard contamination in a car, truck, or fleet vehicle — we decontaminate the interior and remove the contamination at the source, not just mask it.</p>
+          <ul class="vehicle-widget-list">
+            <li>Biohazard &amp; bodily-fluid decontamination</li>
+            <li>Odor and allergen removal</li>
+            <li>Seats, carpet, and trunk treated</li>
+            <li>Often covered by auto insurance</li>
+          </ul>
+          <a href="/vehicle-cleanup/" class="btn btn-red">Learn About Vehicle Cleanup →</a>
+        </div>
+      </div>
+
       <div class="text-center" style="margin-top:2rem;"><a href="/services/" class="btn btn-red">All Services</a></div>
     </div>
   </section>
@@ -994,12 +1020,13 @@ function svcIcon(slug){return ICONS[slug]||ICON;}
    ["Industrial & Workplace Accident Cleanup","industrial-accident-cleanup",warn,S("Industrial & Workplace Accident Cleanup","Biohazard cleanup after workplace and industrial accidents.","Workplace accidents can leave blood, biohazards, and hazardous materials that must be handled to OSHA standards. Peak Bio-Clean restores the site safely and quickly.","We help businesses reopen with minimal downtime.",["OSHA-compliant cleanup","Blood and biohazard removal","Hazardous material handling","Disinfection and sanitizing","Fast return to operation"])],
    ["Attic & Crawl Space Decontamination","attic-crawlspace-decontamination",house,S("Attic & Crawl Space Decontamination","Cleanup and decontamination of attics and crawl spaces.","Attics and crawl spaces collect rodent waste, mold, and contamination that affect your home's air and safety. Peak Bio-Clean cleans and decontaminates these hard-to-reach areas.","We remove contamination, sanitize, and help prevent it from returning.",["Rodent waste removal","Mold treatment","Insulation removal if needed","Decontamination and sanitizing","Odor elimination"])],
    ["Junk & Debris Removal","junk-debris-removal",boxes,S("Junk & Debris Removal","Hauling and disposal of junk, clutter, and debris.","Whether from a cleanout, renovation, or storm, piles of junk and debris need to go. Peak Bio-Clean removes and disposes of it responsibly.","We handle heavy loads and haul everything away.",["Junk and clutter removal","Debris hauling","Responsible disposal and recycling","Heavy-item removal","Cleanup after removal"])],
-   ["Jail & Detention Cell Cleanup","jail-cell-cleanup",bars,S("Jail & Detention Cell Cleanup","Biohazard cleanup and decontamination of holding and detention cells.","Holding cells and detention facilities require regular biohazard decontamination for blood, bodily fluids, and infectious materials. Peak Bio-Clean provides compliant, discreet service.","We help facilities maintain safe, sanitary conditions.",["Blood and biohazard removal","Hospital-grade disinfection","Odor neutralization","Regulated waste disposal","Facility service contracts"])]
+   ["Jail & Detention Cell Cleanup","jail-cell-cleanup",bars,S("Jail & Detention Cell Cleanup","Biohazard cleanup and decontamination of holding and detention cells.","Holding cells and detention facilities require regular biohazard decontamination for blood, bodily fluids, and infectious materials. Peak Bio-Clean provides compliant, discreet service.","We help facilities maintain safe, sanitary conditions.",["Blood and biohazard removal","Hospital-grade disinfection","Odor neutralization","Regulated waste disposal","Facility service contracts"])],
+   ["Commercial Steam Cleaning & Carpet Extraction","carpet-extraction-cleaning",ICONS["deep-cleaning"],S("Commercial Steam Cleaning & Carpet Extraction","Hot-water extraction cleaning for carpets, rugs, and upholstery.","Carpets and upholstery trap odor, stains, and contamination that routine vacuuming can't reach. Peak Bio-Clean uses professional hot-water extraction to lift dirt and residue from deep in the fibers.","We serve homes, offices, and commercial spaces — including the deep cleaning that follows a biohazard or decomposition job.",["Hot-water carpet extraction","Upholstery and rug steam cleaning","Stain and residue treatment","Odor neutralization","Homes, offices, and commercial spaces"])]
   ];
   add.forEach(function(x){ SERVICES.push([x[0],x[1]]); ICONS[x[1]]=x[2]; SVC[x[1]]=x[3]; });
 })();
 // Core services featured on the homepage (full list stays on the All Services page)
-var CORE_SLUGS = ["crime-scene-cleanup","biohazard-waste-disposal","vehicle-cleanup","trauma-cleanup","unattended-death-cleanup","suicide-cleanup","hoarding-cleanup","blood-cleanup","decomposition-cleanup","mold-remediation","water-damage-cleanup","infectious-disease-cleanup"];
+var CORE_SLUGS = ["crime-scene-cleanup","biohazard-waste-disposal","vehicle-cleanup","trauma-cleanup","unattended-death-cleanup","suicide-cleanup","hoarding-cleanup","blood-cleanup","decomposition-cleanup","mold-remediation","water-damage-cleanup","carpet-extraction-cleaning"];
 var NAME_OF = {}; SERVICES.forEach(function(x){ NAME_OF[x[1]] = x[0]; });
 var CORE = CORE_SLUGS.filter(function(s){return NAME_OF[s];}).map(function(s){return [NAME_OF[s], s];});
 var servicesTrack = document.getElementById('servicesTrack');

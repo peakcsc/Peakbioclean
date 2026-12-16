@@ -51,7 +51,7 @@ const CORE_MENU = [
   ['Unattended Death Cleanup', 'unattended-death-cleanup'], ['Suicide Cleanup', 'suicide-cleanup'],
   ['Hoarding Cleanup', 'hoarding-cleanup'], ['Blood Cleanup', 'blood-cleanup'],
   ['Decomposition Cleanup', 'decomposition-cleanup'], ['Mold Remediation & Removal', 'mold-remediation'],
-  ['Water Damage Cleanup & Repair', 'water-damage-cleanup'], ['Infectious Disease Cleanup', 'infectious-disease-cleanup']
+  ['Water Damage Cleanup & Repair', 'water-damage-cleanup'], ['Commercial Steam Cleaning & Carpet Extraction', 'carpet-extraction-cleaning']
 ];
 
 function esc(s) {
