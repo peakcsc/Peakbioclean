@@ -3,17 +3,17 @@
 (function () {
   var CORE = [
     ["Crime Scene Cleanup", "crime-scene-cleanup"],
-    ["Homicide Cleanup", "homicide-cleanup"],
-    ["Suicide Cleanup", "suicide-cleanup"],
-    ["Unattended Death Cleanup", "unattended-death-cleanup"],
+    ["Biohazard Waste Disposal", "biohazard-waste-disposal"],
+    ["Vehicle Cleanup", "vehicle-cleanup"],
     ["Trauma Cleanup", "trauma-cleanup"],
+    ["Unattended Death Cleanup", "unattended-death-cleanup"],
+    ["Suicide Cleanup", "suicide-cleanup"],
+    ["Hoarding Cleanup", "hoarding-cleanup"],
     ["Blood Cleanup", "blood-cleanup"],
     ["Decomposition Cleanup", "decomposition-cleanup"],
-    ["Biohazard Waste Disposal", "biohazard-waste-disposal"],
-    ["Hoarding Cleanup", "hoarding-cleanup"],
-    ["Infectious Disease Cleanup", "infectious-disease-cleanup"],
-    ["Tear Gas Cleanup", "tear-gas-cleanup"],
-    ["Rodent Waste Removal", "rodent-waste-removal"]
+    ["Mold Remediation & Removal", "mold-remediation"],
+    ["Water Damage Cleanup & Repair", "water-damage-cleanup"],
+    ["Infectious Disease Cleanup", "infectious-disease-cleanup"]
   ];
   var COUNTIES = ["Alachua","Baker","Bay","Bradford","Brevard","Broward","Calhoun","Charlotte","Citrus","Clay","Collier","Columbia","DeSoto","Dixie","Duval","Escambia","Flagler","Franklin","Gadsden","Gilchrist","Glades","Gulf","Hamilton","Hardee","Hendry","Hernando","Highlands","Hillsborough","Holmes","Indian River","Jackson","Jefferson","Lafayette","Lake","Lee","Leon","Levy","Liberty","Madison","Manatee","Marion","Martin","Miami-Dade","Monroe","Nassau","Okaloosa","Okeechobee","Orange","Osceola","Palm Beach","Pasco","Pinellas","Polk","Putnam","Santa Rosa","Sarasota","Seminole","St. Johns","St. Lucie","Sumter","Suwannee","Taylor","Union","Volusia","Wakulla","Walton","Washington"];
   function countySlug(c){ return c.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,''); }

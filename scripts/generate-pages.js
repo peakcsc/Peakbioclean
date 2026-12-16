@@ -41,16 +41,17 @@ const CITIES = [
 // The 7 highest-intent services get city pages (crossed with all 15 cities = 105 pages).
 const CITY_SERVICE_SLUGS = [
   'crime-scene-cleanup', 'unattended-death-cleanup', 'biohazard-waste-disposal',
-  'suicide-cleanup', 'decomposition-cleanup', 'blood-cleanup', 'hoarding-cleanup'
+  'suicide-cleanup', 'decomposition-cleanup', 'blood-cleanup', 'hoarding-cleanup',
+  'vehicle-cleanup', 'mold-remediation', 'water-damage-cleanup'
 ];
 
 const CORE_MENU = [
-  ['Crime Scene Cleanup', 'crime-scene-cleanup'], ['Homicide Cleanup', 'homicide-cleanup'],
-  ['Suicide Cleanup', 'suicide-cleanup'], ['Unattended Death Cleanup', 'unattended-death-cleanup'],
-  ['Trauma Cleanup', 'trauma-cleanup'], ['Blood Cleanup', 'blood-cleanup'],
-  ['Decomposition Cleanup', 'decomposition-cleanup'], ['Biohazard Waste Disposal', 'biohazard-waste-disposal'],
-  ['Hoarding Cleanup', 'hoarding-cleanup'], ['Infectious Disease Cleanup', 'infectious-disease-cleanup'],
-  ['Tear Gas Cleanup', 'tear-gas-cleanup'], ['Rodent Waste Removal', 'rodent-waste-removal']
+  ['Crime Scene Cleanup', 'crime-scene-cleanup'], ['Biohazard Waste Disposal', 'biohazard-waste-disposal'],
+  ['Vehicle Cleanup', 'vehicle-cleanup'], ['Trauma Cleanup', 'trauma-cleanup'],
+  ['Unattended Death Cleanup', 'unattended-death-cleanup'], ['Suicide Cleanup', 'suicide-cleanup'],
+  ['Hoarding Cleanup', 'hoarding-cleanup'], ['Blood Cleanup', 'blood-cleanup'],
+  ['Decomposition Cleanup', 'decomposition-cleanup'], ['Mold Remediation & Removal', 'mold-remediation'],
+  ['Water Damage Cleanup & Repair', 'water-damage-cleanup'], ['Infectious Disease Cleanup', 'infectious-disease-cleanup']
 ];
 
 function esc(s) {
@@ -284,6 +285,9 @@ const VIDEOS = {
   'hoarding-cleanup': 'n00LklTgoEE',
   'rodent-waste-removal': 'Sf78qeJIEvY'
 };
+const IMAGES = {
+  'vehicle-cleanup': { src: '/assets/photos/vehicle-cleaning.webp', alt: 'Peak Bio-Clean technician cleaning a vehicle interior' }
+};
 
 // ============================= SERVICE PAGES =============================
 SERVICES.forEach(([name, slug]) => {
@@ -298,6 +302,9 @@ SERVICES.forEach(([name, slug]) => {
       <div class="yt-short">
         <iframe src="https://www.youtube.com/embed/${videoId}" title="${esc(d.title)} — Peak Bio-Clean" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
       </div>` : '';
+  const image = IMAGES[slug];
+  const imageHtml = image ? `
+      <img src="${image.src}" alt="${esc(image.alt)}" style="width:100%;max-width:480px;border-radius:var(--radius);box-shadow:var(--shadow);margin:1rem 0 0.5rem;" />` : '';
   const serviceLd = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -344,7 +351,7 @@ SERVICES.forEach(([name, slug]) => {
 <section class="section">
   <div class="container sub-grid">
     <div>
-      ${d.intros.map(p => `<p>${esc(p)}</p>`).join('')}${videoHtml}
+      ${d.intros.map(p => `<p>${esc(p)}</p>`).join('')}${imageHtml}${videoHtml}
       <h2 style="margin-top:2rem;">What's Included</h2>
       <ul class="sub-list">${d.incl.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
       <h2>Insurance &amp; Cost</h2>
