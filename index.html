@@ -1088,13 +1088,17 @@ document.querySelectorAll('[data-quote-form]').forEach(function (form) {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ name: name, phone: phone, service: service, area: area, source: form.dataset.source || 'website' })
     }).then(function (res) {
-      if (!res.ok) throw new Error('request failed');
+      if (!res.ok) {
+        return res.json().catch(function () { return {}; }).then(function (body) {
+          throw new Error(body && body.error ? body.error : 'request failed (' + res.status + ')');
+        });
+      }
       form.hidden = true;
       var success = form.parentElement.querySelector('.quote-success');
       if (success) success.hidden = false;
-    }).catch(function () {
+    }).catch(function (err) {
       btn.disabled = false; btn.textContent = originalText;
-      alert("Something went wrong sending your request. Please call (407) 758-0682 directly — we're available 24/7.");
+      alert("Something went wrong sending your request: " + (err && err.message ? err.message : 'unknown error') + "\n\nPlease call (407) 758-0682 directly — we're available 24/7.");
     });
   });
 });
