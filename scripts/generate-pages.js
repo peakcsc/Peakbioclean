@@ -287,10 +287,7 @@ function addSitemap(urlPath, priority, lastmod) {
 }
 
 // YouTube Shorts tied to a specific service page (slug -> YouTube video ID)
-const VIDEOS = {
-  'hoarding-cleanup': 'n00LklTgoEE',
-  'rodent-waste-removal': 'Sf78qeJIEvY'
-};
+const VIDEOS = {};
 const IMAGES = {
   'vehicle-cleanup': { src: '/assets/photos/vehicle-cleaning.webp', alt: 'Peak Bio-Clean technician cleaning a vehicle interior' }
 };
