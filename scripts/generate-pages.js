@@ -217,7 +217,7 @@ ${bodyHtml}
         <a href="/" class="footer-logo" aria-label="Peak Bio-Clean — Home">
           <img src="/assets/logo/logo-white-2.png" alt="Peak Bio-Clean" />
         </a>
-        <p>Compassionate, professional, and trusted biohazard, crime scene, and trauma cleanup. Fully licensed, insured &amp; bondable. Available 24/7 across Florida.</p>
+        <p>Compassionate, professional, and trusted biohazard, crime scene, and trauma cleanup. Fully licensed, insured &amp; bondable. Available 24/7 across South Florida.</p>
         <a href="tel:${PHONE_TEL}" class="footer-phone">${PHONE_DISPLAY}</a>
         <div class="footer-social">
           <a href="https://www.facebook.com/Peakbioclean" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
@@ -296,8 +296,8 @@ const IMAGES = {
 SERVICES.forEach(([name, slug]) => {
   const d = SVC[slug];
   if (!d) return;
-  const title = `${d.title} in Florida | 24/7 Peak Bio-Clean`;
-  const description = `${d.sub} Available 24/7 across all of Florida. Licensed, insured, and discreet. Call ${PHONE_DISPLAY} for immediate help.`;
+  const title = `${d.title} in South Florida | 24/7 Peak Bio-Clean`;
+  const description = `${d.sub} Available 24/7 across South Florida. Licensed, insured, and discreet. Call ${PHONE_DISPLAY} for immediate help.`;
   const canonical = `${DOMAIN}/${slug}/`;
   const videoId = VIDEOS[slug];
   const videoHtml = videoId ? `
@@ -316,12 +316,16 @@ SERVICES.forEach(([name, slug]) => {
     name: d.title,
     description: d.sub,
     provider: { '@type': 'LocalBusiness', name: 'Peak Bio-Clean', telephone: PHONE_TEL, url: DOMAIN },
-    areaServed: { '@type': 'State', name: 'Florida' }
+    areaServed: [
+      { '@type': 'AdministrativeArea', name: 'Miami-Dade County, FL' },
+      { '@type': 'AdministrativeArea', name: 'Broward County, FL' },
+      { '@type': 'AdministrativeArea', name: 'Palm Beach County, FL' }
+    ]
   };
   const lower = d.title.toLowerCase();
   const faqLd = faqJsonLd([
-    [`How much does ${lower} cost in Florida?`, `Cost varies by situation. Most ${lower} is covered by homeowners, renters, or auto insurance, often with little to no out-of-pocket cost. Call ${PHONE_DISPLAY} for a free, honest estimate before any work begins.`],
-    [`Do you offer ${lower} near me?`, `Yes — Peak Bio-Clean provides ${lower} across all of Florida, all 67 counties, available 24/7 including holidays.`],
+    [`How much does ${lower} cost in South Florida?`, `Cost varies by situation. Most ${lower} is covered by homeowners, renters, or auto insurance, often with little to no out-of-pocket cost. Call ${PHONE_DISPLAY} for a free, honest estimate before any work begins.`],
+    [`Do you offer ${lower} near me?`, `Yes — Peak Bio-Clean provides ${lower} across South Florida (Miami-Dade, Broward, and Palm Beach counties), available 24/7 including holidays.`],
     [`Are you licensed and insured for ${lower}?`, `Yes. Peak Bio-Clean is licensed, insured, and bondable in Florida, and our technicians are OSHA trained and EPA compliant.`],
     [`How fast can you respond?`, `We're available 24/7, and a real person answers every call. Call ${PHONE_DISPLAY} and we'll talk you through what happens next right away.`]
   ]);
@@ -332,8 +336,8 @@ SERVICES.forEach(([name, slug]) => {
   <div class="container">
     <p class="breadcrumbs"><a href="/">Home</a> / <a href="/services/">Services</a> / ${esc(d.title)}</p>
     <p class="eyebrow">24/7 Emergency Response</p>
-    <h1>${esc(d.title)} in Florida</h1>
-    <p class="lead"><strong>Peak Bio-Clean</strong> provides ${lower} across all of Florida, available 24/7. ${esc(d.sub)}</p>
+    <h1>${esc(d.title)} in South Florida</h1>
+    <p class="lead"><strong>Peak Bio-Clean</strong> provides ${lower} across South Florida, available 24/7. ${esc(d.sub)}</p>
     <p class="page-updated" style="color:#cfe0f7;">Last updated: ${TODAY_LABEL}</p>
     <div class="hero-cta">
       <a href="tel:${PHONE_TEL}" class="btn btn-red">Call Now — ${PHONE_DISPLAY}</a>
@@ -362,8 +366,8 @@ SERVICES.forEach(([name, slug]) => {
       <p>Most ${lower} services are covered by homeowners, renters, or auto insurance — often with little to no out-of-pocket cost. We document everything and work directly with your provider.</p>
       <h2>Common Questions</h2>
       <div class="faq-list">
-        <details class="faq-item"><summary>How much does ${lower} cost in Florida?</summary><p>Cost varies by situation. Most ${lower} is covered by homeowners, renters, or auto insurance, often with little to no out-of-pocket cost. Call ${PHONE_DISPLAY} for a free, honest estimate before any work begins.</p></details>
-        <details class="faq-item"><summary>Do you offer ${lower} near me?</summary><p>Yes — Peak Bio-Clean provides ${lower} across all of Florida, all 67 counties, available 24/7 including holidays.</p></details>
+        <details class="faq-item"><summary>How much does ${lower} cost in South Florida?</summary><p>Cost varies by situation. Most ${lower} is covered by homeowners, renters, or auto insurance, often with little to no out-of-pocket cost. Call ${PHONE_DISPLAY} for a free, honest estimate before any work begins.</p></details>
+        <details class="faq-item"><summary>Do you offer ${lower} near me?</summary><p>Yes — Peak Bio-Clean provides ${lower} across South Florida (Miami-Dade, Broward, and Palm Beach counties), available 24/7 including holidays.</p></details>
         <details class="faq-item"><summary>Are you licensed and insured for ${lower}?</summary><p>Yes. Peak Bio-Clean is licensed, insured, and bondable in Florida, and our technicians are OSHA trained and EPA compliant.</p></details>
         <details class="faq-item"><summary>How fast can you respond?</summary><p>We're available 24/7, and a real person answers every call. Call ${PHONE_DISPLAY} and we'll talk you through what happens next right away.</p></details>
       </div>
@@ -379,8 +383,8 @@ SERVICES.forEach(([name, slug]) => {
         <a href="/#contact" class="btn btn-outline">Request Assessment</a>
       </div>
       <div class="side-card">
-        <h3>Serving All of Florida</h3>
-        <p class="muted">Miami-Dade, Broward, Palm Beach, Hillsborough, and every county statewide.</p>
+        <h3>Serving South Florida</h3>
+        <p class="muted">Miami-Dade, Broward, and Palm Beach counties.</p>
         <a href="/#areas" class="btn btn-outline">View Service Areas</a>
       </div>
     </div>
@@ -397,8 +401,8 @@ SERVICES.forEach(([name, slug]) => {
 
 // ============================= ALL SERVICES INDEX =============================
 {
-  const title = 'All Services | Biohazard, Crime Scene & Trauma Cleanup Florida | Peak Bio-Clean';
-  const description = 'Every biohazard, crime scene, trauma, and cleanup service Peak Bio-Clean provides across Florida — available 24/7, licensed and insured.';
+  const title = 'All Services | Biohazard, Crime Scene & Trauma Cleanup South Florida | Peak Bio-Clean';
+  const description = 'Every biohazard, crime scene, trauma, and cleanup service Peak Bio-Clean provides across South Florida — available 24/7, licensed and insured.';
   const canonical = `${DOMAIN}/services/`;
   const cards = SERVICES.map(([name, slug]) => {
     const d = SVC[slug];
@@ -410,7 +414,7 @@ SERVICES.forEach(([name, slug]) => {
     <p class="breadcrumbs"><a href="/">Home</a> / Services</p>
     <p class="eyebrow">Complete Service List</p>
     <h1>All Biohazard &amp; Cleanup Services</h1>
-    <p class="lead">Available 24/7 across all of Florida. Licensed, insured, and discreet.</p>
+    <p class="lead">Available 24/7 across South Florida. Licensed, insured, and discreet.</p>
     <div class="hero-cta"><a href="tel:${PHONE_TEL}" class="btn btn-red">Call Now — ${PHONE_DISPLAY}</a></div>
   </div>
 </section>
@@ -423,45 +427,39 @@ SERVICES.forEach(([name, slug]) => {
   addSitemap('/services/', '0.9');
 }
 
-const REGIONS = [
-  ['South Florida', ['Miami-Dade', 'Broward', 'Palm Beach', 'Monroe']],
-  ['Southwest Florida', ['Lee', 'Collier', 'Charlotte', 'Sarasota', 'Hendry', 'Glades', 'DeSoto']],
-  ['Tampa Bay', ['Hillsborough', 'Pinellas', 'Pasco', 'Hernando', 'Manatee', 'Citrus', 'Polk']],
-  ['Central Florida', ['Orange', 'Seminole', 'Osceola', 'Lake', 'Volusia', 'Brevard', 'Sumter', 'Marion', 'Indian River', 'St. Lucie', 'Martin', 'Okeechobee', 'Highlands', 'Hardee']],
-  ['North Florida', ['Duval', 'St. Johns', 'Clay', 'Nassau', 'Baker', 'Putnam', 'Flagler', 'Alachua', 'Bradford', 'Union', 'Columbia', 'Suwannee', 'Hamilton', 'Lafayette', 'Dixie', 'Gilchrist', 'Levy', 'Madison', 'Taylor']],
-  ['Panhandle', ['Leon', 'Wakulla', 'Jefferson', 'Gadsden', 'Liberty', 'Franklin', 'Calhoun', 'Gulf', 'Bay', 'Washington', 'Holmes', 'Jackson', 'Walton', 'Okaloosa', 'Santa Rosa', 'Escambia']]
-];
-
 // ============================= SERVICE AREAS PAGE =============================
 {
-  const regionBlocks = REGIONS.map(([region, list]) => `
+  const countyBlocks = COUNTIES.map(name => {
+    const cities = CITIES.filter(c => c.county === name);
+    return `
     <div>
-      <h3 style="margin:1.75rem 0 0.75rem;color:var(--blue-dark);">${esc(region)}</h3>
-      <div class="pill-row">${list.map(c => `<a class="svc-pill" href="/${countySlug(c)}-county/">${esc(c)} County</a>`).join('')}</div>
-    </div>`).join('');
+      <h3 style="margin:1.75rem 0 0.75rem;color:var(--blue-dark);"><a href="/${countySlug(name)}-county/">${esc(name)} County</a></h3>
+      <div class="pill-row">${cities.map(c => `<a class="svc-pill" href="/crime-scene-cleanup-${c.slug}/">${esc(c.name)}</a>`).join('')}</div>
+    </div>`;
+  }).join('');
   const bodyHtml = `
 <section class="subhero">
   <div class="container">
     <p class="breadcrumbs"><a href="/">Home</a> / Service Areas</p>
-    <p class="eyebrow">Statewide Coverage</p>
-    <h1>Serving All 67 Counties in Florida</h1>
-    <p class="lead">Crime scene, trauma, and biohazard cleanup — available 24/7, from the Panhandle to the Keys.</p>
+    <p class="eyebrow">South Florida Coverage</p>
+    <h1>Serving Miami-Dade, Broward &amp; Palm Beach Counties</h1>
+    <p class="lead">Crime scene, trauma, and biohazard cleanup — available 24/7 across South Florida.</p>
     <div class="hero-cta"><a href="tel:${PHONE_TEL}" class="btn btn-red">Call Now — ${PHONE_DISPLAY}</a></div>
   </div>
 </section>
 <section class="section">
   <div class="container">
     <div class="fl-coverage">
-      <h3>No Part of Florida Is Out of Reach</h3>
-      <p>From Pensacola to Key West, Peak Bio-Clean responds statewide, 24/7. Find your county below for local response details, or call any time.</p>
+      <h3>South Florida, Covered 24/7</h3>
+      <p>Peak Bio-Clean responds throughout Miami-Dade, Broward, and Palm Beach counties, 24/7. Find your county below for local response details, or call any time.</p>
     </div>
-    ${regionBlocks}
+    ${countyBlocks}
   </div>
 </section>
 `;
   writePage('/service-areas', pageShell({
-    title: 'Service Areas | All 67 Florida Counties | Peak Bio-Clean',
-    description: 'Peak Bio-Clean serves all 67 counties across Florida with 24/7 crime scene, trauma, and biohazard cleanup. Find your county.',
+    title: 'Service Areas | South Florida | Peak Bio-Clean',
+    description: 'Peak Bio-Clean serves Miami-Dade, Broward, and Palm Beach counties with 24/7 crime scene, trauma, and biohazard cleanup. Find your county.',
     canonical: `${DOMAIN}/service-areas/`,
     bodyHtml,
     breadcrumb: [['Home', DOMAIN + '/'], ['Service Areas', null]]
@@ -822,7 +820,7 @@ PARTNERS.forEach(p => {
 </section>
 <section class="section">
   <div class="container">
-    <p>Peak Bio-Clean works with property managers, funeral homes, law enforcement and victim advocates, hospice and senior-care teams, restoration companies, realtors and probate attorneys, and insurance professionals across Florida. Let's get our insurance certificate, W-9, response number, and credentials into your file now — so nobody is scrambling during the next incident.</p>
+    <p>Peak Bio-Clean works with property managers, funeral homes, law enforcement and victim advocates, hospice and senior-care teams, restoration companies, realtors and probate attorneys, and insurance professionals across South Florida. Let's get our insurance certificate, W-9, response number, and credentials into your file now — so nobody is scrambling during the next incident.</p>
     <div class="icp-grid">${partnerCards}</div>
     <h2 style="margin-top:3rem;">What We Send Every Partner</h2>
     <ul class="sub-list">

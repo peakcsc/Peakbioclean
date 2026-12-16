@@ -15,7 +15,7 @@
     ["Water Damage Cleanup & Repair", "water-damage-cleanup"],
     ["Commercial Steam Cleaning & Carpet Extraction", "carpet-extraction-cleaning"]
   ];
-  var COUNTIES = ["Alachua","Baker","Bay","Bradford","Brevard","Broward","Calhoun","Charlotte","Citrus","Clay","Collier","Columbia","DeSoto","Dixie","Duval","Escambia","Flagler","Franklin","Gadsden","Gilchrist","Glades","Gulf","Hamilton","Hardee","Hendry","Hernando","Highlands","Hillsborough","Holmes","Indian River","Jackson","Jefferson","Lafayette","Lake","Lee","Leon","Levy","Liberty","Madison","Manatee","Marion","Martin","Miami-Dade","Monroe","Nassau","Okaloosa","Okeechobee","Orange","Osceola","Palm Beach","Pasco","Pinellas","Polk","Putnam","Santa Rosa","Sarasota","Seminole","St. Johns","St. Lucie","Sumter","Suwannee","Taylor","Union","Volusia","Wakulla","Walton","Washington"];
+  var COUNTIES = ["Broward","Miami-Dade","Palm Beach"];
   function countySlug(c){ return c.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,''); }
   var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2a10 10 0 100 20 10 10 0 000-20z" opacity=".2"/></svg>';
 
@@ -27,15 +27,20 @@
   }
 
   var AREAS_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
-  var REGION_FLAGSHIPS = [["South Florida",["Miami-Dade","Broward","Palm Beach"]],["Southwest Florida",["Lee","Collier","Sarasota"]],["Tampa Bay",["Hillsborough","Pinellas","Polk"]],["Central Florida",["Orange","Volusia","Brevard"]],["North Florida",["Duval","St. Johns","Alachua"]],["Panhandle",["Leon","Escambia","Bay"]]];
+  var COUNTY_CITIES = [
+    ["Miami-Dade", ["Miami","Hialeah","Doral","Miami Beach","Homestead"]],
+    ["Broward", ["Fort Lauderdale","Hollywood","Pembroke Pines","Miramar","Coral Springs","Davie","Plantation"]],
+    ["Palm Beach", ["West Palm Beach","Boca Raton","Delray Beach"]]
+  ];
+  function citySlug(c){ return c.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,''); }
   var cm = document.getElementById('countiesMenu');
   if (cm) {
-    var regionsHtml = REGION_FLAGSHIPS.map(function (r) {
-      return '<div class="areas-region"><h5>' + r[0] + '</h5>' + r[1].map(function (c) {
-        return '<a href="/' + countySlug(c) + '-county/"><span class="mm-dot"></span>' + c + '</a>';
+    var regionsHtml = COUNTY_CITIES.map(function (r) {
+      return '<div class="areas-region"><h5><a href="/' + countySlug(r[0]) + '-county/">' + r[0] + ' County</a></h5>' + r[1].map(function (c) {
+        return '<a href="/crime-scene-cleanup-' + citySlug(c) + '/"><span class="mm-dot"></span>' + c + '</a>';
       }).join('') + '</div>';
     }).join('');
-    cm.innerHTML = '<div class="areas-map"><span class="areas-map-icon">' + AREAS_ICON + '</span><span class="areas-map-label">All 67 Florida Counties</span></div><div class="areas-regions">' + regionsHtml + '<div class="areas-viewall"><a href="/service-areas/">View All 67 Counties →</a></div></div>';
+    cm.innerHTML = '<div class="areas-map"><span class="areas-map-icon">' + AREAS_ICON + '</span><span class="areas-map-label">Miami-Dade, Broward &amp; Palm Beach Counties</span></div><div class="areas-regions">' + regionsHtml + '<div class="areas-viewall"><a href="/service-areas/">View All Service Areas →</a></div></div>';
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('.has-dropdown'), function (dd) {

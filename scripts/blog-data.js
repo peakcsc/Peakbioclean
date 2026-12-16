@@ -51,7 +51,7 @@ module.exports = [
 <h2>For property managers specifically</h2>
 <p>If this happens in a rental unit, your priorities are usually: getting the unit safely turned over, minimizing vacancy time, and having documentation ready in case the resident's family or your insurance carrier has questions later. A vendor who can respond immediately and hand you clean paperwork makes this significantly less stressful.</p>
 <h2>You don't have to do this yourself</h2>
-<p>Whether you're a grieving family member or a property manager who just got the call, you shouldn't have to handle this alone. <a href="/unattended-death-cleanup/">Peak Bio-Clean handles unattended death cleanup</a> across Florida, 24/7 — we can talk you through exactly what to expect before we even arrive.</p>
+<p>Whether you're a grieving family member or a property manager who just got the call, you shouldn't have to handle this alone. <a href="/unattended-death-cleanup/">Peak Bio-Clean handles unattended death cleanup</a> across South Florida, 24/7 — we can talk you through exactly what to expect before we even arrive.</p>
 `
   },
   {
@@ -111,7 +111,7 @@ module.exports = [
 <h2>Who pays for it</h2>
 <p>In most cases, this is covered under homeowners, renters, or business insurance as a sudden, accidental loss — see our <a href="/does-insurance-cover-crime-scene-cleanup/">guide to insurance coverage for crime scene cleanup</a> for more detail. We'll also work directly with families and property owners paying out of pocket.</p>
 <h2>What to do right now if you're facing this</h2>
-<p>Once the scene is released, call a licensed biohazard remediation company before attempting to enter or clean the area yourself. <a href="/crime-scene-cleanup/">Peak Bio-Clean is available 24/7</a> across Florida, and we'll talk you through exactly what happens next.</p>
+<p>Once the scene is released, call a licensed biohazard remediation company before attempting to enter or clean the area yourself. <a href="/crime-scene-cleanup/">Peak Bio-Clean is available 24/7</a> across South Florida, and we'll talk you through exactly what happens next.</p>
 `
   },
   {
