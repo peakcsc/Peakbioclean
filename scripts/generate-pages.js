@@ -40,12 +40,13 @@ const CITIES = [
 
 // The 7 highest-intent services get city pages (crossed with all 15 cities = 105 pages).
 const CITY_SERVICE_SLUGS = [
-  'crime-scene-cleanup', 'unattended-death-cleanup', 'biohazard-waste-disposal',
+  'biohazard-cleanup', 'crime-scene-cleanup', 'unattended-death-cleanup', 'biohazard-waste-disposal',
   'suicide-cleanup', 'decomposition-cleanup', 'blood-cleanup', 'hoarding-cleanup',
   'vehicle-cleanup', 'mold-remediation', 'water-damage-cleanup'
 ];
 
 const CORE_MENU = [
+  ['Biohazard Cleanup', 'biohazard-cleanup'],
   ['Crime Scene Cleanup', 'crime-scene-cleanup'], ['Biohazard Waste Disposal', 'biohazard-waste-disposal'],
   ['Vehicle Cleanup', 'vehicle-cleanup'], ['Trauma Cleanup', 'trauma-cleanup'],
   ['Unattended Death Cleanup', 'unattended-death-cleanup'], ['Suicide Cleanup', 'suicide-cleanup'],
@@ -324,7 +325,7 @@ SERVICES.forEach(([name, slug]) => {
   };
   const lower = d.title.toLowerCase();
   const faqLd = faqJsonLd([
-    [`How much does ${lower} cost in South Florida?`, `Cost varies by situation. Most ${lower} is covered by homeowners, renters, or auto insurance, often with little to no out-of-pocket cost. Call ${PHONE_DISPLAY} for a free, honest estimate before any work begins.`],
+    [`How much does ${lower} cost in South Florida?`, `Cost varies by situation. Many ${lower} services may be covered by homeowners, renters, or auto insurance depending on your policy. Call ${PHONE_DISPLAY} for a free, honest estimate before any work begins.`],
     [`Do you offer ${lower} near me?`, `Yes — Peak Bio-Clean provides ${lower} across South Florida (Miami-Dade, Broward, and Palm Beach counties), available 24/7 including holidays.`],
     [`Are you licensed and insured for ${lower}?`, `Yes. Peak Bio-Clean is licensed, insured, and bondable in Florida, and our technicians are OSHA trained and EPA compliant.`],
     [`How fast can you respond?`, `We're available 24/7, and a real person answers every call. Call ${PHONE_DISPLAY} and we'll talk you through what happens next right away.`]
@@ -363,10 +364,10 @@ SERVICES.forEach(([name, slug]) => {
       <h2 style="margin-top:2rem;">What's Included</h2>
       <ul class="sub-list">${d.incl.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
       <h2>Insurance &amp; Cost</h2>
-      <p>Most ${lower} services are covered by homeowners, renters, or auto insurance — often with little to no out-of-pocket cost. We document everything and work directly with your provider.</p>
+      <p>Many ${lower} services may be covered by homeowners, renters, or auto insurance, depending on your specific policy. We document everything and work directly with your provider.</p>
       <h2>Common Questions</h2>
       <div class="faq-list">
-        <details class="faq-item"><summary>How much does ${lower} cost in South Florida?</summary><p>Cost varies by situation. Most ${lower} is covered by homeowners, renters, or auto insurance, often with little to no out-of-pocket cost. Call ${PHONE_DISPLAY} for a free, honest estimate before any work begins.</p></details>
+        <details class="faq-item"><summary>How much does ${lower} cost in South Florida?</summary><p>Cost varies by situation. Many ${lower} services may be covered by homeowners, renters, or auto insurance depending on your policy. Call ${PHONE_DISPLAY} for a free, honest estimate before any work begins.</p></details>
         <details class="faq-item"><summary>Do you offer ${lower} near me?</summary><p>Yes — Peak Bio-Clean provides ${lower} across South Florida (Miami-Dade, Broward, and Palm Beach counties), available 24/7 including holidays.</p></details>
         <details class="faq-item"><summary>Are you licensed and insured for ${lower}?</summary><p>Yes. Peak Bio-Clean is licensed, insured, and bondable in Florida, and our technicians are OSHA trained and EPA compliant.</p></details>
         <details class="faq-item"><summary>How fast can you respond?</summary><p>We're available 24/7, and a real person answers every call. Call ${PHONE_DISPLAY} and we'll talk you through what happens next right away.</p></details>
@@ -485,7 +486,7 @@ COUNTIES.forEach(name => {
     [`Does Peak Bio-Clean serve all of ${name} County?`, `Yes — Peak Bio-Clean serves every city and town in ${name} County, 24/7 including holidays.`],
     [`How fast can you respond in ${name} County?`, `We're available around the clock. Call ${PHONE_DISPLAY} and a real person will talk you through what happens next immediately.`],
     [`Are you licensed and insured in ${name} County?`, `Yes. Peak Bio-Clean is licensed, insured, and bondable in Florida, and our technicians are OSHA trained and EPA compliant.`],
-    [`Will my insurance cover cleanup in ${name} County?`, `Most crime scene, trauma, and biohazard cleanup is covered by homeowners, renters, or auto insurance. We document everything and coordinate directly with your provider.`]
+    [`Will my insurance cover cleanup in ${name} County?`, `Many crime scene, trauma, and biohazard cleanup situations may be covered by homeowners, renters, or auto insurance, depending on your policy. We document everything and coordinate directly with your provider.`]
   ]);
   const otherCounties = COUNTIES.filter(c => c !== name).slice(0, 12)
     .map(c => `<a class="svc-pill" href="/${countySlug(c)}-county/">${esc(c)} County</a>`).join('');
@@ -531,13 +532,13 @@ COUNTIES.forEach(name => {
         <li>A safe, sanitary property when we're done</li>
       </ul>
       <h2>Insurance &amp; Cost</h2>
-      <p>Most cleanup in ${esc(name)} County is covered by homeowners, renters, or auto insurance — often with little to no out-of-pocket cost to you. We document everything and work directly with your provider.</p>
+      <p>Many cleanup situations in ${esc(name)} County may be covered by homeowners, renters, or auto insurance, depending on your policy. We document everything and work directly with your provider.</p>
       <h2>Common Questions</h2>
       <div class="faq-list">
         <details class="faq-item"><summary>Does Peak Bio-Clean serve all of ${esc(name)} County?</summary><p>Yes — Peak Bio-Clean serves every city and town in ${esc(name)} County, 24/7 including holidays.</p></details>
         <details class="faq-item"><summary>How fast can you respond in ${esc(name)} County?</summary><p>We're available around the clock. Call ${PHONE_DISPLAY} and a real person will talk you through what happens next immediately.</p></details>
         <details class="faq-item"><summary>Are you licensed and insured in ${esc(name)} County?</summary><p>Yes. Peak Bio-Clean is licensed, insured, and bondable in Florida, and our technicians are OSHA trained and EPA compliant.</p></details>
-        <details class="faq-item"><summary>Will my insurance cover cleanup in ${esc(name)} County?</summary><p>Most crime scene, trauma, and biohazard cleanup is covered by homeowners, renters, or auto insurance. We document everything and coordinate directly with your provider.</p></details>
+        <details class="faq-item"><summary>Will my insurance cover cleanup in ${esc(name)} County?</summary><p>Many crime scene, trauma, and biohazard cleanup situations may be covered by homeowners, renters, or auto insurance, depending on your policy. We document everything and coordinate directly with your provider.</p></details>
       </div>
       ${(() => {
         const citiesInCounty = CITIES.filter(c => c.county === name);
@@ -589,7 +590,7 @@ CITIES.forEach(city => {
     const faqLd = faqJsonLd([
       [`Does Peak Bio-Clean serve ${city.name}?`, `Yes — Peak Bio-Clean serves all of ${city.name} and the rest of ${city.county} County, 24/7 including holidays.`],
       [`How fast can you respond in ${city.name}?`, `We're available around the clock. Call ${PHONE_DISPLAY} and a real person will talk you through what happens next immediately.`],
-      [`How much does ${lower} cost in ${city.name}?`, `Cost varies by situation. Most ${lower} is covered by homeowners, renters, or auto insurance, often with little to no out-of-pocket cost. Call for a free, honest estimate.`],
+      [`How much does ${lower} cost in ${city.name}?`, `Cost varies by situation. Many ${lower} services may be covered by homeowners, renters, or auto insurance, depending on your policy. Call for a free, honest estimate.`],
       [`Are you licensed and insured in ${city.name}?`, `Yes. Peak Bio-Clean is licensed, insured, and bondable in Florida, and our technicians are OSHA trained and EPA compliant.`]
     ]);
     const otherCityServices = CITY_SERVICE_SLUGS.filter(s => s !== slug)
@@ -628,12 +629,12 @@ CITIES.forEach(city => {
       <h2 style="margin-top:2rem;">What's Included</h2>
       <ul class="sub-list">${d.incl.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
       <h2>Insurance &amp; Cost</h2>
-      <p>Most ${lower} calls in ${esc(city.name)} are covered by homeowners, renters, or auto insurance — often with little to no out-of-pocket cost. We document everything and work directly with your provider.</p>
+      <p>Many ${lower} calls in ${esc(city.name)} may be covered by homeowners, renters, or auto insurance, depending on your policy. We document everything and work directly with your provider.</p>
       <h2>Common Questions</h2>
       <div class="faq-list">
         <details class="faq-item"><summary>Does Peak Bio-Clean serve ${esc(city.name)}?</summary><p>Yes — Peak Bio-Clean serves all of ${esc(city.name)} and the rest of ${esc(city.county)} County, 24/7 including holidays.</p></details>
         <details class="faq-item"><summary>How fast can you respond in ${esc(city.name)}?</summary><p>We're available around the clock. Call ${PHONE_DISPLAY} and a real person will talk you through what happens next immediately.</p></details>
-        <details class="faq-item"><summary>How much does ${lower} cost in ${esc(city.name)}?</summary><p>Cost varies by situation. Most ${lower} is covered by homeowners, renters, or auto insurance, often with little to no out-of-pocket cost. Call for a free, honest estimate.</p></details>
+        <details class="faq-item"><summary>How much does ${lower} cost in ${esc(city.name)}?</summary><p>Cost varies by situation. Many ${lower} services may be covered by homeowners, renters, or auto insurance, depending on your policy. Call for a free, honest estimate.</p></details>
         <details class="faq-item"><summary>Are you licensed and insured in ${esc(city.name)}?</summary><p>Yes. Peak Bio-Clean is licensed, insured, and bondable in Florida, and our technicians are OSHA trained and EPA compliant.</p></details>
       </div>
       <h2>Other Services in ${esc(city.name)}</h2>
@@ -864,7 +865,7 @@ PARTNERS.forEach(p => {
   <div class="container sub-grid">
     <div>
       <h2>What's Typically Covered</h2>
-      <p>Most biohazard, crime scene, trauma, and unattended-death cleanup is covered under homeowners, renters, or auto insurance policies — often with little to no out-of-pocket cost. Coverage depends on your specific policy and the cause of the incident.</p>
+      <p>Many biohazard, crime scene, trauma, and unattended-death cleanup situations may be covered under homeowners, renters, or auto insurance policies. Coverage depends on your specific policy and the cause of the incident.</p>
       <h2>What We Document</h2>
       <ul class="sub-list">
         <li>Full photo documentation before, during, and after cleanup</li>

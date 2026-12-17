@@ -207,6 +207,10 @@
     [
       "Commercial Steam Cleaning & Carpet Extraction",
       "carpet-extraction-cleaning"
+    ],
+    [
+      "Biohazard Cleanup",
+      "biohazard-cleanup"
     ]
   ],
   "SVC": {
@@ -740,7 +744,7 @@
       "sub": "Rapid hurricane cleanup, water removal, and board-up.",
       "intros": [
         "Hurricanes bring wind, water, and debris damage that demand a fast response. Peak Bio-Clean removes debris and water and stabilizes your property.",
-        "We are available 24/7 across Florida before and after the storm."
+        "We are available 24/7 across South Florida before and after the storm."
       ],
       "incl": [
         "Debris and water removal",
@@ -989,6 +993,21 @@
         "Odor neutralization",
         "Homes, offices, and commercial spaces"
       ]
+    },
+    "biohazard-cleanup": {
+      "title": "Biohazard Cleanup",
+      "sub": "Professional biohazard cleanup and decontamination for homes and businesses.",
+      "intros": [
+        "Biohazard cleanup is the safe removal and decontamination of blood, bodily fluids, and other biologically hazardous materials from a property — whether from a crime scene, an unattended death, a trauma, or any other biohazard exposure. It requires specialized training, PPE, and EPA-registered disinfectants, not ordinary cleaning supplies.",
+        "Peak Bio-Clean is a licensed, insured biohazard remediation company serving South Florida 24/7. We assess the situation, explain exactly what's involved, and restore the property to a safe, sanitary condition."
+      ],
+      "incl": [
+        "Biohazard assessment and scope of work",
+        "Safe removal of contaminated materials",
+        "Hospital-grade disinfection",
+        "Regulated biohazard waste disposal",
+        "Documentation for insurance and records"
+      ]
     }
   },
   "ICONS": {
@@ -1043,9 +1062,11 @@
     "attic-crawlspace-decontamination": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 11l9-7 9 7\"/><path d=\"M5 10v10h14V10\"/><path d=\"M10 20v-6h4v6\"/></svg>",
     "junk-debris-removal": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"13\" width=\"7\" height=\"7\"/><rect x=\"13.5\" y=\"13\" width=\"7\" height=\"7\"/><rect x=\"8.5\" y=\"5\" width=\"7\" height=\"7\"/></svg>",
     "jail-cell-cleanup": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"1\"/><path d=\"M8 3v18M12 3v18M16 3v18\"/></svg>",
-    "carpet-extraction-cleaning": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 9h4l1 11a1 1 0 01-1 1h-4a1 1 0 01-1-1z\"/><path d=\"M10 9V6h3M13 6l3-2M13 4h3\"/></svg>"
+    "carpet-extraction-cleaning": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 9h4l1 11a1 1 0 01-1 1h-4a1 1 0 01-1-1z\"/><path d=\"M10 9V6h3M13 6l3-2M13 4h3\"/></svg>",
+    "biohazard-cleanup": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"8.5\" r=\"3\"/><circle cx=\"7.5\" cy=\"15\" r=\"3\"/><circle cx=\"16.5\" cy=\"15\" r=\"3\"/><circle cx=\"12\" cy=\"13\" r=\"1.3\"/></svg>"
   },
   "CORE_SLUGS": [
+    "biohazard-cleanup",
     "crime-scene-cleanup",
     "biohazard-waste-disposal",
     "vehicle-cleanup",

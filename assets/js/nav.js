@@ -2,6 +2,7 @@
    The homepage (index.html) has its own inline copy of this logic — kept separate so it isn't disturbed. */
 (function () {
   var CORE = [
+    ["Biohazard Cleanup", "biohazard-cleanup"],
     ["Crime Scene Cleanup", "crime-scene-cleanup"],
     ["Biohazard Waste Disposal", "biohazard-waste-disposal"],
     ["Vehicle Cleanup", "vehicle-cleanup"],

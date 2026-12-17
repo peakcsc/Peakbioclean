@@ -173,5 +173,42 @@ module.exports = [
 <h2>Get a straight answer for your space</h2>
 <p>Pricing depends on square footage, number of rooms or pieces of furniture, and condition of the carpet, so we always give an honest estimate before starting. If you want to know what it would cost for your specific office, home, or rental unit in South Florida, <a href="/carpet-extraction-cleaning/">see our Commercial Steam Cleaning &amp; Carpet Extraction page</a> or <a href="/#contact">call us</a> directly.</p>
 `
+  },
+  {
+    slug: 'what-is-biohazard-cleanup',
+    title: 'What Is Biohazard Cleanup and When Do You Need It?',
+    description: 'A plain-English explanation of what biohazard cleanup actually involves, which situations require it, how it differs from regular cleaning, and what to look for in a biohazard cleanup company.',
+    date: '2026-12-17',
+    category: 'Biohazard',
+    bodyHtml: `
+<p>"Biohazard cleanup" gets used as a catch-all term, so it's worth answering plainly: what is it, exactly, and how do you know if your situation actually needs it rather than a regular cleaning service?</p>
+<h2>What biohazard cleanup actually means</h2>
+<p>Biohazard cleanup is the safe removal and decontamination of blood, bodily fluids, and other biologically hazardous materials from a property. It's regulated work — technicians need bloodborne-pathogen training, proper personal protective equipment, and EPA-registered hospital-grade disinfectants, and contaminated materials have to be disposed of as regulated biohazard waste rather than ordinary trash. A standard janitorial or house-cleaning service isn't equipped or certified to do this safely or legally.</p>
+<h2>Situations that typically require biohazard cleanup</h2>
+<ul>
+<li>Crime scenes, once law enforcement has released the property</li>
+<li>Unattended or undiscovered deaths</li>
+<li>Suicide or traumatic-incident scenes</li>
+<li>Decomposition (human or animal)</li>
+<li>Significant blood or bodily-fluid exposure from an accident or medical event</li>
+<li>Hoarding situations where biohazard conditions (spoiled materials, waste, pest contamination) are present</li>
+<li>Sewage backups and certain infectious-disease exposures</li>
+</ul>
+<p>If a situation involves blood, bodily fluids, or decomposition, it's safer to assume it needs professional biohazard remediation rather than attempt to clean it yourself — both because of real health risks (bloodborne pathogens like HIV and hepatitis, bacteria, and other contaminants) and because materials can appear clean on the surface while remaining contaminated underneath.</p>
+<h2>How it's different from regular cleaning</h2>
+<p>Regular cleaning is about appearance and everyday sanitation. Biohazard cleanup is about eliminating a genuine health hazard at the source — which often means assessing what's underneath the surface. Porous materials like carpet, drywall, grout, and subflooring can absorb contamination that a visual inspection won't catch, so a proper job includes testing and, where needed, removing and replacing affected materials rather than just disinfecting the top layer.</p>
+<h2>What a professional biohazard cleanup involves</h2>
+<ul>
+<li>An initial assessment to determine the scope of contamination</li>
+<li>Safe removal of contaminated and non-salvageable materials</li>
+<li>Hospital-grade disinfection of the affected area</li>
+<li>Odor neutralization at the source, not just masking it</li>
+<li>Regulated transport and disposal of biohazard waste, with documentation</li>
+</ul>
+<h2>What to look for in a biohazard cleanup company</h2>
+<p>Ask directly about licensing, insurance, and bonding; whether technicians are OSHA trained and the company is EPA compliant; whether they provide documentation for your insurance claim; and whether they're available on short notice, since these situations are rarely convenient. A company that answers these questions clearly and doesn't pressure you is usually a good sign.</p>
+<h2>If you're dealing with this right now</h2>
+<p>Peak Bio-Clean is a licensed, insured biohazard remediation company serving Miami-Dade, Broward, and Palm Beach counties, available 24/7. <a href="/biohazard-cleanup/">See our biohazard cleanup page</a> for more detail, or <a href="/#contact">call us</a> directly — we'll walk you through exactly what's involved for your specific situation before any work begins.</p>
+`
   }
 ];

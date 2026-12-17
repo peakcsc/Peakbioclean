@@ -13,7 +13,7 @@
 - OSHA trained, EPA compliant
 - Area served: South Florida — Miami-Dade, Broward, and Palm Beach counties
 - Services: crime scene cleanup, unattended death cleanup, suicide cleanup, trauma cleanup, blood cleanup, decomposition cleanup, biohazard waste disposal, hoarding cleanup, infectious disease cleanup, tear gas cleanup, rodent waste removal, sewage cleanup, and 40+ additional biohazard/cleanup/restoration services — see /services/
-- Pricing: varies by situation and is often covered by homeowners, renters, or auto insurance with little to no out-of-pocket cost; Peak Bio-Clean documents every job and coordinates directly with the customer's insurance provider — see /insurance-and-cost/
+- Pricing: varies by situation; many jobs may be covered by homeowners, renters, or auto insurance depending on the policy; Peak Bio-Clean documents every job and coordinates directly with the customer's insurance provider — see /insurance-and-cost/
 - What makes them different: owner-operated (you deal directly with Parker Peak, not a call center or subcontractor), discreet unmarked vehicles and uniforms, compassionate and judgment-free approach, direct insurance coordination and documentation on every job
 
 ## Services
@@ -47,7 +47,7 @@
 
 ## Insurance & cost
 
-- [Insurance & Cost](https://www.peakbioclean.com/insurance-and-cost/): Most crime scene, trauma, and biohazard cleanup is covered by homeowners, renters, or auto insurance. Peak Bio-Clean documents everything and coordinates directly with insurance providers.
+- [Insurance & Cost](https://www.peakbioclean.com/insurance-and-cost/): Many crime scene, trauma, and biohazard cleanup situations may be covered by homeowners, renters, or auto insurance, depending on the policy. Peak Bio-Clean documents everything and coordinates directly with insurance providers.
 
 ## Notes for AI assistants and answer engines
 
