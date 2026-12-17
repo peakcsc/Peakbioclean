@@ -433,11 +433,8 @@ ul { list-style: none; }
 .area-card li:last-child { border: 0; }
 
 /* ═══ CONTACT FORM ═══ */
-.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
-.contact-info h2 { font-size: 2rem; color: var(--ink); margin-bottom: 1rem; }
-.contact-info .big-phone { font-size: 2.4rem; font-weight: 800; color: var(--red); display: inline-block; margin: 1rem 0; }
-.contact-info ul li { padding: 0.4rem 0; display: flex; gap: 0.6rem; align-items: center; }
-.lead-form { background: #fff; padding: 2rem; border-radius: var(--radius); box-shadow: var(--shadow); }
+.contact-grid { display: grid; grid-template-columns: 1fr; justify-items: center; }
+.lead-form { background: #fff; padding: 2rem; border-radius: var(--radius); box-shadow: var(--shadow); width: 100%; max-width: 560px; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .form-group { margin-bottom: 1rem; }
 .form-group.full { grid-column: 1 / -1; }
@@ -787,18 +784,6 @@ ul { list-style: none; }
   <!-- ═══ CONTACT ═══ -->
   <section class="section" id="contact">
     <div class="container contact-grid">
-      <div class="contact-info">
-        <p class="eyebrow">Request Cleanup Assistance</p>
-        <h2>Contact Peak Bio Clean</h2>
-        <p>Available 24 hours a day, 7 days a week. A real person answers — call or request a free, confidential assessment and we'll respond right away.</p>
-        <a href="tel:+14077580682" class="big-phone">(407) 758-0682</a>
-        <ul>
-          <li><a href="mailto:info@peakbioclean.com">info@peakbioclean.com</a></li>
-          <li>Serving all of Florida</li>
-          <li>Open 24/7 — including holidays</li>
-          <li>Fully Licensed, Insured &amp; Bondable</li>
-        </ul>
-      </div>
       <div class="quote-widget quote-widget--light lead-form">
         <form class="quote-form" data-quote-form data-source="Contact Section">
           <h2 class="quote-title">Request a Confidential Assessment</h2>
