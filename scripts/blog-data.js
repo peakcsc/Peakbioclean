@@ -5,7 +5,7 @@ module.exports = [
   {
     slug: 'does-insurance-cover-crime-scene-cleanup',
     title: 'Does Insurance Cover Crime Scene and Biohazard Cleanup in Florida?',
-    description: 'A plain-English breakdown of when homeowners, renters, and auto insurance typically cover crime scene, trauma, and biohazard cleanup in Florida — and what to do if you’re not sure.',
+    description: 'When homeowners, renters, and auto insurance typically cover crime scene, trauma, and biohazard cleanup in Florida — and what to do if you’re not sure.',
     date: '2026-08-15',
     category: 'Insurance & Cost',
     bodyHtml: `
@@ -29,7 +29,7 @@ module.exports = [
   {
     slug: 'what-happens-after-an-unattended-death',
     title: 'What Happens After an Unattended Death: A Guide for Families and Property Managers',
-    description: 'A step-by-step, compassionate guide to what happens after an unattended death is discovered — who to call, what the property owner is responsible for, and what cleanup actually involves.',
+    description: 'What happens after an unattended death is discovered — who to call, what the property owner is responsible for, and what cleanup involves.',
     date: '2026-08-20',
     category: 'Unattended Death',
     bodyHtml: `
@@ -57,7 +57,7 @@ module.exports = [
   {
     slug: 'hoarding-disorder-signs-and-cleanup',
     title: 'Hoarding Disorder: Signs, When to Step In, and What Cleanup Actually Involves',
-    description: 'How to recognize hoarding disorder in a loved one or tenant, when and how to step in, and what a professional, judgment-free hoarding cleanout actually looks like.',
+    description: 'How to recognize hoarding disorder in a loved one or tenant, when to step in, and what a judgment-free professional hoarding cleanout looks like.',
     date: '2026-08-27',
     category: 'Hoarding',
     bodyHtml: `
@@ -89,7 +89,7 @@ module.exports = [
   {
     slug: 'who-is-responsible-for-crime-scene-cleanup-in-florida',
     title: 'Who Is Responsible for Cleaning a Crime Scene in Florida?',
-    description: 'Police, the medical examiner, and crime scene units investigate — but who actually cleans up afterward? Here’s how responsibility and cost work for crime scene cleanup in Florida.',
+    description: 'Police and the medical examiner investigate — but who actually cleans up afterward? How responsibility and cost work for crime scene cleanup in Florida.',
     date: '2026-09-03',
     category: 'Crime Scene Cleanup',
     bodyHtml: `
@@ -109,7 +109,7 @@ module.exports = [
 <li>Coordination with your insurance company, where applicable</li>
 </ul>
 <h2>Who pays for it</h2>
-<p>In most cases, this is covered under homeowners, renters, or business insurance as a sudden, accidental loss — see our <a href="/does-insurance-cover-crime-scene-cleanup/">guide to insurance coverage for crime scene cleanup</a> for more detail. We'll also work directly with families and property owners paying out of pocket.</p>
+<p>In most cases, this is covered under homeowners, renters, or business insurance as a sudden, accidental loss — see our <a href="/blog/does-insurance-cover-crime-scene-cleanup/">guide to insurance coverage for crime scene cleanup</a> for more detail. We'll also work directly with families and property owners paying out of pocket.</p>
 <h2>What to do right now if you're facing this</h2>
 <p>Once the scene is released, call a licensed biohazard remediation company before attempting to enter or clean the area yourself. <a href="/crime-scene-cleanup/">Peak Bio-Clean is available 24/7</a> across South Florida, and we'll talk you through exactly what happens next.</p>
 `
@@ -117,7 +117,7 @@ module.exports = [
   {
     slug: 'how-long-does-biohazard-cleanup-take',
     title: 'How Long Does Biohazard Cleanup Take? What to Expect',
-    description: 'A realistic timeline for crime scene, trauma, unattended death, and hoarding cleanup — what affects how long it takes, and what happens on each day of the process.',
+    description: 'A realistic timeline for crime scene, trauma, unattended death, and hoarding cleanup — what affects how long it takes, day by day.',
     date: '2026-09-08',
     category: 'What to Expect',
     bodyHtml: `
@@ -143,7 +143,7 @@ module.exports = [
   {
     slug: 'commercial-steam-cleaning-carpet-extraction-guide',
     title: 'Commercial Steam Cleaning & Carpet Extraction: What It Is and When You Need It',
-    description: 'What commercial steam cleaning and hot-water carpet extraction actually involve, how it differs from shampooing or rental machines, how often offices and rentals should have it done, and why South Florida humidity makes it matter even more.',
+    description: 'What commercial steam cleaning and hot-water carpet extraction involve, how it differs from shampooing, and why South Florida humidity makes it matter more.',
     date: '2026-12-16',
     category: 'Deep Cleaning',
     bodyHtml: `
@@ -177,7 +177,7 @@ module.exports = [
   {
     slug: 'what-is-biohazard-cleanup',
     title: 'What Is Biohazard Cleanup and When Do You Need It?',
-    description: 'A plain-English explanation of what biohazard cleanup actually involves, which situations require it, how it differs from regular cleaning, and what to look for in a biohazard cleanup company.',
+    description: 'What biohazard cleanup actually involves, which situations require it, how it differs from regular cleaning, and what to look for in a company.',
     date: '2026-12-17',
     category: 'Biohazard',
     bodyHtml: `
@@ -214,7 +214,7 @@ module.exports = [
   {
     slug: 'what-does-hoarding-cleanup-really-look-like-photos',
     title: 'What Does Hoarding Cleanup Really Look Like? Real Before Photos From Two South Florida Homes',
-    description: 'Real, unedited photos from two severe hoarding cleanup jobs in South Florida — what the clutter, grime, and biohazard conditions actually look like, room by room, and what professional cleanout involves.',
+    description: 'Real, unedited photos from two severe hoarding cleanup jobs in South Florida — what the clutter and grime actually look like, room by room.',
     date: '2026-12-17',
     category: 'Hoarding',
     bodyHtml: `
@@ -256,7 +256,7 @@ module.exports = [
   {
     slug: 'what-equipment-do-professional-biohazard-cleaners-use',
     title: 'What Equipment Do Professional Biohazard Cleaners Use? A Real Look Inside Our Kit',
-    description: 'A real, photographed look at the PPE, HEPA filtration equipment, and biohazard waste containment professional cleanup crews use — and why household cleaning products and a trash bag are not enough.',
+    description: 'A real look at the PPE, HEPA filtration, and biohazard waste containment professional crews use — and why household supplies aren\'t enough.',
     date: '2026-12-17',
     category: 'Biohazard',
     bodyHtml: `
@@ -294,7 +294,7 @@ module.exports = [
   {
     slug: 'commercial-fire-damage-cleanup-what-to-expect',
     title: 'Commercial Fire Damage Cleanup: What Business Owners Should Expect',
-    description: 'What actually happens after a commercial or warehouse fire — from debris removal to smoke and soot cleanup — with real photos from a South Florida commercial fire-damage job.',
+    description: 'What happens after a commercial or warehouse fire — from debris removal to smoke and soot cleanup — with real photos from a South Florida job.',
     date: '2026-12-17',
     category: 'Fire Damage',
     bodyHtml: `
@@ -325,7 +325,7 @@ module.exports = [
   {
     slug: 'professional-vehicle-interior-cleaning-what-to-expect',
     title: 'Professional Vehicle Interior Cleaning: What a Full Vehicle Decontamination Involves',
-    description: 'What happens during professional vehicle interior cleanup — from blood and biohazard removal after an accident to full decontamination, disinfection, and odor removal — and why it is different from a car wash or detail.',
+    description: 'What happens during professional vehicle interior cleanup — from blood removal after an accident to full decontamination and odor removal.',
     date: '2026-12-18',
     category: 'Vehicle Cleanup',
     bodyHtml: `
@@ -361,7 +361,7 @@ module.exports = [
   {
     slug: 'how-to-remove-allergens-from-your-car',
     title: 'How to Remove Allergens From Your Car: Pet Dander, Mold, and Dust Hiding in Your Vehicle',
-    description: 'Where allergens actually accumulate inside a vehicle — the A/C system, upholstery, carpet, and trunk — and how professional interior cleaning removes pet dander, mold spores, pollen, and dust that trigger allergies and asthma.',
+    description: 'Where allergens accumulate inside a vehicle — the A/C system, upholstery, and carpet — and how professional cleaning removes what triggers allergies.',
     date: '2026-12-18',
     category: 'Vehicle Cleanup',
     bodyHtml: `
@@ -398,7 +398,7 @@ module.exports = [
   {
     slug: 'commercial-steam-cleaning-for-businesses',
     title: 'Commercial Steam Cleaning for Businesses: Restaurants, Offices, and Retail Spaces',
-    description: 'Why restaurants, offices, and retail businesses in South Florida rely on commercial-grade steam cleaning and hot-water carpet extraction for floors, carpets, and upholstery — and how often each type of business should schedule it.',
+    description: 'Why restaurants, offices, and retail businesses in South Florida rely on commercial-grade steam cleaning — and how often each type should schedule it.',
     date: '2026-12-18',
     category: 'Deep Cleaning',
     bodyHtml: `
@@ -429,7 +429,7 @@ module.exports = [
   {
     slug: 'what-is-hot-water-carpet-extraction',
     title: 'What Is Hot-Water Carpet Extraction? The Science Behind a True Deep Clean',
-    description: 'How hot-water carpet extraction actually works at the fiber level, why it outperforms shampooing, dry/bonnet cleaning, and rental machines, and what to ask a cleaning company before you book one.',
+    description: 'How hot-water carpet extraction actually works at the fiber level, why it outperforms shampooing, and what to ask a cleaning company before you book.',
     date: '2026-12-18',
     category: 'Deep Cleaning',
     bodyHtml: `

@@ -68,6 +68,44 @@
     });
   }
 
+  // Photo gallery: category filters + click-to-enlarge lightbox
+  var galleryGrid = document.getElementById('galleryGrid');
+  var lightbox = document.getElementById('lightbox');
+  if (galleryGrid && lightbox) {
+    var lbImg = document.getElementById('lightboxImg');
+    var lbCaption = document.getElementById('lightboxCaption');
+    var lbLink = document.getElementById('lightboxLink');
+    var lbClose = document.getElementById('lightboxClose');
+    var items = galleryGrid.querySelectorAll('.gallery-item');
+
+    Array.prototype.forEach.call(document.querySelectorAll('.gallery-filter'), function (btn) {
+      btn.addEventListener('click', function () {
+        Array.prototype.forEach.call(document.querySelectorAll('.gallery-filter'), function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        var filter = btn.dataset.filter;
+        Array.prototype.forEach.call(items, function (item) {
+          item.classList.toggle('is-hidden', filter !== 'all' && item.dataset.filter !== filter);
+        });
+      });
+    });
+
+    function openLightbox(item) {
+      lbImg.src = item.querySelector('img').src;
+      lbImg.alt = item.querySelector('img').alt;
+      lbCaption.textContent = item.querySelector('img').alt;
+      lbLink.href = item.dataset.href || '/services/';
+      lightbox.classList.add('is-open');
+    }
+    function closeLightbox() { lightbox.classList.remove('is-open'); }
+
+    Array.prototype.forEach.call(items, function (item) {
+      item.addEventListener('click', function (e) { e.preventDefault(); openLightbox(item); });
+    });
+    if (lbClose) lbClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLightbox(); });
+  }
+
   // Tap-to-play lite YouTube embed: loads the iframe only after a click
   Array.prototype.forEach.call(document.querySelectorAll('.yt-short[data-yt-id]'), function (btn) {
     btn.addEventListener('click', function () {

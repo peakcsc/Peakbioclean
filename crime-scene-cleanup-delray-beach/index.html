@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Crime Scene Cleanup in Delray Beach, FL | 24/7 Peak Bio-Clean</title>
+<title>Crime Scene Cleanup in Delray Beach, FL</title>
 <meta name="description" content="Crime Scene Cleanup in Delray Beach, Florida. Available 24/7, licensed and insured, discreet response. Call (407) 758-0682 for immediate help." />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <meta name="author" content="Peak Bio-Clean" />
@@ -15,14 +15,14 @@
 <meta name="geo.region" content="US-FL" />
 <meta name="geo.placename" content="Florida" />
 <meta property="og:site_name" content="Peak Bio-Clean" />
-<meta property="og:title" content="Crime Scene Cleanup in Delray Beach, FL | 24/7 Peak Bio-Clean" />
+<meta property="og:title" content="Crime Scene Cleanup in Delray Beach, FL" />
 <meta property="og:description" content="Crime Scene Cleanup in Delray Beach, Florida. Available 24/7, licensed and insured, discreet response. Call (407) 758-0682 for immediate help." />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:url" content="https://www.peakbioclean.com/crime-scene-cleanup-delray-beach/" />
 <meta property="og:image" content="https://www.peakbioclean.com/og-image.png" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Crime Scene Cleanup in Delray Beach, FL | 24/7 Peak Bio-Clean" />
+<meta name="twitter:title" content="Crime Scene Cleanup in Delray Beach, FL" />
 <meta name="twitter:description" content="Crime Scene Cleanup in Delray Beach, Florida. Available 24/7, licensed and insured, discreet response. Call (407) 758-0682 for immediate help." />
 <meta name="twitter:image" content="https://www.peakbioclean.com/og-image.png" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","serviceType":"Crime Scene Cleanup","name":"Crime Scene Cleanup — Delray Beach, FL","description":"Certified remediation of crime scenes once authorities have released the property.","provider":{"@type":"LocalBusiness","name":"Peak Bio-Clean","telephone":"+14077580682","url":"https://www.peakbioclean.com"},"areaServed":{"@type":"City","name":"Delray Beach"}}</script>
@@ -252,7 +252,7 @@ ul { list-style: none; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 0.9rem; }
 .hero-tiles-label { margin: 1.4rem 0 0.6rem; color: #cfe0f4; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
 .hero-tiles { display: flex; flex-wrap: wrap; gap: 0.9rem; }
-.hero-tile { display: flex; align-items: center; gap: 0.7rem; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); border-radius: 50px; padding: 0.4rem 1.1rem 0.4rem 0.4rem; cursor: pointer; transition: background 0.15s ease, transform 0.15s ease; font-family: var(--font); }
+.hero-tile { display: flex; align-items: center; gap: 0.7rem; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); border-radius: 50px; padding: 0.4rem 1.1rem 0.4rem 0.4rem; cursor: pointer; transition: background 0.15s ease, transform 0.15s ease; font-family: var(--font); text-decoration: none; }
 .hero-tile:hover { background: rgba(255,255,255,0.22); transform: translateY(-2px); }
 .hero-tile-img { width: 46px; height: 46px; border-radius: 50%; overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
 .hero-tile-img img { width: 100%; height: 100%; object-fit: cover; }
@@ -300,6 +300,14 @@ ul { list-style: none; }
 .svc-track { display: flex; gap: 2rem; width: max-content; animation: svcScroll 70s linear infinite; }
 .svc-marquee:hover .svc-track { animation-play-state: paused; }
 @keyframes svcScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* Auto-scrolling real-photo gallery marquee */
+.gallery-marquee { overflow: hidden; padding: 0.5rem 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.gallery-marquee-track { display: flex; gap: 1rem; width: max-content; animation: svcScroll 60s linear infinite; }
+.gallery-marquee:hover .gallery-marquee-track { animation-play-state: paused; }
+.gallery-marquee-track a { flex: 0 0 auto; width: 220px; height: 150px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: block; position: relative; }
+.gallery-marquee-track img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 600px) { .gallery-marquee-track a { width: 160px; height: 112px; } }
+@media (prefers-reduced-motion: reduce) { .gallery-marquee-track { animation: none; flex-wrap: wrap; justify-content: center; width: 100%; } }
 .svc-orb { flex: 0 0 auto; width: 130px; display: flex; flex-direction: column; align-items: center; gap: 0.65rem; text-align: center; color: var(--ink); }
 .svc-orb .orb { width: 94px; height: 94px; border-radius: 50%; background: var(--blue-light); display: flex; align-items: center; justify-content: center; transition: transform .2s, background .2s; }
 .svc-orb:hover .orb { background: var(--blue); transform: translateY(-4px); }
@@ -476,6 +484,21 @@ ul { list-style: none; }
 .icp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
 .job-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin: 1rem 0 2rem; }
 .job-gallery img { width: 100%; height: 150px; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
+.gallery-filters { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.75rem; }
+.gallery-filter { background: var(--gray-light); border: 1px solid var(--border); color: var(--text); font-weight: 600; font-size: 0.85rem; padding: 0.7rem 1.1rem; border-radius: 50px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; min-height: 44px; }
+.gallery-filter:hover { background: var(--blue-light); }
+.gallery-filter.is-active { background: var(--blue); color: #fff; border-color: var(--blue); }
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.gallery-item { position: relative; display: block; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); aspect-ratio: 4/3; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+.gallery-item:hover img { transform: scale(1.06); }
+.gallery-item-tag { position: absolute; left: 0.6rem; bottom: 0.6rem; background: rgba(10,20,35,0.72); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 0.3rem 0.7rem; border-radius: 50px; }
+.gallery-item.is-hidden { display: none; }
+.lightbox { display: none; position: fixed; inset: 0; z-index: 500; background: rgba(5,10,20,0.92); flex-direction: column; align-items: center; justify-content: center; padding: 2rem 1.25rem; text-align: center; }
+.lightbox.is-open { display: flex; }
+.lightbox img { max-width: min(92vw, 900px); max-height: 68vh; border-radius: var(--radius); box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+.lightbox p { color: #e7eefa; margin: 1rem 0 0.75rem; max-width: 640px; }
+.lightbox-close { position: absolute; top: 1.25rem; right: 1.5rem; background: none; border: none; color: #fff; font-size: 2.2rem; line-height: 1; cursor: pointer; }
 .icp-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; box-shadow: var(--shadow); }
 .icp-card h3 { color: var(--blue-dark); margin-bottom: 0.6rem; font-size: 1.1rem; }
 .icp-card a.btn { margin-top: 1rem; }
@@ -522,6 +545,7 @@ ul { list-style: none; }
       <li><a href="/#about">About</a></li>
       <li class="has-dropdown"><a href="/services/">Services <span class="caret">▼</span></a><div class="mega-menu" id="megaMenu"></div></li>
       <li class="has-dropdown areas-dd"><a href="/#areas">Service Areas <span class="caret">▼</span></a><div class="mega-menu counties" id="countiesMenu"></div></li>
+      <li><a href="/gallery/">Gallery</a></li>
       <li><a href="/vendor-partners/">Partners</a></li>
       <li><a href="/blog/">Blog</a></li>
       <li><a href="/#contact">Contact</a></li>
@@ -625,6 +649,7 @@ ul { list-style: none; }
           <li><a href="/#why">Why Choose Us</a></li>
           <li><a href="/#areas">Service Areas</a></li>
           <li><a href="/#contact">Contact</a></li>
+          <li><a href="/gallery/">Photo Gallery</a></li>
           <li><a href="/blog/">Blog</a></li>
           <li><a href="/vendor-partners/">Referral Partners</a></li>
           <li><a href="/insurance-and-cost/">Insurance &amp; Cost</a></li>
@@ -636,7 +661,6 @@ ul { list-style: none; }
           <li><a href="/miami-dade-county/">Miami-Dade County</a></li>
           <li><a href="/broward-county/">Broward County</a></li>
           <li><a href="/palm-beach-county/">Palm Beach County</a></li>
-          <li><a href="/hillsborough-county/">Hillsborough County</a></li>
           <li><a href="/#areas">All of Florida</a></li>
         </ul>
       </div>

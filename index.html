@@ -360,6 +360,14 @@ ul { list-style: none; }
 .svc-track { display: flex; gap: 2rem; width: max-content; animation: svcScroll 70s linear infinite; }
 .svc-marquee:hover .svc-track { animation-play-state: paused; }
 @keyframes svcScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* Auto-scrolling real-photo gallery marquee */
+.gallery-marquee { overflow: hidden; padding: 0.5rem 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.gallery-marquee-track { display: flex; gap: 1rem; width: max-content; animation: svcScroll 60s linear infinite; }
+.gallery-marquee:hover .gallery-marquee-track { animation-play-state: paused; }
+.gallery-marquee-track a { flex: 0 0 auto; width: 220px; height: 150px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: block; position: relative; }
+.gallery-marquee-track img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 600px) { .gallery-marquee-track a { width: 160px; height: 112px; } }
+@media (prefers-reduced-motion: reduce) { .gallery-marquee-track { animation: none; flex-wrap: wrap; justify-content: center; width: 100%; } }
 .svc-orb { flex: 0 0 auto; width: 130px; display: flex; flex-direction: column; align-items: center; gap: 0.65rem; text-align: center; color: var(--ink); }
 .svc-orb .orb { width: 94px; height: 94px; border-radius: 50%; background: var(--blue-light); display: flex; align-items: center; justify-content: center; transition: transform .2s, background .2s; }
 .svc-orb:hover .orb { background: var(--blue); transform: translateY(-4px); }
@@ -544,6 +552,7 @@ ul { list-style: none; }
         <li><a href="#about">About</a></li>
         <li class="has-dropdown"><a href="#services">Services <span class="caret">▼</span></a><div class="mega-menu" id="megaMenu"></div></li>
         <li class="has-dropdown areas-dd"><a href="#areas">Service Areas <span class="caret">▼</span></a><div class="mega-menu counties" id="countiesMenu"></div></li>
+        <li><a href="/gallery/">Gallery</a></li>
         <li><a href="/vendor-partners/">Partners</a></li>
         <li><a href="/blog/">Blog</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -567,7 +576,7 @@ ul { list-style: none; }
         <a href="tel:+14077580682" class="btn btn-red">Call Now — (407) 758-0682</a>
         <a href="#contact" class="btn btn-outline">Request Cleanup Assistance</a>
       </div>
-      <p class="hero-tiles-label">Tap a service to get started:</p>
+      <p class="hero-tiles-label">Tap a service to learn more:</p>
       <div class="hero-tiles">
         <a class="hero-tile" href="/vehicle-cleanup/">
           <span class="hero-tile-img hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16l1.6-5.2A2 2 0 018.5 9.4h7a2 2 0 011.9 1.4L19 16"/><path d="M4 16h16v3h-2v-1H6v1H4z"/><circle cx="7.5" cy="16.5" r="1.1"/><circle cx="16.5" cy="16.5" r="1.1"/></svg></span>
@@ -665,10 +674,23 @@ ul { list-style: none; }
     </div>
   </section>
 
+  <!-- ═══ REAL JOB PHOTOS ═══ -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="text-center">
+        <p class="eyebrow">See Our Work</p>
+        <h2 class="section-title">Real Photos From Real Jobs</h2>
+        <p class="section-sub">No stock photos — these are actual before and in-progress photos from our South Florida cleanup jobs.</p>
+      </div>
+      <div class="gallery-marquee"><div class="gallery-marquee-track" id="galleryMarqueeTrack"></div></div>
+      <div class="text-center" style="margin-top:2rem;"><a href="/gallery/" class="btn btn-red">View Full Photo Gallery</a></div>
+    </div>
+  </section>
+
   <!-- ═══ INTRO ═══ -->
   <section class="section intro" id="about">
     <div class="container intro-grid">
-      <div class="intro-photo"><img src="assets/photos/technician-portrait-blue2.png" alt="Peak Bio-Clean technician in a protective respirator" /></div>
+      <div class="intro-photo"><img src="assets/photos/technician-portrait-blue2.webp" alt="Peak Bio-Clean technician in a protective respirator" loading="lazy" width="700" height="933" /></div>
       <div>
         <p class="eyebrow">A Passion to Help</p>
         <h2>Here for You During Life's Hardest Moments</h2>
@@ -691,19 +713,19 @@ ul { list-style: none; }
       <p class="section-sub">Biohazard remediation is regulated work. Our team is trained and equipped to meet the standards that keep you and your property safe.</p>
       <div class="cert-strip">
         <div class="cert-badge-img" title="OSHA — Occupational Safety and Health Administration">
-          <img src="assets/certs/osha.png" alt="OSHA — Occupational Safety and Health Administration" />
+          <img src="assets/certs/osha.png" alt="OSHA — Occupational Safety and Health Administration" loading="lazy" />
         </div>
         <div class="cert-badge-img" title="EPA — Environmental Protection Agency">
-          <img src="assets/certs/epa.png" alt="U.S. Environmental Protection Agency" />
+          <img src="assets/certs/epa.png" alt="U.S. Environmental Protection Agency" loading="lazy" />
         </div>
         <div class="cert-badge-img" title="HAZWOPER Training">
-          <img src="assets/certs/hazwoper.png" alt="HAZWOPER Training" />
+          <img src="assets/certs/hazwoper.png" alt="HAZWOPER Training" loading="lazy" />
         </div>
         <div class="cert-badge-img" title="Bloodborne Pathogens Trained">
-          <img src="assets/certs/bloodborne.png" alt="Bloodborne Pathogens Trained" />
+          <img src="assets/certs/bloodborne.png" alt="Bloodborne Pathogens Trained" loading="lazy" />
         </div>
         <div class="cert-badge-img" title="Florida Department of Health">
-          <img src="assets/certs/fl-dept-health.png" alt="Florida Department of Health" />
+          <img src="assets/certs/fl-dept-health.png" alt="Florida Department of Health" loading="lazy" />
         </div>
       </div>
     </div>
@@ -899,6 +921,7 @@ ul { list-style: none; }
             <li><a href="#why">Why Choose Us</a></li>
             <li><a href="#areas">Service Areas</a></li>
             <li><a href="#contact">Contact</a></li>
+            <li><a href="/gallery/">Photo Gallery</a></li>
             <li><a href="/blog/">Blog</a></li>
             <li><a href="/vendor-partners/">Referral Partners</a></li>
             <li><a href="/insurance-and-cost/">Insurance &amp; Cost</a></li>
@@ -910,7 +933,6 @@ ul { list-style: none; }
             <li><a href="/miami-dade-county/">Miami-Dade County</a></li>
             <li><a href="/broward-county/">Broward County</a></li>
             <li><a href="/palm-beach-county/">Palm Beach County</a></li>
-            <li><a href="/hillsborough-county/">Hillsborough County</a></li>
             <li><a href="#areas">All of Florida</a></li>
           </ul>
         </div>
@@ -1027,6 +1049,29 @@ if (servicesTrack) {
 }
 var mm = document.getElementById('megaMenu');
 if (mm) { mm.innerHTML = CORE.map(function(x){return '<a href="/'+x[1]+'/"><span class="mm-icon">'+svcIcon(x[1])+'</span>'+x[0]+'</a>';}).join('') + '<a href="/services/"><span class="mm-icon">'+ICON+'</span>All Services</a>'; }
+
+// Homepage real-photo marquee
+var GALLERY_PHOTOS = [
+  ["assets/photos/hoarding/property-a-2.webp", "Hoarding cleanup job — kitchen counter buried in clutter"],
+  ["assets/photos/equipment/kit-flatlay-1.webp", "Biohazard cleanup kit staged before a job"],
+  ["assets/photos/hoarding/property-b-7.webp", "Hoarding cleanup job — living room covered in clutter"],
+  ["assets/photos/commercial/warehouse-debris-1.webp", "Commercial fire damage cleanup — collapsed racking and debris"],
+  ["assets/photos/hoarding/property-a-7.webp", "Hoarding cleanup job — bathtub with heavy grime buildup"],
+  ["assets/photos/equipment/service-van-interior.webp", "Peak Bio-Clean service van with labeled biohazard waste containers"],
+  ["assets/photos/hoarding/property-b-2.webp", "Hoarding cleanup job — hallway and bookshelves full of items"],
+  ["assets/photos/hoarding/property-a-9.webp", "Hoarding cleanup job — bathroom sink in need of restoration"],
+  ["assets/photos/commercial/warehouse-debris-2.webp", "Commercial fire damage cleanup — fire-damaged warehouse interior"],
+  ["assets/photos/hoarding/property-b-5.webp", "Hoarding cleanup job — hallway closet packed with items"],
+  ["assets/photos/equipment/kit-flatlay-3.webp", "Biohazard cleanup supplies — gloves, respirator, and spray bottles"],
+  ["assets/photos/vehicle-cleaning.webp", "Peak Bio-Clean technician cleaning a vehicle interior"],
+  ["assets/photos/hoarding/property-a-3.webp", "Hoarding cleanup job — bedroom filled with boxes and debris"],
+  ["assets/photos/hoarding/property-b-8.webp", "Hoarding cleanup job — den packed with furniture and boxes"]
+];
+var galleryMarqueeTrack = document.getElementById('galleryMarqueeTrack');
+if (galleryMarqueeTrack) {
+  var photos = GALLERY_PHOTOS.map(function(p){return '<a href="/gallery/"><img src="'+p[0]+'" alt="'+p[1]+'" loading="lazy" /></a>';}).join('');
+  galleryMarqueeTrack.innerHTML = photos + photos;
+}
 var COUNTIES = ["Broward","Miami-Dade","Palm Beach"];
 function countySlug(c){return c.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');}
 function countyName(slug){for(var i=0;i<COUNTIES.length;i++){if(countySlug(COUNTIES[i])===slug)return COUNTIES[i];}return null;}

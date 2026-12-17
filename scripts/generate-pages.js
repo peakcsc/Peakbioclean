@@ -60,6 +60,14 @@ function esc(s) {
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+// Appends a brand suffix to a <title> only if it still fits a search-result-friendly length,
+// so long page titles don't get truncated mid-brand in Google's results.
+function brandTitle(base, suffix, max) {
+  max = max || 60;
+  const full = `${base} ${suffix}`;
+  return full.length <= max ? full : base;
+}
+
 const TODAY = new Date().toISOString().slice(0, 10);
 const TODAY_LABEL = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' });
 
@@ -91,6 +99,21 @@ const EXTRA_CSS = `
 .icp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
 .job-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin: 1rem 0 2rem; }
 .job-gallery img { width: 100%; height: 150px; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
+.gallery-filters { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.75rem; }
+.gallery-filter { background: var(--gray-light); border: 1px solid var(--border); color: var(--text); font-weight: 600; font-size: 0.85rem; padding: 0.7rem 1.1rem; border-radius: 50px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; min-height: 44px; }
+.gallery-filter:hover { background: var(--blue-light); }
+.gallery-filter.is-active { background: var(--blue); color: #fff; border-color: var(--blue); }
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.gallery-item { position: relative; display: block; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); aspect-ratio: 4/3; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+.gallery-item:hover img { transform: scale(1.06); }
+.gallery-item-tag { position: absolute; left: 0.6rem; bottom: 0.6rem; background: rgba(10,20,35,0.72); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 0.3rem 0.7rem; border-radius: 50px; }
+.gallery-item.is-hidden { display: none; }
+.lightbox { display: none; position: fixed; inset: 0; z-index: 500; background: rgba(5,10,20,0.92); flex-direction: column; align-items: center; justify-content: center; padding: 2rem 1.25rem; text-align: center; }
+.lightbox.is-open { display: flex; }
+.lightbox img { max-width: min(92vw, 900px); max-height: 68vh; border-radius: var(--radius); box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+.lightbox p { color: #e7eefa; margin: 1rem 0 0.75rem; max-width: 640px; }
+.lightbox-close { position: absolute; top: 1.25rem; right: 1.5rem; background: none; border: none; color: #fff; font-size: 2.2rem; line-height: 1; cursor: pointer; }
 .icp-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; box-shadow: var(--shadow); }
 .icp-card h3 { color: var(--blue-dark); margin-bottom: 0.6rem; font-size: 1.1rem; }
 .icp-card a.btn { margin-top: 1rem; }
@@ -201,6 +224,7 @@ ${jsonLdBlocks}
       <li><a href="/#about">About</a></li>
       <li class="has-dropdown"><a href="/services/">Services <span class="caret">▼</span></a><div class="mega-menu" id="megaMenu"></div></li>
       <li class="has-dropdown areas-dd"><a href="/#areas">Service Areas <span class="caret">▼</span></a><div class="mega-menu counties" id="countiesMenu"></div></li>
+      <li><a href="/gallery/">Gallery</a></li>
       <li><a href="/vendor-partners/">Partners</a></li>
       <li><a href="/blog/">Blog</a></li>
       <li><a href="/#contact">Contact</a></li>
@@ -245,6 +269,7 @@ ${bodyHtml}
           <li><a href="/#why">Why Choose Us</a></li>
           <li><a href="/#areas">Service Areas</a></li>
           <li><a href="/#contact">Contact</a></li>
+          <li><a href="/gallery/">Photo Gallery</a></li>
           <li><a href="/blog/">Blog</a></li>
           <li><a href="/vendor-partners/">Referral Partners</a></li>
           <li><a href="/insurance-and-cost/">Insurance &amp; Cost</a></li>
@@ -256,7 +281,6 @@ ${bodyHtml}
           <li><a href="/miami-dade-county/">Miami-Dade County</a></li>
           <li><a href="/broward-county/">Broward County</a></li>
           <li><a href="/palm-beach-county/">Palm Beach County</a></li>
-          <li><a href="/hillsborough-county/">Hillsborough County</a></li>
           <li><a href="/#areas">All of Florida</a></li>
         </ul>
       </div>
@@ -331,11 +355,21 @@ const GALLERIES = {
   ]
 };
 
+// Full photo gallery (/gallery/) — every real job photo, grouped by category with a link back to the matching service page.
+const GALLERY_CATEGORIES = [
+  { key: 'hoarding', label: 'Hoarding Cleanup', href: '/hoarding-cleanup/', items: GALLERIES['hoarding-cleanup'] },
+  { key: 'equipment', label: 'Biohazard Equipment', href: '/biohazard-waste-disposal/', items: GALLERIES['biohazard-waste-disposal'] },
+  { key: 'commercial', label: 'Fire & Commercial Damage', href: '/fire-damage-cleanup/', items: GALLERIES['fire-damage-cleanup'] },
+  { key: 'vehicle', label: 'Vehicle Cleanup', href: '/vehicle-cleanup/', items: [
+    { src: '/assets/photos/vehicle-cleaning.webp', alt: 'Peak Bio-Clean technician cleaning a vehicle interior' }
+  ] }
+];
+
 // ============================= SERVICE PAGES =============================
 SERVICES.forEach(([name, slug]) => {
   const d = SVC[slug];
   if (!d) return;
-  const title = `${d.title} in South Florida | 24/7 Peak Bio-Clean`;
+  const title = brandTitle(`${d.title} in South Florida`, '| 24/7 Peak Bio-Clean');
   const description = `${d.sub} Available 24/7 across South Florida. Licensed, insured, and discreet. Call ${PHONE_DISPLAY} for immediate help.`;
   const canonical = `${DOMAIN}/${slug}/`;
   const videoId = VIDEOS[slug];
@@ -514,7 +548,7 @@ SERVICES.forEach(([name, slug]) => {
 // ============================= COUNTY PAGES =============================
 COUNTIES.forEach(name => {
   const slug = countySlug(name);
-  const title = `Biohazard & Crime Scene Cleanup in ${name} County, FL | Peak Bio-Clean`;
+  const title = brandTitle(`Biohazard & Crime Scene Cleanup in ${name} County, FL`, '| Peak Bio-Clean');
   const description = `Peak Bio-Clean provides 24/7 crime scene, trauma, and biohazard cleanup in ${name} County, Florida. Licensed, insured, discreet. Call ${PHONE_DISPLAY}.`;
   const canonical = `${DOMAIN}/${slug}-county/`;
   const jsonLd = JSON.stringify({
@@ -617,7 +651,7 @@ CITIES.forEach(city => {
     const d = SVC[slug];
     if (!d) return;
     const pagePath = `${slug}-${city.slug}`;
-    const title = `${d.title} in ${city.name}, FL | 24/7 Peak Bio-Clean`;
+    const title = brandTitle(`${d.title} in ${city.name}, FL`, '| 24/7 Peak Bio-Clean');
     const description = `${d.title} in ${city.name}, Florida. Available 24/7, licensed and insured, discreet response. Call ${PHONE_DISPLAY} for immediate help.`;
     const canonical = `${DOMAIN}/${pagePath}/`;
     const jsonLd = JSON.stringify({
@@ -759,7 +793,7 @@ BLOG_POSTS.forEach(post => {
 </section>
 `;
   writePage(`/blog/${post.slug}`, pageShell({
-    title: `${post.title} | Peak Bio-Clean Blog`,
+    title: brandTitle(post.title, '| Peak Bio-Clean Blog', 65),
     description: post.description,
     canonical, bodyHtml, jsonLd,
     breadcrumb: [['Home', DOMAIN + '/'], ['Blog', DOMAIN + '/blog/'], [post.title, null]]
@@ -945,6 +979,69 @@ PARTNERS.forEach(p => {
     breadcrumb: [['Home', DOMAIN + '/'], ['Insurance & Cost', null]]
   }));
   addSitemap('/insurance-and-cost/', '0.6');
+}
+
+// ============================= PHOTO GALLERY PAGE =============================
+{
+  const filterBar = `<div class="gallery-filters">
+    <button type="button" class="gallery-filter is-active" data-filter="all">All Photos</button>
+    ${GALLERY_CATEGORIES.map(c => `<button type="button" class="gallery-filter" data-filter="${c.key}">${esc(c.label)}</button>`).join('')}
+  </div>`;
+  const grid = GALLERY_CATEGORIES.map(c => c.items.map(item => `
+    <a href="${item.src}" class="gallery-item" data-filter="${c.key}" data-category="${esc(c.label)}" data-href="${c.href}">
+      <img src="${item.src}" alt="${esc(item.alt)}" loading="lazy" />
+      <span class="gallery-item-tag">${esc(c.label)}</span>
+    </a>`).join('')).join('');
+  const jsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'ImageGallery',
+    name: 'Peak Bio-Clean Job Site Photo Gallery',
+    description: 'Real photos from Peak Bio-Clean hoarding, biohazard, and fire-damage cleanup jobs across South Florida.',
+    url: `${DOMAIN}/gallery/`,
+    image: GALLERY_CATEGORIES.flatMap(c => c.items.map(i => DOMAIN + i.src))
+  });
+  const bodyHtml = `
+<section class="subhero">
+  <div class="container">
+    <p class="breadcrumbs"><a href="/">Home</a> / Photo Gallery</p>
+    <p class="eyebrow">See Our Work</p>
+    <h1>Real Job Photos From South Florida</h1>
+    <p class="lead">No stock photos — these are real before and in-progress photos from Peak Bio-Clean hoarding, biohazard, and fire-damage cleanup jobs across Miami-Dade, Broward, and Palm Beach counties.</p>
+    <div class="hero-cta">
+      <a href="tel:${PHONE_TEL}" class="btn btn-red">Call Now — ${PHONE_DISPLAY}</a>
+      <a href="/#contact" class="btn btn-outline" style="color:#fff;border-color:#fff;">Request Cleanup Assistance</a>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    ${filterBar}
+    <div class="gallery-grid" id="galleryGrid">${grid}</div>
+  </div>
+</section>
+<section class="section" style="padding-top:0;">
+  <div class="container text-center">
+    <h2>Need This Handled at Your Property?</h2>
+    <p class="section-sub">Whatever you're facing, we've likely already handled something similar. Call us 24/7 for an honest, judgment-free assessment.</p>
+    <a href="tel:${PHONE_TEL}" class="btn btn-red">Call ${PHONE_DISPLAY}</a>
+    <a href="/#contact" class="btn btn-outline" style="margin-left:0.75rem;">Request Assessment</a>
+  </div>
+</section>
+<div class="lightbox" id="lightbox">
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+  <img src="" alt="" id="lightboxImg" />
+  <p id="lightboxCaption"></p>
+  <a href="#" id="lightboxLink" class="btn btn-red">View This Service →</a>
+</div>
+`;
+  writePage('/gallery', pageShell({
+    title: 'Photo Gallery | Real Cleanup Job Photos | Peak Bio-Clean',
+    description: 'Real, unedited photos from Peak Bio-Clean hoarding, biohazard, and fire-damage cleanup jobs across South Florida — see what our crews actually handle.',
+    canonical: `${DOMAIN}/gallery/`,
+    bodyHtml, jsonLd,
+    breadcrumb: [['Home', DOMAIN + '/'], ['Photo Gallery', null]]
+  }));
+  addSitemap('/gallery/', '0.7');
 }
 
 // ============================= SITEMAP =============================
