@@ -312,7 +312,7 @@ ul { list-style: none; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 0.9rem; }
 .hero-tiles-label { margin: 1.4rem 0 0.6rem; color: #cfe0f4; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
 .hero-tiles { display: flex; flex-wrap: wrap; gap: 0.9rem; }
-.hero-tile { display: flex; align-items: center; gap: 0.7rem; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); border-radius: 50px; padding: 0.4rem 1.1rem 0.4rem 0.4rem; cursor: pointer; transition: background 0.15s ease, transform 0.15s ease; font-family: var(--font); }
+.hero-tile { display: flex; align-items: center; gap: 0.7rem; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); border-radius: 50px; padding: 0.4rem 1.1rem 0.4rem 0.4rem; cursor: pointer; transition: background 0.15s ease, transform 0.15s ease; font-family: var(--font); text-decoration: none; }
 .hero-tile:hover { background: rgba(255,255,255,0.22); transform: translateY(-2px); }
 .hero-tile-img { width: 46px; height: 46px; border-radius: 50%; overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
 .hero-tile-img img { width: 100%; height: 100%; object-fit: cover; }
@@ -569,30 +569,30 @@ ul { list-style: none; }
       </div>
       <p class="hero-tiles-label">Tap a service to get started:</p>
       <div class="hero-tiles">
-        <button type="button" class="hero-tile" data-select-service="Vehicle Cleanup">
+        <a class="hero-tile" href="/vehicle-cleanup/">
           <span class="hero-tile-img hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16l1.6-5.2A2 2 0 018.5 9.4h7a2 2 0 011.9 1.4L19 16"/><path d="M4 16h16v3h-2v-1H6v1H4z"/><circle cx="7.5" cy="16.5" r="1.1"/><circle cx="16.5" cy="16.5" r="1.1"/></svg></span>
           <span class="hero-tile-label">Vehicle Cleanup</span>
-        </button>
-        <button type="button" class="hero-tile" data-select-service="Commercial Steam Cleaning & Carpet Extraction">
+        </a>
+        <a class="hero-tile" href="/carpet-extraction-cleaning/">
           <span class="hero-tile-img"><img src="assets/photos/vehicle-cleaning.webp" alt="Commercial steam cleaning and carpet extraction" loading="lazy" /></span>
           <span class="hero-tile-label">Commercial Steam Cleaning &amp; Carpet Extraction</span>
-        </button>
-        <button type="button" class="hero-tile" data-select-service="Biohazard Waste Disposal">
+        </a>
+        <a class="hero-tile" href="/biohazard-waste-disposal/">
           <span class="hero-tile-img hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3"/><circle cx="7.5" cy="15" r="3"/><circle cx="16.5" cy="15" r="3"/><circle cx="12" cy="13" r="1.3"/></svg></span>
           <span class="hero-tile-label">Biohazard Waste Disposal</span>
-        </button>
-        <button type="button" class="hero-tile" data-select-service="Mold Remediation">
+        </a>
+        <a class="hero-tile" href="/mold-remediation/">
           <span class="hero-tile-img hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="2"/><circle cx="15.5" cy="7.5" r="1.6"/><circle cx="16" cy="14" r="2.2"/><circle cx="9" cy="15.5" r="1.8"/><circle cx="12" cy="11" r="1.3"/></svg></span>
           <span class="hero-tile-label">Mold Remediation &amp; Removal</span>
-        </button>
-        <button type="button" class="hero-tile" data-select-service="Water Damage">
+        </a>
+        <a class="hero-tile" href="/water-damage-cleanup/">
           <span class="hero-tile-img hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 10a6 6 0 01-12 0c0-3 3-6 6-10z"/></svg></span>
           <span class="hero-tile-label">Water Damage Cleanup &amp; Repair</span>
-        </button>
-        <button type="button" class="hero-tile" data-select-service="Rodent Waste Removal">
+        </a>
+        <a class="hero-tile" href="/rodent-waste-removal/">
           <span class="hero-tile-img hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="13" r="5"/><circle cx="6.5" cy="8.5" r="2"/><path d="M14 14c3.5 0 5.5 2 6.5 4"/></svg></span>
           <span class="hero-tile-label">Rodent Waste Removal</span>
-        </button>
+        </a>
       </div>
     </div>
     <div class="hero-quote-card quote-widget">
@@ -1065,27 +1065,6 @@ document.querySelectorAll('.quote-chips').forEach(function (group) {
       chip.setAttribute('aria-pressed', 'true');
       hidden.value = chip.dataset.value;
     });
-  });
-});
-
-// Hero service tiles: clicking one jumps to the hero form and pre-selects that service
-document.querySelectorAll('[data-select-service]').forEach(function (tile) {
-  tile.addEventListener('click', function () {
-    var heroForm = document.querySelector('.hero-quote-card .quote-form');
-    if (!heroForm) return;
-    var group = heroForm.querySelector('.quote-chips[data-chip-group="service"]');
-    var hidden = heroForm.querySelector('input[name="service"]');
-    var chip = group && group.querySelector('.quote-chip[data-value="' + tile.dataset.selectService + '"]');
-    if (chip) {
-      chip.click();
-    } else if (group && hidden) {
-      group.querySelectorAll('.quote-chip').forEach(function (c) { c.classList.remove('is-selected'); c.setAttribute('aria-pressed', 'false'); });
-      hidden.value = tile.dataset.selectService;
-    }
-    var card = heroForm.closest('.hero-quote-card');
-    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    var nameInput = heroForm.querySelector('input[name="name"]');
-    if (nameInput) setTimeout(function () { nameInput.focus({ preventScroll: true }); }, 450);
   });
 });
 
