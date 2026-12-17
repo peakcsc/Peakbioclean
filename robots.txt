@@ -26,4 +26,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://www.peakbioclean.com/sitemap.xml
+Sitemap: https://peakbioclean.com/sitemap.xml

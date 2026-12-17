@@ -8,7 +8,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <meta name="author" content="Peak Bio-Clean" />
 <meta name="theme-color" content="#1965B1" />
-<link rel="canonical" href="https://www.peakbioclean.com/crime-scene-cleanup-doral/" />
+<link rel="canonical" href="https://peakbioclean.com/crime-scene-cleanup-doral/" />
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/favicon-32.png" />
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/logo/favicon-64.png" />
 <link rel="apple-touch-icon" href="/assets/logo/favicon-180.png" />
@@ -19,15 +19,15 @@
 <meta property="og:description" content="Crime Scene Cleanup in Doral, Florida. Available 24/7, licensed and insured, discreet response. Call (407) 758-0682 for immediate help." />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="en_US" />
-<meta property="og:url" content="https://www.peakbioclean.com/crime-scene-cleanup-doral/" />
-<meta property="og:image" content="https://www.peakbioclean.com/og-image.png" />
+<meta property="og:url" content="https://peakbioclean.com/crime-scene-cleanup-doral/" />
+<meta property="og:image" content="https://peakbioclean.com/og-image.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Crime Scene Cleanup in Doral, FL | 24/7 Peak Bio-Clean" />
 <meta name="twitter:description" content="Crime Scene Cleanup in Doral, Florida. Available 24/7, licensed and insured, discreet response. Call (407) 758-0682 for immediate help." />
-<meta name="twitter:image" content="https://www.peakbioclean.com/og-image.png" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","serviceType":"Crime Scene Cleanup","name":"Crime Scene Cleanup — Doral, FL","description":"Certified remediation of crime scenes once authorities have released the property.","provider":{"@type":"LocalBusiness","name":"Peak Bio-Clean","telephone":"+14077580682","url":"https://www.peakbioclean.com"},"areaServed":{"@type":"City","name":"Doral"}}</script>
+<meta name="twitter:image" content="https://peakbioclean.com/og-image.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","serviceType":"Crime Scene Cleanup","name":"Crime Scene Cleanup — Doral, FL","description":"Certified remediation of crime scenes once authorities have released the property.","provider":{"@type":"LocalBusiness","name":"Peak Bio-Clean","telephone":"+14077580682","url":"https://peakbioclean.com"},"areaServed":{"@type":"City","name":"Doral"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Peak Bio-Clean serve Doral?","acceptedAnswer":{"@type":"Answer","text":"Yes — Peak Bio-Clean serves all of Doral and the rest of Miami-Dade County, 24/7 including holidays."}},{"@type":"Question","name":"How fast can you respond in Doral?","acceptedAnswer":{"@type":"Answer","text":"We're available around the clock. Call (407) 758-0682 and a real person will talk you through what happens next immediately."}},{"@type":"Question","name":"How much does crime scene cleanup cost in Doral?","acceptedAnswer":{"@type":"Answer","text":"Cost varies by situation. Many crime scene cleanup services may be covered by homeowners, renters, or auto insurance, depending on your policy. Call for a free, honest estimate."}},{"@type":"Question","name":"Are you licensed and insured in Doral?","acceptedAnswer":{"@type":"Answer","text":"Yes. Peak Bio-Clean is licensed, insured, and bondable in Florida, and our technicians are OSHA trained and EPA compliant."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.peakbioclean.com/"},{"@type":"ListItem","position":2,"name":"Crime Scene Cleanup","item":"https://www.peakbioclean.com/crime-scene-cleanup/"},{"@type":"ListItem","position":3,"name":"Doral"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://peakbioclean.com/"},{"@type":"ListItem","position":2,"name":"Crime Scene Cleanup","item":"https://peakbioclean.com/crime-scene-cleanup/"},{"@type":"ListItem","position":3,"name":"Doral"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -292,7 +292,14 @@ ul { list-style: none; }
 .intro h2 { font-size: 2rem; color: var(--ink); margin-bottom: 1rem; }
 
 /* ═══ SERVICES ═══ */
-.services { background: var(--gray-light); }
+.services {
+  position: relative; overflow: hidden; color: #fff;
+  background: url('assets/photos/equipment/service-van-interior.webp') center 60% / cover no-repeat;
+}
+.services .eyebrow { color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.65), 0 1px 12px rgba(0,0,0,0.5); }
+.services .section-title { color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,0.7), 0 1px 16px rgba(0,0,0,0.55); }
+.services .svc-orb { color: #fff; }
+.services .svc-orb .label { color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.75), 0 1px 10px rgba(0,0,0,0.6); }
 .services-note { background: #fff; border-left: 4px solid var(--blue); padding: 1rem 1.5rem; border-radius: 8px; max-width: 760px; margin: 0 auto 3rem; color: var(--ink); box-shadow: var(--shadow); }
 .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1.25rem; }
 /* Auto-scrolling services marquee */
@@ -302,12 +309,21 @@ ul { list-style: none; }
 @keyframes svcScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 /* Auto-scrolling real-photo gallery marquee */
 .gallery-marquee { overflow: hidden; padding: 0.5rem 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.gallery-marquee-track { display: flex; gap: 1rem; width: max-content; animation: svcScroll 60s linear infinite; }
+.gallery-marquee-track { display: flex; gap: 1.5rem; width: max-content; animation: svcScroll 75s linear infinite; }
 .gallery-marquee:hover .gallery-marquee-track { animation-play-state: paused; }
-.gallery-marquee-track a { flex: 0 0 auto; width: 220px; height: 150px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: block; position: relative; }
+.gallery-marquee-track a { flex: 0 0 auto; width: 480px; height: 340px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: block; position: relative; }
 .gallery-marquee-track img { width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 600px) { .gallery-marquee-track a { width: 160px; height: 112px; } }
+@media (max-width: 900px) { .gallery-marquee-track a { width: 360px; height: 255px; } }
+@media (max-width: 600px) { .gallery-marquee-track a { width: 280px; height: 200px; } }
 @media (prefers-reduced-motion: reduce) { .gallery-marquee-track { animation: none; flex-wrap: wrap; justify-content: center; width: 100%; } }
+/* Auto-scrolling certifications marquee, directly under the hero */
+.cert-marquee { background: #fff; overflow: hidden; padding: 1.5rem 0; border-bottom: 1px solid var(--border); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.cert-marquee-track { display: flex; gap: 3.5rem; width: max-content; align-items: center; animation: svcScroll 40s linear infinite; }
+.cert-marquee:hover .cert-marquee-track { animation-play-state: paused; }
+.cert-marquee-track .cert-item { flex: 0 0 auto; width: 150px; height: 84px; display: flex; align-items: center; justify-content: center; }
+.cert-marquee-track .cert-item img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+@media (max-width: 600px) { .cert-marquee-track .cert-item { width: 110px; height: 64px; } }
+@media (prefers-reduced-motion: reduce) { .cert-marquee-track { animation: none; flex-wrap: wrap; justify-content: center; width: 100%; } }
 .svc-orb { flex: 0 0 auto; width: 130px; display: flex; flex-direction: column; align-items: center; gap: 0.65rem; text-align: center; color: var(--ink); }
 .svc-orb .orb { width: 94px; height: 94px; border-radius: 50%; background: var(--blue-light); display: flex; align-items: center; justify-content: center; transition: transform .2s, background .2s; }
 .svc-orb:hover .orb { background: var(--blue); transform: translateY(-4px); }
@@ -316,6 +332,7 @@ ul { list-style: none; }
 .svc-orb .label { font-size: 0.82rem; font-weight: 600; line-height: 1.25; }
 .service-card .svc-card-sub { font-size: 0.8rem; color: var(--gray); font-weight: 400; margin-top: 0.5rem; line-height: 1.4; }
 @media (prefers-reduced-motion: reduce) { .svc-track { animation: none; flex-wrap: wrap; justify-content: center; width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .svc-track [aria-hidden="true"], .gallery-marquee-track [aria-hidden="true"], .cert-marquee-track [aria-hidden="true"] { display: none; } }
 .service-card {
   background: #fff; border-radius: var(--radius); padding: 1.75rem 1.25rem; text-align: center;
   box-shadow: 0 4px 16px rgba(0,0,0,.07); transition: transform .2s, box-shadow .2s; border-bottom: 4px solid transparent;

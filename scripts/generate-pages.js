@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const DOMAIN = 'https://www.peakbioclean.com';
+const DOMAIN = 'https://peakbioclean.com';
 const PHONE_DISPLAY = '(407) 758-0682';
 const PHONE_TEL = '+14077580682';
 
@@ -370,7 +370,7 @@ SERVICES.forEach(([name, slug]) => {
   const d = SVC[slug];
   if (!d) return;
   const title = brandTitle(`${d.title} in South Florida`, '| 24/7 Peak Bio-Clean');
-  const description = `${d.sub} Available 24/7 across South Florida. Licensed, insured, and discreet. Call ${PHONE_DISPLAY} for immediate help.`;
+  const description = `${d.sub} Available 24/7 in South Florida. Call ${PHONE_DISPLAY}.`;
   const canonical = `${DOMAIN}/${slug}/`;
   const videoId = VIDEOS[slug];
   const videoHtml = videoId ? `
@@ -600,6 +600,7 @@ COUNTIES.forEach(name => {
       <p>Our technicians are OSHA trained, EPA compliant, and fully licensed, insured, and bondable in Florida. We coordinate directly with your insurance provider whenever possible to reduce your out-of-pocket cost.</p>
       <h2>Our Services in ${esc(name)} County</h2>
       <div class="pill-row">${coreServiceLinks}</div>
+      ${name === 'Broward' ? `<p>In Broward County, we're frequently called for <a href="/crime-scene-cleanup-hollywood/">crime scene cleanup in Hollywood</a>, as well as Fort Lauderdale, Pembroke Pines, Miramar, and Coral Springs.</p>` : ''}
       <h2 style="margin-top:2rem;">Our Process</h2>
       <ul class="sub-list">
         <li>Call anytime, 24/7 — a real person answers immediately</li>
