@@ -352,7 +352,12 @@ ul { list-style: none; }
 .intro h2 { font-size: 2rem; color: var(--ink); margin-bottom: 1rem; }
 
 /* ═══ SERVICES ═══ */
-.services { background: var(--gray-light); }
+.services {
+  position: relative; overflow: hidden; color: #fff;
+  background: linear-gradient(115deg, rgba(19,78,137,0.90), rgba(8,22,38,0.90)), url('assets/photos/equipment/service-van-interior.webp') center 60% / cover no-repeat;
+}
+.services .eyebrow { color: #cfe0f4; }
+.services .section-title { color: #fff; }
 .services-note { background: #fff; border-left: 4px solid var(--blue); padding: 1rem 1.5rem; border-radius: 8px; max-width: 760px; margin: 0 auto 3rem; color: var(--ink); box-shadow: var(--shadow); }
 .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1.25rem; }
 /* Auto-scrolling services marquee */
