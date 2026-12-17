@@ -321,5 +321,144 @@ module.exports = [
 <h2>If you're facing fire damage at a commercial property</h2>
 <p>Peak Bio-Clean handles fire damage cleanup and restoration for homes and businesses across South Florida, available 24/7. <a href="/fire-damage-cleanup/">See our fire damage cleanup page</a> for more detail, or <a href="/#contact">call us</a> directly to get an assessment started right away.</p>
 `
+  },
+  {
+    slug: 'professional-vehicle-interior-cleaning-what-to-expect',
+    title: 'Professional Vehicle Interior Cleaning: What a Full Vehicle Decontamination Involves',
+    description: 'What happens during professional vehicle interior cleanup — from blood and biohazard removal after an accident to full decontamination, disinfection, and odor removal — and why it is different from a car wash or detail.',
+    date: '2026-12-18',
+    category: 'Vehicle Cleanup',
+    bodyHtml: `
+<p>A vehicle is a small, enclosed space — which means when something happens inside one (an accident, a medical event, a biohazard exposure), it can be just as serious a cleanup job as a room in a house, just on a smaller scale. Here's what's actually involved in a professional vehicle decontamination, and why it's a different service than a car wash or standard detail.</p>
+<img src="/assets/photos/vehicle-cleaning.webp" alt="Peak Bio-Clean technician cleaning a vehicle interior" style="width:100%;max-width:480px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,0.12);margin:1rem 0 0.5rem;" loading="lazy" />
+<h2>When a vehicle needs biohazard-level cleaning, not just detailing</h2>
+<ul>
+<li>A car accident involving blood or injury</li>
+<li>A medical event — someone becoming seriously ill, or passing away, inside the vehicle</li>
+<li>A body or decomposition odor from a vehicle left sitting (common with repossessions, estate vehicles, and abandoned cars)</li>
+<li>Significant bodily fluid exposure from illness, injury, or an incident involving a passenger</li>
+<li>Biohazard waste or contamination carried into a vehicle from another job site</li>
+</ul>
+<h2>Why a car wash or detail shop can't handle this</h2>
+<p>Standard detailing is built to make a vehicle look and smell clean on the surface. It isn't equipped — legally or practically — to handle bloodborne pathogens, regulated biohazard waste, or the kind of contamination that soaks into seat foam, carpet padding, and the gaps beneath interior panels. Most detail shops will (correctly) decline this type of job and refer it to a licensed biohazard company.</p>
+<h2>What professional vehicle decontamination actually involves</h2>
+<ul>
+<li><strong>Assessment</strong> — identifying every affected surface, including spots that aren't visible from a quick look, like under seats, inside door panels, and within carpet padding</li>
+<li><strong>Safe removal of contaminated materials</strong> — in severe cases, this can mean removing and replacing carpet, seat padding, or other interior components that can't be fully decontaminated</li>
+<li><strong>Hospital-grade disinfection</strong> of every affected surface, using products rated for bloodborne pathogens</li>
+<li><strong>HEPA filtration and vacuuming</strong> to remove particulates from the cabin air and upholstery that standard vacuums leave behind</li>
+<li><strong>Odor neutralization at the source</strong> — not an air freshener or ozone mask, but actually treating what's causing the odor</li>
+<li><strong>Regulated disposal</strong> of any contaminated materials removed, with documentation</li>
+</ul>
+<h2>Fleets, rideshare, and rental vehicles</h2>
+<p>We also work with rideshare and taxi drivers, rental and fleet companies, and dealerships that need a vehicle brought back to a safe, sellable, or driveable condition after an incident — often on a tight turnaround, since a vehicle sitting idle is lost income.</p>
+<h2>Insurance</h2>
+<p>Vehicle biohazard cleanup is typically covered under the comprehensive portion of an auto insurance policy, separate from collision coverage. We can document the job in a way that's straightforward for your adjuster to process.</p>
+<h2>If you're dealing with this right now</h2>
+<p>Peak Bio-Clean handles private and emergency vehicle decontamination across South Florida, 24/7. <a href="/vehicle-cleanup/">See our vehicle cleanup page</a> for more detail, or <a href="/#contact">call us</a> directly — we can usually tell you over the phone what's involved for your specific situation.</p>
+`
+  },
+  {
+    slug: 'how-to-remove-allergens-from-your-car',
+    title: 'How to Remove Allergens From Your Car: Pet Dander, Mold, and Dust Hiding in Your Vehicle',
+    description: 'Where allergens actually accumulate inside a vehicle — the A/C system, upholstery, carpet, and trunk — and how professional interior cleaning removes pet dander, mold spores, pollen, and dust that trigger allergies and asthma.',
+    date: '2026-12-18',
+    category: 'Vehicle Cleanup',
+    bodyHtml: `
+<p>If you start sneezing, get a stuffy nose, or feel your eyes itch within a few minutes of getting in your car — and it eases up once you're somewhere else — your vehicle's interior is a strong suspect. Cars are small, mostly sealed environments that trap allergens far more effectively than a room in a house, and most people never think to address it the same way they would their home.</p>
+<h2>Where allergens actually hide in a vehicle</h2>
+<ul>
+<li><strong>The cabin air filter and HVAC system</strong> — this is the big one. A dirty or saturated cabin air filter doesn't just let allergens through, it can actively grow mold and bacteria that get blown directly at your face every time the A/C or heat runs.</li>
+<li><strong>Seat upholstery and seams</strong> — fabric seats especially trap pet dander, dust, and pollen deep in the weave, well below what a quick vacuum reaches.</li>
+<li><strong>Carpet and floor mats</strong> — tracked-in pollen, dust, and mold spores (especially from damp shoes or wet umbrellas) settle into carpet fibers and padding.</li>
+<li><strong>Headliner and trunk</strong> — often overlooked, but humidity and moisture exposure can lead to mold growth in both areas, especially in a humid climate like South Florida's.</li>
+</ul>
+<h2>Why South Florida makes this worse</h2>
+<p>High humidity means moisture that gets into a car — from a wet swimsuit, rain-soaked shoes, a spilled drink, or just condensation — takes longer to fully dry out than it would in a drier climate. That extended damp period is exactly what mold and mildew need to take hold in carpet, seat padding, and the HVAC system, which then continuously circulates spores through the cabin.</p>
+<h2>Who notices this the most</h2>
+<ul>
+<li>Parents of kids with allergies or asthma who spend a lot of time in car seats and booster seats</li>
+<li>Pet owners whose dog or cat rides in the vehicle regularly</li>
+<li>Rideshare and taxi drivers, whose vehicles see far more passengers (and far more allergen sources) than an average car</li>
+<li>Anyone who's recently bought a used vehicle and doesn't know its full history</li>
+</ul>
+<h2>Why vacuuming at home isn't enough</h2>
+<p>A standard vacuum — even a good one — mostly picks up surface debris. It doesn't reach allergens embedded deep in seat foam or carpet padding, and it does nothing for a contaminated cabin air filter or HVAC system, which will simply keep recirculating the problem. This is the same reason allergists often recommend professional deep cleaning for a home with an allergy sufferer — a vehicle is no different, just smaller.</p>
+<h2>What a professional allergen removal service includes</h2>
+<ul>
+<li>Hot-water extraction of seats, carpet, and floor mats — the same deep-cleaning method used on carpet and upholstery in homes and offices, sized for a vehicle interior</li>
+<li>HEPA vacuuming to capture fine particulates that standard vacuums leave behind</li>
+<li>Full interior disinfection, addressing surfaces where mold or bacteria can grow</li>
+<li>Odor and allergen treatment targeted at the source, not masked with a scent</li>
+</ul>
+<h2>Get your vehicle's interior properly cleaned</h2>
+<p>Peak Bio-Clean provides deep interior vehicle cleaning across South Florida, including allergen removal for families, pet owners, and drivers who spend significant time in their vehicle. <a href="/vehicle-cleanup/">See our vehicle cleanup page</a>, or <a href="/#contact">call us</a> to ask whether your vehicle could benefit from a deep clean.</p>
+`
+  },
+  {
+    slug: 'commercial-steam-cleaning-for-businesses',
+    title: 'Commercial Steam Cleaning for Businesses: Restaurants, Offices, and Retail Spaces',
+    description: 'Why restaurants, offices, and retail businesses in South Florida rely on commercial-grade steam cleaning and hot-water carpet extraction for floors, carpets, and upholstery — and how often each type of business should schedule it.',
+    date: '2026-12-18',
+    category: 'Deep Cleaning',
+    bodyHtml: `
+<p>For a business, dirty carpet, grimy floors, or stained upholstery aren't just a cosmetic issue — they affect customer impressions, employee health, lease compliance, and in some cases health inspection results. Commercial-grade steam cleaning is built around the realities businesses actually deal with: heavy foot traffic, tight schedules, and the need for a space to be usable again fast.</p>
+<h2>Restaurants and food service</h2>
+<p>Kitchen floors accumulate grease, food residue, and bacteria that standard mopping can't fully break down — and that buildup is exactly what health inspectors look for. Commercial steam cleaning uses high heat and pressure to break down grease at a level regular mopping doesn't reach, and dining area carpets and booth upholstery benefit from the same hot-water extraction used elsewhere, which also helps control odor in a space where food smells can otherwise linger.</p>
+<h2>Offices and professional spaces</h2>
+<p>Office carpet takes a steady beating from daily foot traffic, rolling chairs, and the occasional spilled coffee — and because clients and employees both notice it, worn or stained carpet affects the impression a business makes before anyone says a word. Beyond appearance, carpet that isn't regularly deep-cleaned also accumulates dust and allergens that circulate through an office's air, which matters for employee comfort and sick-day frequency.</p>
+<h2>Retail and customer-facing spaces</h2>
+<p>Entryways and high-traffic lanes in retail spaces wear out carpet and flooring far faster than the rest of the store, since they trap dirt, moisture, and debris tracked in from outside. Waiting areas and fitting rooms with upholstered furniture also need regular attention, since they see constant use by different customers.</p>
+<h2>Why commercial-grade equipment matters specifically for businesses</h2>
+<ul>
+<li><strong>Faster drying time</strong> — commercial extraction equipment removes far more moisture on the spot than consumer-grade machines, which matters when a business can't afford to close or restrict an area for a full day or two while carpet dries.</li>
+<li><strong>Scheduling around business hours</strong> — most commercial jobs are done overnight or during off-hours specifically so there's zero disruption to operations the next business day.</li>
+<li><strong>Consistency across larger spaces</strong> — commercial equipment is built to clean large square footage evenly, which matters for a space the size of an office floor, restaurant dining room, or retail store.</li>
+</ul>
+<h2>How often should a business schedule steam cleaning?</h2>
+<ul>
+<li><strong>Restaurants and food service:</strong> kitchen floors and high-grease areas typically need attention monthly to quarterly; dining area carpet and upholstery every 3-6 months</li>
+<li><strong>Offices:</strong> every 6-12 months for general carpet, with entryways and high-traffic lanes benefiting from more frequent attention</li>
+<li><strong>Retail:</strong> entryways and fitting rooms every 3-6 months; general sales floor carpet every 6-12 months</li>
+<li><strong>Any business with a health inspection, lease requirement, or client-facing standard</strong> should treat these as a minimum, not a maximum</li>
+</ul>
+<h2>Get a straight quote for your business</h2>
+<p>Pricing depends on square footage and the type of space, and we always provide an honest estimate before starting. <a href="/carpet-extraction-cleaning/">See our Commercial Steam Cleaning &amp; Carpet Extraction page</a> for more detail, or <a href="/#contact">call us</a> to schedule an assessment for your restaurant, office, or retail space.</p>
+`
+  },
+  {
+    slug: 'what-is-hot-water-carpet-extraction',
+    title: 'What Is Hot-Water Carpet Extraction? The Science Behind a True Deep Clean',
+    description: 'How hot-water carpet extraction actually works at the fiber level, why it outperforms shampooing, dry/bonnet cleaning, and rental machines, and what to ask a cleaning company before you book one.',
+    date: '2026-12-18',
+    category: 'Deep Cleaning',
+    bodyHtml: `
+<p>"Carpet cleaning" covers a few genuinely different methods, and a lot of what gets marketed as a deep clean is really a surface clean. If you want to understand what you're actually paying for, here's how hot-water extraction — the method most carpet manufacturers and the industry's own cleaning standard recommend — actually works.</p>
+<h2>The process, step by step</h2>
+<ul>
+<li><strong>Pre-inspection and pre-vacuum</strong> — removing loose dry soil before any liquid touches the carpet, since wet soil is far harder to remove</li>
+<li><strong>Pre-treatment</strong> — applying a cleaning solution to stains and high-traffic areas, giving it time to break down embedded soil before extraction</li>
+<li><strong>Hot-water injection</strong> — a machine sprays heated water mixed with a cleaning solution deep into the carpet fibers under pressure, which is what actually loosens dirt, oils, and residue bonded to the fiber — not just what's sitting on top</li>
+<li><strong>Immediate extraction</strong> — the same pass that injects the water also vacuums it back out, pulling the loosened dirt, allergens, and solution out of the carpet rather than leaving them behind to dry back in</li>
+<li><strong>Drying</strong> — properly done, extraction removes enough moisture that carpet dries within a few hours rather than staying damp for a day or more</li>
+</ul>
+<h2>Why this beats shampooing</h2>
+<p>Carpet shampooing applies a foaming detergent that's worked into the fibers and then mostly left to dry on its own. The problem: shampoo residue that isn't fully removed acts like a magnet for new dirt, which is why shampooed carpet often looks dirty again within weeks — faster than before it was cleaned.</p>
+<h2>Why this beats dry or bonnet cleaning</h2>
+<p>Dry and bonnet cleaning methods use minimal moisture and a rotating pad to lift surface soil. They're fast and low-risk for water damage, but they only clean the top of the carpet fiber — they don't reach soil, allergens, or biological residue that's worked its way down to the base of the fiber or into the padding underneath.</p>
+<h2>The industry standard: IICRC S100</h2>
+<p>The Institute of Inspection, Cleaning and Restoration Certification (IICRC) publishes S100, the recognized standard for professional carpet cleaning, which identifies hot-water extraction as the preferred method for a true deep clean of synthetic carpet. Most carpet manufacturer warranties reference this standard directly.</p>
+<h2>Why extraction power and drying time matter — especially in South Florida</h2>
+<p>Not all extraction equipment is equal. Weak suction leaves carpet over-wet, and in a humid climate like Miami-Dade, Broward, or Palm Beach County, carpet that stays damp for a day or two is at real risk of developing mold or a musty odor in the padding underneath — turning a cleaning service into a new problem. Commercial-grade equipment with strong recovery power is what makes the difference between carpet that's dry and fresh in a few hours versus carpet that creates a bigger issue than it solved.</p>
+<h2>What to ask a cleaning company before you book</h2>
+<ul>
+<li>Do they use truck-mounted or portable hot-water extraction equipment, and what's the typical drying time?</li>
+<li>What cleaning solution do they use, and is it fully rinsed and extracted, or left to dry in the carpet?</li>
+<li>Do they pre-treat stains and high-traffic areas before extraction?</li>
+<li>Can they provide before-and-after documentation, especially for a rental, insurance, or commercial job?</li>
+</ul>
+<h2>See it done the right way</h2>
+<p>Peak Bio-Clean uses professional hot-water extraction for homes, offices, and commercial spaces across South Florida. <a href="/carpet-extraction-cleaning/">See our Commercial Steam Cleaning &amp; Carpet Extraction page</a>, or <a href="/#contact">call us</a> for an honest estimate for your space.</p>
+`
   }
 ];
