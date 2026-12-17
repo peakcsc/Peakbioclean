@@ -210,5 +210,116 @@ module.exports = [
 <h2>If you're dealing with this right now</h2>
 <p>Peak Bio-Clean is a licensed, insured biohazard remediation company serving Miami-Dade, Broward, and Palm Beach counties, available 24/7. <a href="/biohazard-cleanup/">See our biohazard cleanup page</a> for more detail, or <a href="/#contact">call us</a> directly — we'll walk you through exactly what's involved for your specific situation before any work begins.</p>
 `
+  },
+  {
+    slug: 'what-does-hoarding-cleanup-really-look-like-photos',
+    title: 'What Does Hoarding Cleanup Really Look Like? Real Before Photos From Two South Florida Homes',
+    description: 'Real, unedited photos from two severe hoarding cleanup jobs in South Florida — what the clutter, grime, and biohazard conditions actually look like, room by room, and what professional cleanout involves.',
+    date: '2026-12-17',
+    category: 'Hoarding',
+    bodyHtml: `
+<p>Most people have never actually seen what severe hoarding looks like inside a home — only a vague idea from TV. The photos below are real, unedited "before" shots from two different hoarding cleanup jobs Peak Bio-Clean completed in South Florida. We're sharing them because families and property managers calling us for the first time usually want to know one thing: "Is what I'm dealing with normal, or is it worse than I think?" In our experience, it's almost always more common than people assume — and it's almost always fixable.</p>
+<h2>Property one: years of accumulation in a single-family home</h2>
+<p>This home had reached the point where entire rooms were no longer usable for their intended purpose. Hallways had narrowed to single-file paths, countertops and furniture were buried under stacked boxes and packages, and bathrooms had gone unmaintained long enough that grime had built up on every surface — tub, sink, toilet, and tile.</p>
+<div class="job-gallery">
+<img src="/assets/photos/hoarding/property-a-2.webp" alt="Hoarding cleanup before photo — kitchen counter buried under boxes and clutter" loading="lazy" />
+<img src="/assets/photos/hoarding/property-a-5.webp" alt="Hoarding cleanup before photo — kitchen packed wall to wall with boxes" loading="lazy" />
+<img src="/assets/photos/hoarding/property-a-3.webp" alt="Hoarding cleanup before photo — bedroom filled with boxes and debris" loading="lazy" />
+<img src="/assets/photos/hoarding/property-a-7.webp" alt="Hoarding cleanup before photo — bathtub with heavy years-long grime buildup" loading="lazy" />
+<img src="/assets/photos/hoarding/property-a-8.webp" alt="Hoarding cleanup before photo — toilet and bathroom floor needing deep biohazard cleaning" loading="lazy" />
+<img src="/assets/photos/hoarding/property-a-9.webp" alt="Hoarding cleanup before photo — bathroom sink coated in grime and mineral buildup" loading="lazy" />
+</div>
+<p>Bathrooms like this one are actually one of the more common calls we get. Once a bathroom becomes unusable, residents often stop using it entirely — which means the grime, mold, and bacterial buildup you see here can sit undisturbed for years. By the time we're called, it's no longer a cleaning job; it's a biohazard remediation job, because surfaces like these can harbor mold spores and bacteria deep in the grout and fixtures that a scrub brush won't reach.</p>
+<h2>Property two: a different home, the same underlying pattern</h2>
+<p>The second property tells a similar story but with its own layout — a den and bedrooms packed floor to ceiling, hallways and closets used as overflow storage, and belongings piled on beds and furniture to the point that the furniture itself was no longer usable.</p>
+<div class="job-gallery">
+<img src="/assets/photos/hoarding/property-b-7.webp" alt="Hoarding cleanup before photo — living room covered in clutter, boxes, and belongings" loading="lazy" />
+<img src="/assets/photos/hoarding/property-b-2.webp" alt="Hoarding cleanup before photo — hallway and bookshelves packed with items" loading="lazy" />
+<img src="/assets/photos/hoarding/property-b-3.webp" alt="Hoarding cleanup before photo — bedroom with cluttered bed and floor" loading="lazy" />
+<img src="/assets/photos/hoarding/property-b-5.webp" alt="Hoarding cleanup before photo — closet packed with stored items" loading="lazy" />
+<img src="/assets/photos/hoarding/property-b-8.webp" alt="Hoarding cleanup before photo — den packed with furniture and boxes" loading="lazy" />
+<img src="/assets/photos/hoarding/property-a-10.webp" alt="Hoarding cleanup before photo — cluttered bathroom floor" loading="lazy" />
+</div>
+<p>What both of these properties have in common is that the hoarding didn't happen overnight — it built up gradually, often over years, which is exactly why hoarding disorder is so hard for family members to address early. By the time anyone calls a professional crew, there's usually also a secondary layer of real health hazards: spoiled food, pest activity, blocked plumbing, or mold, layered on top of the clutter itself.</p>
+<h2>What we actually do once we arrive</h2>
+<ul>
+<li>A room-by-room walkthrough to separate what can be kept, donated, or must be discarded — ideally with the homeowner or family involved in those decisions</li>
+<li>Safe removal of clutter, waste, and any biohazard materials mixed in with belongings</li>
+<li>Full decontamination of affected surfaces — not just visible grime, but the mold and bacteria that build up underneath it</li>
+<li>Odor neutralization at the source</li>
+<li>Coordination with family members, property managers, or case workers throughout, with no judgment at any point in the process</li>
+</ul>
+<h2>If this looks familiar</h2>
+<p>If a home you're responsible for — your own, a family member's, or a rental property — is starting to look like what's in these photos, you're not alone, and it's not a sign you've failed. It's a solvable problem with the right crew. <a href="/hoarding-cleanup/">See our hoarding cleanup page</a> for details on how the process works, or <a href="/#contact">call us</a> directly for a confidential, judgment-free conversation about your specific situation.</p>
+`
+  },
+  {
+    slug: 'what-equipment-do-professional-biohazard-cleaners-use',
+    title: 'What Equipment Do Professional Biohazard Cleaners Use? A Real Look Inside Our Kit',
+    description: 'A real, photographed look at the PPE, HEPA filtration equipment, and biohazard waste containment professional cleanup crews use — and why household cleaning products and a trash bag are not enough.',
+    date: '2026-12-17',
+    category: 'Biohazard',
+    bodyHtml: `
+<p>One of the most common questions we get — usually from someone standing in front of a situation they weren't expecting to deal with — is some version of "can I just clean this myself?" The honest answer depends a lot on what's actually involved, and a big part of that answer comes down to equipment. Below is a real look at what a professional biohazard cleanup kit actually contains, staged before one of our jobs.</p>
+<h2>What's actually in a biohazard cleanup kit</h2>
+<div class="job-gallery">
+<img src="/assets/photos/equipment/kit-flatlay-1.webp" alt="Biohazard cleanup kit — PPE, waste bags, and disinfectant staged before a job" loading="lazy" />
+<img src="/assets/photos/equipment/kit-flatlay-3.webp" alt="Biohazard cleanup supplies — respirator, nitrile gloves, and spray bottles" loading="lazy" />
+<img src="/assets/photos/equipment/kit-flatlay-4.webp" alt="Biohazard waste bags and PPE staged outside a job site" loading="lazy" />
+</div>
+<ul>
+<li><strong>Full-face or half-face respirators</strong> — not paper dust masks. Biohazard situations can involve airborne pathogens and fumes that require actual respiratory protection with replaceable filter cartridges.</li>
+<li><strong>Heavy-duty nitrile gloves</strong>, often double-gloved, rated for bloodborne pathogen exposure.</li>
+<li><strong>Tyvek or similar full-body protective suits</strong>, to prevent any skin contact or cross-contamination between the affected area and anywhere else.</li>
+<li><strong>Color-coded, labeled biohazard waste bags</strong> (typically red) that meet regulated medical waste standards — not ordinary trash bags, which aren't rated to contain biohazard material or prevent leakage.</li>
+<li><strong>Hospital-grade, EPA-registered disinfectants</strong> formulated to kill bloodborne pathogens, not general-purpose household cleaners.</li>
+<li><strong>Specialized applicators and scraping tools</strong> for removing contaminated material from flooring, grout, and subflooring without spreading it further.</li>
+</ul>
+<h2>HEPA filtration — the equipment most people don't expect</h2>
+<div class="job-gallery">
+<img src="/assets/photos/equipment/kit-flatlay-2.webp" alt="Biohazard decontamination supplies staged on plastic sheeting before a job" loading="lazy" />
+</div>
+<p>A lot of biohazard and trauma situations involve more than what's visible on the surface. HEPA (high-efficiency particulate air) vacuums and air scrubbers are used to capture fine particulates, dust, and pathogens that would otherwise stay suspended in the air or resettle elsewhere in the home — something a regular household vacuum isn't built to contain.</p>
+<h2>The service vehicle itself</h2>
+<div class="job-gallery">
+<img src="/assets/photos/equipment/service-van-interior.webp" alt="Peak Bio-Clean service van interior with labeled biohazard waste containers" loading="lazy" />
+</div>
+<p>Biohazard waste can't legally leave a property in a regular trash bag in the back of a pickup truck. It has to be contained in labeled, leak-proof biohazard containers and transported for proper regulated disposal, with documentation (often called a manifest or chain-of-custody record) tracking it the whole way.</p>
+<h2>Why this matters if you're considering DIY cleanup</h2>
+<p>It's not about the mess looking bad — it's about what you can't see. Bloodborne pathogens, bacteria, and contamination can remain in porous materials (grout, subflooring, drywall) long after a surface looks clean, and standard household products and protective gear aren't designed to neutralize them or protect the person doing the cleaning. This is the core reason biohazard cleanup is a licensed, regulated trade rather than a weekend project.</p>
+<h2>If you're dealing with a biohazard situation</h2>
+<p>Peak Bio-Clean is licensed, insured, OSHA trained, and EPA compliant, serving Miami-Dade, Broward, and Palm Beach counties 24/7. <a href="/biohazard-waste-disposal/">See how our biohazard waste disposal process works</a>, or <a href="/#contact">call us</a> directly — we'll tell you honestly whether your situation needs a professional crew or not.</p>
+`
+  },
+  {
+    slug: 'commercial-fire-damage-cleanup-what-to-expect',
+    title: 'Commercial Fire Damage Cleanup: What Business Owners Should Expect',
+    description: 'What actually happens after a commercial or warehouse fire — from debris removal to smoke and soot cleanup — with real photos from a South Florida commercial fire-damage job.',
+    date: '2026-12-17',
+    category: 'Fire Damage',
+    bodyHtml: `
+<p>A fire at a commercial property or warehouse creates a different kind of mess than a typical house fire — more square footage, heavier structural debris, and often inventory or equipment losses layered on top of the building damage itself. Below are real photos from a commercial fire-damage cleanup job, showing what's actually involved in getting a property back to a safe, workable state.</p>
+<h2>What's left behind after a commercial fire</h2>
+<div class="job-gallery">
+<img src="/assets/photos/commercial/warehouse-debris-1.webp" alt="Commercial fire damage cleanup — collapsed racking and debris inside a burned warehouse" loading="lazy" />
+<img src="/assets/photos/commercial/warehouse-debris-2.webp" alt="Commercial fire damage cleanup — fire-damaged warehouse interior before debris removal" loading="lazy" />
+<img src="/assets/photos/commercial/warehouse-debris-3.webp" alt="Commercial fire damage cleanup — scorched structural debris piled for removal" loading="lazy" />
+</div>
+<p>In a warehouse or commercial fire, collapsed shelving and racking, scorched inventory, melted plastics, and structural debris typically cover the entire floor. Beyond what's visible, soot and smoke residue settle into every surface, and fire suppression efforts (water, foam, or sprinkler discharge) usually add water damage on top of the fire damage itself.</p>
+<h2>What the cleanup process actually involves</h2>
+<ul>
+<li><strong>Debris assessment and removal</strong> — clearing collapsed racking, damaged inventory, and structural debris before any restoration work can begin</li>
+<li><strong>Soot and residue removal</strong> — corrosive soot can continue damaging surfaces and equipment the longer it's left untreated, so this is typically prioritized early</li>
+<li><strong>Smoke odor neutralization</strong> — treating the source of smoke odor in porous materials, not just masking it</li>
+<li><strong>Water damage mitigation</strong> — drying out and treating any area affected by firefighting efforts, to prevent secondary mold damage</li>
+<li><strong>Documentation throughout</strong> — detailed photos and records for your insurance claim and, if applicable, for your own loss documentation</li>
+</ul>
+<h2>Why business owners shouldn't wait to start cleanup</h2>
+<p>Soot is acidic and will continue to corrode metal, electronics, and finishes the longer it sits. Smoke odor becomes harder to fully remove the longer it has to set into materials. And any water left behind from suppression efforts creates a mold risk within as little as 24 to 48 hours. Getting a professional assessment started quickly protects what can still be saved and keeps your insurance documentation timeline clean.</p>
+<h2>Insurance and getting back to business</h2>
+<p>Commercial fire damage is typically covered under a business's property insurance policy, though the specifics depend on your policy and the cause of the fire. We document the full scope of damage and debris removed, which is exactly what most adjusters need to process a commercial claim efficiently — and our goal throughout is helping you get back to operating as quickly and safely as possible.</p>
+<h2>If you're facing fire damage at a commercial property</h2>
+<p>Peak Bio-Clean handles fire damage cleanup and restoration for homes and businesses across South Florida, available 24/7. <a href="/fire-damage-cleanup/">See our fire damage cleanup page</a> for more detail, or <a href="/#contact">call us</a> directly to get an assessment started right away.</p>
+`
   }
 ];
