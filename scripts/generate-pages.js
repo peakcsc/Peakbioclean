@@ -89,6 +89,8 @@ const EXTRA_CSS = `
 .svc-pill { background: var(--blue-light); color: var(--blue); font-weight: 600; font-size: 0.82rem; padding: 0.4rem 0.85rem; border-radius: 50px; }
 .svc-pill:hover { background: var(--blue); color: #fff; }
 .icp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+.job-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin: 1rem 0 2rem; }
+.job-gallery img { width: 100%; height: 150px; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
 .icp-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; box-shadow: var(--shadow); }
 .icp-card h3 { color: var(--blue-dark); margin-bottom: 0.6rem; font-size: 1.1rem; }
 .icp-card a.btn { margin-top: 1rem; }
@@ -293,6 +295,42 @@ const IMAGES = {
   'vehicle-cleanup': { src: '/assets/photos/vehicle-cleaning.webp', alt: 'Peak Bio-Clean technician cleaning a vehicle interior' }
 };
 
+// Real job-site photo galleries tied to specific service pages (slug -> [{src, alt}])
+const GALLERIES = {
+  'hoarding-cleanup': [
+    { src: '/assets/photos/hoarding/property-a-1.webp', alt: 'Hoarding cleanup job — cluttered room before remediation' },
+    { src: '/assets/photos/hoarding/property-a-2.webp', alt: 'Hoarding cleanup job — kitchen counter buried in clutter' },
+    { src: '/assets/photos/hoarding/property-a-3.webp', alt: 'Hoarding cleanup job — bedroom filled with boxes and debris' },
+    { src: '/assets/photos/hoarding/property-a-4.webp', alt: 'Hoarding cleanup job — stacked boxes and packages' },
+    { src: '/assets/photos/hoarding/property-a-5.webp', alt: 'Hoarding cleanup job — kitchen packed with boxes' },
+    { src: '/assets/photos/hoarding/property-a-6.webp', alt: 'Hoarding cleanup job — living area piled with belongings' },
+    { src: '/assets/photos/hoarding/property-a-7.webp', alt: 'Hoarding cleanup job — bathtub with heavy grime buildup' },
+    { src: '/assets/photos/hoarding/property-a-8.webp', alt: 'Hoarding cleanup job — toilet and bathroom floor needing deep cleaning' },
+    { src: '/assets/photos/hoarding/property-a-9.webp', alt: 'Hoarding cleanup job — bathroom sink in need of restoration' },
+    { src: '/assets/photos/hoarding/property-a-10.webp', alt: 'Hoarding cleanup job — cluttered bathroom floor' },
+    { src: '/assets/photos/hoarding/property-b-1.webp', alt: 'Hoarding cleanup job — second property bedroom with piled belongings' },
+    { src: '/assets/photos/hoarding/property-b-2.webp', alt: 'Hoarding cleanup job — hallway and bookshelves full of items' },
+    { src: '/assets/photos/hoarding/property-b-3.webp', alt: 'Hoarding cleanup job — bedroom with cluttered bed and floor' },
+    { src: '/assets/photos/hoarding/property-b-4.webp', alt: 'Hoarding cleanup job — doorway blocked by debris' },
+    { src: '/assets/photos/hoarding/property-b-5.webp', alt: 'Hoarding cleanup job — hallway closet packed with items' },
+    { src: '/assets/photos/hoarding/property-b-6.webp', alt: 'Hoarding cleanup job — bedroom corner filled with belongings' },
+    { src: '/assets/photos/hoarding/property-b-7.webp', alt: 'Hoarding cleanup job — living room covered in clutter' },
+    { src: '/assets/photos/hoarding/property-b-8.webp', alt: 'Hoarding cleanup job — den packed with furniture and boxes' }
+  ],
+  'biohazard-waste-disposal': [
+    { src: '/assets/photos/equipment/kit-flatlay-1.webp', alt: 'Biohazard cleanup kit — PPE, waste bags, and disinfectant laid out before a job' },
+    { src: '/assets/photos/equipment/kit-flatlay-2.webp', alt: 'Biohazard decontamination supplies staged on plastic sheeting' },
+    { src: '/assets/photos/equipment/kit-flatlay-3.webp', alt: 'Biohazard cleanup supplies — gloves, respirator, and spray bottles' },
+    { src: '/assets/photos/equipment/kit-flatlay-4.webp', alt: 'Biohazard waste bags and PPE staged outside a job site' },
+    { src: '/assets/photos/equipment/service-van-interior.webp', alt: 'Peak Bio-Clean service van interior with labeled biohazard waste containers' }
+  ],
+  'fire-damage-cleanup': [
+    { src: '/assets/photos/commercial/warehouse-debris-1.webp', alt: 'Commercial fire damage cleanup — collapsed racking and debris inside a burned warehouse' },
+    { src: '/assets/photos/commercial/warehouse-debris-2.webp', alt: 'Commercial fire damage cleanup — fire-damaged warehouse interior before debris removal' },
+    { src: '/assets/photos/commercial/warehouse-debris-3.webp', alt: 'Commercial fire damage cleanup — scorched structural debris piled for removal' }
+  ]
+};
+
 // ============================= SERVICE PAGES =============================
 SERVICES.forEach(([name, slug]) => {
   const d = SVC[slug];
@@ -310,6 +348,11 @@ SERVICES.forEach(([name, slug]) => {
   const image = IMAGES[slug];
   const imageHtml = image ? `
       <img src="${image.src}" alt="${esc(image.alt)}" style="width:100%;max-width:480px;border-radius:var(--radius);box-shadow:var(--shadow);margin:1rem 0 0.5rem;" />` : '';
+  const gallery = GALLERIES[slug];
+  const galleryHtml = gallery ? `
+      <h2 style="margin-top:2rem;">From Our Job Sites</h2>
+      <p class="muted">Real photos from Peak Bio-Clean jobs across South Florida.</p>
+      <div class="job-gallery">${gallery.map(g => `<img src="${g.src}" alt="${esc(g.alt)}" loading="lazy" />`).join('')}</div>` : '';
   const serviceLd = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -360,7 +403,7 @@ SERVICES.forEach(([name, slug]) => {
 <section class="section">
   <div class="container sub-grid">
     <div>
-      ${d.intros.map(p => `<p>${esc(p)}</p>`).join('')}${imageHtml}${videoHtml}
+      ${d.intros.map(p => `<p>${esc(p)}</p>`).join('')}${imageHtml}${videoHtml}${galleryHtml}
       <h2 style="margin-top:2rem;">What's Included</h2>
       <ul class="sub-list">${d.incl.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
       <h2>Insurance &amp; Cost</h2>
