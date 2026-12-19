@@ -335,3 +335,14 @@ body { padding-bottom: 54px; }
 .footer-bottom p { margin: 0; }
 .on-dark .eyebrow { color: #ffb4b4; }
 .page-hero .eyebrow { margin-top: .75rem; }
+/* Credentials + owner */
+.creds { margin-top: 2rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem 1.4rem; }
+.creds-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: .9rem 1.25rem; align-items: center; margin-top: .6rem; }
+@media (min-width: 900px) { .creds-list { grid-template-columns: repeat(5, 1fr); } }
+.cred strong { display: block; color: var(--ink); font-size: .95rem; line-height: 1.3; }
+.cred span { display: block; color: var(--muted); font-size: .82rem; }
+.cred--img img { max-height: 84px; width: auto; }
+.portrait { border-radius: var(--radius); box-shadow: var(--shadow); width: 100%; max-width: 420px; aspect-ratio: 4/5; object-fit: cover; }
+.owner-bio { display: grid; gap: 1.5rem; margin-bottom: 1.5rem; }
+.owner-bio .portrait { max-width: 280px; }
+@media (min-width: 700px) { .owner-bio { grid-template-columns: 240px 1fr; align-items: start; } .owner-bio h2 { margin-top: 0; } }

@@ -105,7 +105,7 @@
       "water-removal"
     ],
     [
-      "Water Damage Cleanup & Drying",
+      "Water Damage Cleanup & Restoration",
       "water-damage-cleanup"
     ],
     [
@@ -121,7 +121,7 @@
       "water-damage-mold-removal"
     ],
     [
-      "Fire & Soot Damage Cleanup",
+      "Fire Damage Cleanup & Restoration",
       "fire-damage-cleanup"
     ],
     [
@@ -218,7 +218,7 @@
       "title": "Unattended Death Cleanup",
       "sub": "Discreet, compassionate cleanup and decontamination after an unattended death.",
       "intros": [
-        "When a death goes undiscovered for hours, days, or longer, the affected area requires professional biohazard remediation — not ordinary cleaning. Bodily fluids and decomposition byproducts can penetrate flooring, subfloor, and structural materials and pose real health risks.",
+        "When a death goes undiscovered for hours, days, or longer, the affected area requires professional biohazard remediation \u2014 not ordinary cleaning. Bodily fluids and decomposition byproducts can penetrate flooring, subfloor, and structural materials and pose real health risks.",
         "Peak Bio Clean responds quickly and quietly, treating both the property and your family with the dignity the situation deserves. We handle the entire process so loved ones never have to."
       ],
       "incl": [
@@ -248,7 +248,7 @@
       "title": "Biohazard Waste Disposal",
       "sub": "Proper packaging and disposal of biohazardous waste from cleanup jobs.",
       "intros": [
-        "Biohazardous and infectious waste cannot be thrown away with ordinary trash — it must be handled, transported, and destroyed under strict federal and state rules. Peak Bio Clean is trained and equipped to package it properly and route it through compliant disposal channels.",
+        "Biohazardous and infectious waste cannot be thrown away with ordinary trash \u2014 it must be handled, transported, and destroyed under strict federal and state rules. Peak Bio Clean is trained and equipped to package it properly and route it through compliant disposal channels.",
         "From a single contaminated cleanup to large-scale waste removal, we take everything safely and legally, sparing you the liability and the hassle."
       ],
       "incl": [
@@ -263,7 +263,7 @@
       "title": "Trauma Cleanup",
       "sub": "Professional cleanup and restoration after a traumatic incident.",
       "intros": [
-        "Traumatic events — accidents, medical emergencies, and violent incidents — can leave behind blood and biohazards that require specialized handling. Peak Bio Clean restores the affected area so you don't have to face it alone.",
+        "Traumatic events \u2014 accidents, medical emergencies, and violent incidents \u2014 can leave behind blood and biohazards that require specialized handling. Peak Bio Clean restores the affected area so you don't have to face it alone.",
         "We arrive 24/7, work with compassion and discretion, and coordinate directly with your insurance whenever possible."
       ],
       "incl": [
@@ -279,7 +279,7 @@
       "sub": "Respectful, confidential cleanup so families can begin to heal.",
       "intros": [
         "Few situations are more painful than the loss of a loved one to suicide. Peak Bio Clean handles the cleanup with the utmost compassion and discretion, allowing your family the space to grieve.",
-        "Our trained technicians remove all biohazards, fully decontaminate the area, and restore the space — quietly and respectfully."
+        "Our trained technicians remove all biohazards, fully decontaminate the area, and restore the space \u2014 quietly and respectfully."
       ],
       "incl": [
         "Confidential, judgment-free service",
@@ -353,7 +353,7 @@
       "title": "Sewage Cleanup",
       "sub": "Fast extraction and decontamination of sewage backups and spills.",
       "intros": [
-        "A sewage backup is more than a mess — it's a biohazard. Raw sewage carries bacteria, viruses, and parasites that demand professional remediation. Peak Bio Clean responds quickly to extract, sanitize, and dry the affected area.",
+        "A sewage backup is more than a mess \u2014 it's a biohazard. Raw sewage carries bacteria, viruses, and parasites that demand professional remediation. Peak Bio Clean responds quickly to extract, sanitize, and dry the affected area.",
         "We mitigate damage fast to protect your property and your health."
       ],
       "incl": [
@@ -368,7 +368,7 @@
       "title": "Urine & Feces Cleanup",
       "sub": "Decontamination of urine and feces from homes, properties, and vehicles.",
       "intros": [
-        "Accumulated urine and feces — whether from animals, neglect, or hoarding situations — pose genuine health hazards and stubborn odors. Peak Bio Clean fully decontaminates and deodorizes the affected space.",
+        "Accumulated urine and feces \u2014 whether from animals, neglect, or hoarding situations \u2014 pose genuine health hazards and stubborn odors. Peak Bio Clean fully decontaminates and deodorizes the affected space.",
         "We treat the contamination at the source so the area is truly safe again."
       ],
       "incl": [
@@ -428,7 +428,7 @@
       "title": "Medical Waste Cleanup",
       "sub": "Help with packaging and disposal of medical waste through licensed channels.",
       "intros": [
-        "Medical waste — sharps, contaminated supplies, and infectious materials — is governed by strict regulations. Peak Bio Clean can help package it and arrange disposal through licensed medical-waste channels.",
+        "Medical waste \u2014 sharps, contaminated supplies, and infectious materials \u2014 is governed by strict regulations. Peak Bio Clean can help package it and arrange disposal through licensed medical-waste channels.",
         "We serve clinics, facilities, and residences that need safe, documented medical-waste handling."
       ],
       "incl": [
@@ -605,8 +605,8 @@
       ]
     },
     "water-damage-cleanup": {
-      "title": "Water Damage Cleanup & Drying",
-      "sub": "Water extraction, drying, and cleanup after leaks and flooding.",
+      "title": "Water Damage Cleanup & Restoration",
+      "sub": "Water extraction, drying, and restoration after leaks and flooding.",
       "intros": [
         "From burst pipes to leaks and floods, water damage requires fast, thorough mitigation. Peak Bio Clean extracts water, dries the structure, and restores damaged areas.",
         "We handle the full process and work directly with your insurance."
@@ -665,8 +665,8 @@
       ]
     },
     "fire-damage-cleanup": {
-      "title": "Fire & Soot Damage Cleanup",
-      "sub": "Soot cleanup and deodorizing after fire damage.",
+      "title": "Fire Damage Cleanup & Restoration",
+      "sub": "Soot cleanup, smoke deodorizing, and restoration after fire damage.",
       "intros": [
         "Fire leaves behind soot, corrosive residue, smoke odor, and water damage from firefighting. Peak Bio Clean cleans, deodorizes, and restores fire-damaged properties.",
         "We handle soot removal, cleaning, and deodorizing, and coordinate with your contractor for repairs."
@@ -984,7 +984,7 @@
       "sub": "Hot-water extraction cleaning for carpets, rugs, and upholstery.",
       "intros": [
         "Carpets and upholstery trap odor, stains, and contamination that routine vacuuming can't reach. Peak Bio Clean uses professional hot-water extraction to lift dirt and residue from deep in the fibers.",
-        "We serve homes, offices, and commercial spaces — including the deep cleaning that follows a biohazard or decomposition job."
+        "We serve homes, offices, and commercial spaces \u2014 including the deep cleaning that follows a biohazard or decomposition job."
       ],
       "incl": [
         "Hot-water carpet extraction",
@@ -998,7 +998,7 @@
       "title": "Biohazard Cleanup",
       "sub": "Professional biohazard cleanup and decontamination for homes and businesses.",
       "intros": [
-        "Biohazard cleanup is the safe removal and decontamination of blood, bodily fluids, and other biologically hazardous materials from a property — whether from a crime scene, an unattended death, a trauma, or any other biohazard exposure. It requires specialized training, PPE, and EPA-registered disinfectants, not ordinary cleaning supplies.",
+        "Biohazard cleanup is the safe removal and decontamination of blood, bodily fluids, and other biologically hazardous materials from a property \u2014 whether from a crime scene, an unattended death, a trauma, or any other biohazard exposure. It requires specialized training, PPE, and EPA-registered disinfectants, not ordinary cleaning supplies.",
         "Peak Bio Clean is an owner-operated biohazard cleanup company serving South Florida 24/7. We assess the situation, explain exactly what's involved, and restore the property to a safe, sanitary condition."
       ],
       "incl": [

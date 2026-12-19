@@ -20,9 +20,9 @@ const GROUPS = [
   },
   {
     key: 'property',
-    name: 'Water, Mold & Property Damage',
-    blurb: 'Water, sewage, mold, smoke, and storm cleanup. Ask us about scope for your situation.',
-    featured: [],
+    name: 'Water, Mold & Fire Restoration',
+    blurb: 'Water extraction and drying, mold remediation, and fire and smoke cleanup for homes and businesses.',
+    featured: ['water-damage-cleanup', 'mold-remediation', 'fire-damage-cleanup'],
     slugs: ['water-damage-cleanup', 'water-removal', 'sewage-cleanup', 'mold-remediation', 'water-damage-mold-removal', 'mold-damage-restoration', 'flood-cleanup', 'flood-restoration', 'fire-damage-cleanup', 'smoke-damage-cleanup', 'storm-damage-cleanup', 'storm-damage-restoration', 'hurricane-damage-cleanup', 'hurricane-restoration', 'chemical-spill-cleanup', 'drug-lab-cleanup', 'meth-lab-cleanup', 'meth-lab-testing']
   }
 ];
@@ -37,8 +37,11 @@ const SHORT = {
   'rodent-waste-removal': 'Rodent Contamination Cleanup',
   'odor-removal': 'Professional Odor Removal',
   'hoarding-cleanup': 'Hoarding & Extreme Cleanup',
-  'water-damage-cleanup': 'Water Damage Cleanup',
+  'water-damage-cleanup': 'Water Damage Restoration',
   'mold-remediation': 'Mold Remediation',
+  'fire-damage-cleanup': 'Fire Damage Restoration',
+  'mold-damage-restoration': 'Mold Damage Restoration',
+  'smoke-damage-cleanup': 'Smoke Damage Cleanup',
   'vehicle-interior-deep-cleaning': 'Vehicle Interior Deep Cleaning'
 };
 
@@ -56,10 +59,41 @@ const CARD = {
   'infectious-disease-cleanup': 'Disinfection of homes, offices, and facilities using EPA-registered products.',
   'vehicle-cleanup': 'Biohazard decontamination of cars, trucks, and fleet vehicles after an incident.',
   'carpet-extraction-cleaning': 'Hot-water extraction for carpets, rugs, and upholstery in homes and businesses.',
+  'water-damage-cleanup': 'Water extraction, structural drying, and cleanup after leaks, burst pipes, and flooding.',
+  'mold-remediation': 'Containment, removal, and cleanup of mold growth, with the moisture source identified.',
+  'fire-damage-cleanup': 'Soot and smoke cleanup, debris removal, and deodorizing after a fire.',
   'vehicle-interior-deep-cleaning': 'Scheduled interior deep cleaning for everyday vehicles — upholstery, carpets, and surfaces.'
 };
 
+// Owner confirmed these restoration services in December 2026. Other services in the property group
+// still show a scope notice until confirmed.
+const CONFIRMED_PROPERTY = ['water-damage-cleanup', 'water-removal', 'water-damage-mold-removal', 'mold-remediation', 'mold-damage-restoration', 'fire-damage-cleanup', 'smoke-damage-cleanup'];
+
 const DETAIL = {
+  'water-damage-cleanup': {
+    situations: ['Burst or leaking pipes, water heaters, and appliance lines', 'AC drain line and air handler leaks', 'Roof leaks and storm water intrusion', 'Overflowing toilets, tubs, and sinks', 'Water coming from a neighboring condo unit'],
+    process: [['Call us', 'Stop the water source if you safely can, then call.'], ['Inspection', 'We find where the water went, including under flooring and inside walls, using moisture meters.'], ['Extraction', 'Standing water is extracted and unsalvageable wet materials are removed.'], ['Drying', 'Air movers and dehumidifiers dry the structure, with moisture readings taken until it reaches dry standards.'], ['Cleanup and documentation', 'Affected areas are cleaned and treated, and you get photos and moisture records for your insurer.']],
+    limits: ['Rebuilding drywall, flooring, and cabinets after drying is done by a licensed contractor; we can coordinate with yours.', 'Water from sewage backups is handled as sewage cleanup, with extra precautions.', 'Plumbing repairs to stop a leak are done by a licensed plumber.'],
+    expect: 'In South Florida’s humidity, mold can start growing on wet materials within a day or two, so fast drying matters. Most structural drying takes about three to five days, depending on materials and how long they were wet.',
+    faqs: [['How long does water damage drying take?', 'Usually about three to five days, but it depends on what got wet and for how long. We take moisture readings until the materials are dry, not just until they feel dry.'], ['Does insurance cover water damage?', 'Sudden, accidental water damage, such as a burst pipe, is often covered by homeowners policies; long-term leaks and flooding often are not. Only your insurer can confirm. We document everything for your claim.']],
+    related: ['mold-remediation', 'water-removal', 'sewage-cleanup', 'odor-removal']
+  },
+  'mold-remediation': {
+    situations: ['Visible mold on walls, ceilings, cabinets, or closets', 'Musty odors after a leak or water damage', 'Mold around AC units, air handlers, and windows', 'Mold found during a home sale or inspection'],
+    process: [['Inspection', 'We look at the affected areas and find the moisture source.'], ['Containment', 'The work area is sealed off so spores don’t spread to the rest of the property.'], ['Removal', 'Moldy materials that can’t be cleaned are removed and bagged.'], ['Cleaning', 'Remaining surfaces are cleaned and treated, and the air in the work area is filtered.'], ['Final check', 'We review the results with you; independent clearance testing can be arranged when needed.']],
+    limits: ['Mold will come back if the moisture source isn’t fixed. Plumbing, roofing, and AC repairs are done by licensed trades.', 'Rebuilding after removal is done by a contractor.', 'We don’t provide medical advice about mold exposure.'],
+    expect: 'Small, contained jobs can be finished in a day; larger jobs with containment and material removal take several days. We explain the scope and timeline before work begins.',
+    faqs: [['Can I just bleach the mold?', 'Bleach can lighten mold on hard surfaces, but it doesn’t fix mold inside porous materials like drywall, and it doesn’t fix the moisture that caused it. Disturbing larger areas of mold can also spread spores.'], ['Do I need mold testing?', 'Not always. When mold is visible, the priority is removal and fixing the moisture. Testing is useful in some cases, such as hidden mold or clearance after remediation, and is done by an independent assessor.']],
+    related: ['water-damage-cleanup', 'water-damage-mold-removal', 'mold-damage-restoration', 'odor-removal']
+  },
+  'fire-damage-cleanup': {
+    situations: ['Kitchen fires and small house fires', 'Smoke and soot spread through a home or business', 'Commercial and warehouse fires', 'Fire-damaged contents and debris that need to be removed'],
+    process: [['Assessment', 'We assess the damage once the fire department releases the property.'], ['Debris removal', 'Burned materials and contents that can’t be saved are removed.'], ['Soot and smoke cleanup', 'Walls, ceilings, and surfaces are cleaned of soot and smoke residue.'], ['Deodorizing', 'Smoke odor is treated at the source.'], ['Documentation', 'Photos and a written scope support your insurance claim.']],
+    limits: ['Structural, electrical, and roofing repairs are done by licensed contractors; we can coordinate with yours.', 'Some smoke-damaged items can’t be fully restored; we’ll tell you honestly what can be saved.', 'Water used to put out the fire may also need drying; we handle that as part of the job when needed.'],
+    expect: 'Soot is acidic and can stain and damage surfaces over time, so cleanup should start as soon as the property is released and your insurer has been notified.',
+    faqs: [['How soon can cleanup start after a fire?', 'As soon as the fire department releases the property and it’s safe to enter. Call your insurer first to open a claim.'], ['Can smoke odor be removed?', 'In many cases, yes, by cleaning soot from surfaces and treating odor at the source. Heavily damaged porous items may need to be removed.']],
+    related: ['smoke-damage-cleanup', 'water-damage-cleanup', 'odor-removal', 'junk-debris-removal']
+  },
   'biohazard-cleanup': {
     situations: ['Blood or bodily fluids after an injury, accident, or medical event', 'An unattended death or decomposition', 'A crime or trauma scene after authorities release it', 'Contamination from human or animal waste', 'Sharps, needles, or other potentially infectious materials left in a property'],
     process: [['Call or send a request', 'Tell us what happened in general terms and where the property is.'], ['Assessment', 'We assess the affected area, by phone first and then on site.'], ['Written scope and estimate', 'You get a clear scope and price before any work begins.'], ['Cleanup and decontamination', 'Affected materials are removed and surfaces are cleaned and disinfected.'], ['Final walkthrough', 'We review the work with you and provide documentation for your records or insurer.']],
@@ -190,4 +224,4 @@ const VEHICLE_INTERIOR = {
   related: ['vehicle-cleanup', 'carpet-extraction-cleaning', 'odor-removal']
 };
 
-module.exports = { GROUPS, SHORT, CARD, DETAIL, VEHICLE_INTERIOR };
+module.exports = { GROUPS, SHORT, CARD, DETAIL, VEHICLE_INTERIOR, CONFIRMED_PROPERTY };

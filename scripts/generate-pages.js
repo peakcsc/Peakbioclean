@@ -22,6 +22,25 @@ const BRAND = 'Peak Bio Clean';
 const DESCRIPTOR = 'Biohazard Cleanup & Specialty Cleaning';
 const SUPPORT_LINE = 'Professional, discreet cleanup for homes, businesses and vehicles throughout South Florida.';
 const OWNER = 'Parker Peak';
+const EXPERIENCE = '6+ years';
+const OWNER_PHOTO = { src: '/assets/photos/thumbs/parker-peak.webp', alt: 'Parker Peak, owner of Peak Bio Clean, wearing a half-face respirator', w: 600, h: 750 };
+// Owner-stated training. Agency logos (OSHA, EPA, Florida DOH) are deliberately not shown: they are government
+// marks and displaying them implies endorsement. Training badges are shown as images; the rest as text.
+const CREDENTIALS = [
+  { img: '/assets/certs/bloodborne.webp', w: 240, h: 240, label: 'Bloodborne Pathogens Trained' },
+  { img: '/assets/certs/hazwoper.webp', w: 240, h: 119, label: 'HAZWOPER Training' },
+  { label: 'OSHA safety training', sub: 'Worker safety standards' },
+  { label: 'EPA-registered disinfectants', sub: 'Used per label directions' },
+  { label: 'Florida DOH biomedical waste rules', sub: 'Proper packaging and disposal' }
+];
+function credentialsHtml(heading) {
+  return `<div class="creds">
+  ${heading ? `<h2 class="h3">${heading}</h2>` : ''}
+  <ul class="creds-list">${CREDENTIALS.map(c => c.img
+    ? `<li class="cred cred--img"><img src="${c.img}" alt="${esc(c.label)}" width="${c.w}" height="${c.h}" loading="lazy" decoding="async" /></li>`
+    : `<li class="cred"><strong>${esc(c.label)}</strong><span>${esc(c.sub)}</span></li>`).join('')}</ul>
+</div>`;
+}
 
 // Flip to true once the owner confirms the scheduled vehicle interior service is ready to sell.
 // While false the page is written to docs/redesign/staging/ (noindex) and is not linked or in the sitemap.
@@ -218,7 +237,7 @@ function header() {
           <div class="dropdown dropdown--wide" id="dd-services">
             <div><h2 class="dd-head">${esc(em.name)}</h2>${navDropdownGroup(em, 9)}</div>
             <div><h2 class="dd-head">${esc(sp.name)}</h2>${navDropdownGroup(sp, 9)}</div>
-            <div><h2 class="dd-head">${esc(pr.name)}</h2><ul>${['water-damage-cleanup', 'sewage-cleanup', 'mold-remediation', 'fire-damage-cleanup', 'storm-damage-cleanup'].map(s => `<li><a href="/${s}/">${esc(svcName(s))}</a></li>`).join('')}</ul>
+            <div><h2 class="dd-head">${esc(pr.name)}</h2><ul>${['water-damage-cleanup', 'mold-remediation', 'fire-damage-cleanup', 'smoke-damage-cleanup', 'water-removal'].map(s => `<li><a href="/${s}/">${esc(svcName(s))}</a></li>`).join('')}</ul>
               <p class="mt-1"><a class="dd-all" href="/services/">All services</a></p></div>
           </div>
         </li>
@@ -267,7 +286,9 @@ function footer() {
       </div>
       <div>
         <h2>${esc(sp.name)}</h2>
-        <ul>${sp.featured.map(s => `<li><a href="/${s}/">${esc(svcName(s))}</a></li>`).join('')}<li><a href="/services/">All services</a></li></ul>
+        <ul>${sp.featured.map(s => `<li><a href="/${s}/">${esc(svcName(s))}</a></li>`).join('')}</ul>
+        <h2 class="mt-1">Restoration</h2>
+        <ul>${GROUPS.find(g => g.key === 'property').featured.map(s => `<li><a href="/${s}/">${esc(svcName(s))}</a></li>`).join('')}<li><a href="/services/">All services</a></li></ul>
       </div>
       <div>
         <h2>Company</h2>
@@ -519,6 +540,7 @@ function jobGallery(items) {
 {
   const em = GROUPS.find(g => g.key === 'emergency');
   const sp = GROUPS.find(g => g.key === 'specialty');
+  const pr = GROUPS.find(g => g.key === 'property');
   const homeFaq = [
     ['What areas does Peak Bio Clean serve?', 'We serve Broward, Miami-Dade, and Palm Beach counties in South Florida, including Fort Lauderdale, Miami, West Palm Beach, Boca Raton, Hollywood, Hialeah, and the surrounding cities.'],
     ['Are you available 24 hours a day?', 'Yes. Our phone line is answered 24 hours a day, 7 days a week, including holidays. When you call, we’ll give you a realistic arrival estimate for your location.'],
@@ -562,9 +584,9 @@ function jobGallery(items) {
   <div class="container">
     <ul class="trust-list">
       <li>${ICON.clock}<span>Available 24/7<small>Including holidays</small></span></li>
-      <li>${ICON.user}<span>Owner-operated<small>Local and accountable</small></span></li>
+      <li>${ICON.user}<span>Owner-operated<small>${EXPERIENCE} experience</small></span></li>
       <li>${ICON.shield}<span>Discreet &amp; confidential<small>Unmarked vehicles</small></span></li>
-      <li>${ICON.doc}<span>Estimate in writing<small>Before work begins</small></span></li>
+      <li>${ICON.doc}<span>Trained &amp; equipped<small>Bloodborne pathogens · HAZWOPER</small></span></li>
       <li>${ICON.pin}<span>South Florida<small>Broward · Miami-Dade · Palm Beach</small></span></li>
     </ul>
   </div>
@@ -575,7 +597,7 @@ function jobGallery(items) {
     <div class="section-head">
       <p class="eyebrow">What we do</p>
       <h2 id="services-heading">Cleanup services</h2>
-      <p class="lead">From urgent biohazard situations to scheduled specialty cleaning, we handle the work most people never expect to face.</p>
+      <p class="lead">From urgent biohazard situations to specialty cleaning and water, mold, and fire restoration, we handle the work most people never expect to face.</p>
     </div>
     <div class="svc-group">
       <div class="svc-group-head"><div><span class="tag tag--red">Urgent · 24/7</span><h3 class="h2-sm">${esc(em.name)}</h3></div><p>${esc(em.blurb)}</p></div>
@@ -587,7 +609,11 @@ function jobGallery(items) {
       <div class="grid-3">${svcCards(sp)}</div>
       <p class="mt-1"><a href="/services/#specialty">All specialty cleaning services</a></p>
     </div>
-    <p class="notice mt-2">Dealing with water, sewage, mold, smoke, or storm damage? <a href="/services/#property">See water, mold &amp; property damage services</a> or call to talk through your situation.</p>
+    <div class="svc-group">
+      <div class="svc-group-head"><div><span class="tag">Restoration</span><h3 class="h2-sm">${esc(pr.name)}</h3></div><p>${esc(pr.blurb)}</p></div>
+      <div class="grid-3">${svcCards(pr)}</div>
+      <p class="mt-1"><a href="/services/#property">All restoration services</a></p>
+    </div>
   </div>
 </section>
 
@@ -603,6 +629,7 @@ function jobGallery(items) {
       <div class="card"><h3>Done safely</h3><p>Protective equipment, EPA-registered disinfectants, and proper packaging and disposal of contaminated materials.</p></div>
       <div class="card"><h3>Help with paperwork</h3><p>Photos, a written scope, and an itemized invoice you can share with your insurer, landlord, or estate.</p></div>
     </div>
+    ${credentialsHtml('Training and safety standards')}
   </div>
 </section>
 
@@ -626,13 +653,13 @@ function jobGallery(items) {
   <div class="container split">
     <div>
       <p class="eyebrow">Who you’ll work with</p>
-      <h2 id="owner-heading">A local, owner-operated company</h2>
-      <p>${BRAND} is owned and operated by ${OWNER}. When you call, you’re dealing with the people who will actually do the work, not a national call center that hands your job to whoever is available.</p>
-      <p>We started Peak Bio Clean to give South Florida families, property managers, and businesses a straightforward, respectful option for the situations no one plans for.</p>
+      <h2 id="owner-heading">Meet ${OWNER}</h2>
+      <p>${BRAND} is owned and operated by ${OWNER}, who brings ${EXPERIENCE} of hands-on experience in biohazard cleanup, specialty cleaning, and restoration. When you call, you’re dealing with the people who will actually do the work, not a national call center that hands your job to whoever is available.</p>
+      <p>Parker built Peak Bio Clean to give South Florida families, property managers, and businesses a straightforward, respectful option for the situations no one plans for.</p>
       <p class="mt-1"><a href="/about/" class="btn btn-outline">About Peak Bio Clean</a></p>
     </div>
     <figure>
-      <img src="/assets/photos/thumbs/equipment/kit-flatlay-1.webp" alt="Cleanup equipment and protective gear prepared for a job" width="640" height="480" loading="lazy" decoding="async" />
+      <img class="portrait" src="${OWNER_PHOTO.src}" alt="${OWNER_PHOTO.alt}" width="${OWNER_PHOTO.w}" height="${OWNER_PHOTO.h}" loading="lazy" decoding="async" />
     </figure>
   </div>
 </section>
@@ -697,14 +724,14 @@ ${estimateSection({ location: 'home', intro: 'Tell us the basics and we’ll cal
     description: `${DESCRIPTOR}. ${SUPPORT_LINE}`,
     areaServed: AREA_SERVED,
     openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' },
-    founder: { '@type': 'Person', name: OWNER },
+    founder: { '@type': 'Person', name: OWNER, jobTitle: 'Owner', image: DOMAIN + OWNER_PHOTO.src },
     sameAs: [FACEBOOK, INSTAGRAM],
-    knowsAbout: ['Biohazard cleanup', 'Crime scene cleanup', 'Trauma cleanup', 'Unattended death cleanup', 'Hoarding cleanup', 'Odor removal']
+    knowsAbout: ['Biohazard cleanup', 'Crime scene cleanup', 'Trauma cleanup', 'Unattended death cleanup', 'Hoarding cleanup', 'Odor removal', 'Water damage restoration', 'Mold remediation', 'Fire damage restoration']
   };
   const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': DOMAIN + '/#website', name: BRAND, url: DOMAIN + '/', publisher: { '@id': ORG_ID } };
   writePage('/', {
     title: 'Biohazard Cleanup & Specialty Cleaning | Peak Bio Clean',
-    description: 'Biohazard, crime scene, unattended death, and hoarding cleanup across Broward, Miami-Dade & Palm Beach. Discreet, available 24/7. Call (407) 758-0682.',
+    description: 'Biohazard, crime scene, hoarding, water, mold & fire cleanup across Broward, Miami-Dade & Palm Beach. Discreet, available 24/7. Call (407) 758-0682.',
     canonical: DOMAIN + '/', bodyHtml, jsonLd: [business, website, faqJsonLd(homeFaq)], estimateHref: '#estimate', outDir: '/'
   }, { seedDate: null });
 }
@@ -721,7 +748,7 @@ function servicePage(slug, d, opts) {
   const description = metaDesc(`${d.sub} Serving Broward, Miami-Dade & Palm Beach. Available 24/7. Call ${PHONE_DISPLAY}.`);
   const crumbs = [['Home', '/'], ['Services', '/services/'], [name, urlPath]];
   const isEmergency = g.key === 'emergency';
-  const isProperty = g.key === 'property';
+  const isProperty = g.key === 'property' && !SC.CONFIRMED_PROPERTY.includes(slug);
   const faqs = [...(det.faqs || []),
     [`How much does ${lower(name)} cost?`, `It depends on the size of the affected area, the materials involved, how much time has passed, and disposal needs. We give you a written estimate before any work begins.`],
     [`Do you offer ${lower(name)} near me?`, `We serve Broward, Miami-Dade, and Palm Beach counties, including Fort Lauderdale, Miami, West Palm Beach, Boca Raton, Hollywood, and the surrounding cities. Call ${PHONE_DISPLAY} to confirm availability for your address.`]
@@ -914,7 +941,7 @@ ${pageHero({ crumbs, eyebrow: `${city.name} · ${city.county} County`, h1: `${es
       <p>${esc(d.intros[0])}</p>
       <p>${esc(city.note)} We work around building rules and schedules and keep every job confidential.</p>
       ${g && g.key === 'emergency' ? `<div class="notice notice--warn"><strong>For your safety:</strong> please don’t try to clean blood or other bodily fluids yourself. If anyone is hurt or in danger, call 911 first.</div>` : ''}
-      ${g && g.key === 'property' ? `<div class="notice">Every water, mold, and property-damage job is different. We’ll confirm scope and any testing or licensing requirements for your situation before work begins.</div>` : ''}
+      ${g && g.key === 'property' && !SC.CONFIRMED_PROPERTY.includes(slug) ? `<div class="notice">Every water, mold, and property-damage job is different. We’ll confirm scope and any testing or licensing requirements for your situation before work begins.</div>` : ''}
       ${det.situations ? `<h2>When ${esc(city.name)} residents call us</h2><ul class="check-list">${det.situations.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
       <h2>What’s included</h2>
       <ul class="check-list">${d.incl.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
@@ -1139,9 +1166,18 @@ ${pageHero({ crumbs, eyebrow: 'About us', h1: 'About Peak Bio Clean', lead: `${D
 <section class="section">
   <div class="container with-sidebar">
     <div class="prose">
+      <div class="owner-bio">
+        <img class="portrait" src="${OWNER_PHOTO.src}" alt="${OWNER_PHOTO.alt}" width="${OWNER_PHOTO.w}" height="${OWNER_PHOTO.h}" />
+        <div>
+          <h2>Meet ${OWNER}, owner</h2>
+          <p>${OWNER} founded ${BRAND} and runs it hands-on. With ${EXPERIENCE} of experience in biohazard cleanup, specialty cleaning, and restoration, he has worked through the situations most people hope they never face, and he knows how overwhelming they are for the families and property owners who call.</p>
+          <p>His approach is simple: answer the phone, show up when promised, explain the work in plain language, and do it safely and completely. Parker is trained in bloodborne pathogens and HAZWOPER safety, and he treats every home, every business, and every person with the same discretion and respect he would want for his own family.</p>
+          <p>When you call Peak Bio Clean, you deal directly with Parker and his team, not a national call center or a subcontractor you’ll never meet.</p>
+        </div>
+      </div>
       <h2>Owner-operated, South Florida based</h2>
-      <p>${BRAND} is owned and operated by ${OWNER}. We provide biohazard cleanup and specialty cleaning for homes, businesses, and vehicles across Broward, Miami-Dade, and Palm Beach counties.</p>
-      <p>Most people call us on one of the worst days of their lives: after a loved one dies at home, after a crime or injury, or when a family member’s home has become unsafe. Our job is to take that work off their hands, do it properly, and treat them with patience and respect while we do it.</p>
+      <p>${BRAND} provides biohazard cleanup, specialty cleaning, and water, mold, and fire restoration for homes, businesses, and vehicles across Broward, Miami-Dade, and Palm Beach counties.</p>
+      <p>Most people call us on one of the worst days of their lives: after a loved one dies at home, after a crime or injury, after a leak or fire, or when a family member’s home has become unsafe. Our job is to take that work off their hands, do it properly, and treat them with patience and respect while we do it.</p>
       <h2>How we work</h2>
       <ul class="check-list">
         <li><strong>Discretion.</strong> Unmarked vehicles, quiet arrivals, and no details shared with anyone you haven’t authorized.</li>
@@ -1150,7 +1186,8 @@ ${pageHero({ crumbs, eyebrow: 'About us', h1: 'About Peak Bio Clean', lead: `${D
         <li><strong>Documentation.</strong> Photos, a written scope, and an itemized invoice for your insurer, landlord, or estate.</li>
       </ul>
       <h2>What we do</h2>
-      <p>Our work falls into two groups. <strong>Emergency cleanup</strong> covers biohazard, crime scene, trauma, unattended death, and blood cleanup. <strong>Specialty cleaning</strong> covers hoarding clean-outs, odor removal, rodent and animal waste, disinfection, vehicles, and carpet extraction. <a href="/services/">See all services</a>.</p>
+      <p>Our work falls into three groups. <strong>Emergency cleanup</strong> covers biohazard, crime scene, trauma, unattended death, and blood cleanup. <strong>Specialty cleaning</strong> covers hoarding clean-outs, odor removal, rodent and animal waste, disinfection, vehicles, and carpet extraction. <strong>Restoration</strong> covers <a href="/water-damage-cleanup/">water damage</a>, <a href="/mold-remediation/">mold</a>, and <a href="/fire-damage-cleanup/">fire damage</a>. <a href="/services/">See all services</a>.</p>
+      ${credentialsHtml('Training and safety standards')}
       <h2>Credentials and paperwork</h2>
       <p>Property managers, insurers, and businesses can request our certificate of insurance and W-9 for their vendor files. Call or email us and we’ll send current copies. <a href="/vendor-partners/">Referral partner information</a>.</p>
       <h2>Contact</h2>
@@ -1164,10 +1201,10 @@ ${pageHero({ crumbs, eyebrow: 'About us', h1: 'About Peak Bio Clean', lead: `${D
 </section>
 `;
   writePage('/about/', {
-    title: 'About Peak Bio Clean | Owner-Operated, South Florida',
-    description: 'Peak Bio Clean is an owner-operated biohazard cleanup and specialty cleaning company serving Broward, Miami-Dade, and Palm Beach counties.',
+    title: 'About Peak Bio Clean | Meet Owner Parker Peak',
+    description: 'Meet Parker Peak, owner of Peak Bio Clean: 6+ years of biohazard cleanup, specialty cleaning, and restoration experience serving South Florida.',
     canonical: DOMAIN + '/about/', bodyHtml, breadcrumb: crumbsLd(crumbs),
-    jsonLd: [{ '@context': 'https://schema.org', '@type': 'AboutPage', url: DOMAIN + '/about/', name: 'About Peak Bio Clean', about: { '@id': ORG_ID } }]
+    jsonLd: [{ '@context': 'https://schema.org', '@type': 'AboutPage', url: DOMAIN + '/about/', name: 'About Peak Bio Clean', about: { '@id': ORG_ID }, mainEntity: { '@type': 'Person', name: OWNER, jobTitle: 'Owner', worksFor: { '@id': ORG_ID }, image: DOMAIN + OWNER_PHOTO.src } }]
   }, {});
 }
 
