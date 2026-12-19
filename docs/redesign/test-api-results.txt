@@ -1,0 +1,16 @@
+PASS missing creds -> 503, nothing sent, no fake success — {"error":"Online requests are temporarily unavailable."}
+PASS GET -> 405
+PASS valid JSON -> 200 ok
+PASS email + sms sent (2 messages) — info@peakbioclean.com,4077580682@vtext.com
+PASS from name has no hyphen
+PASS email contains UTM + preferred contact
+PASS legacy payload (area/source) accepted
+PASS invalid phone -> 400, not sent — {"error":"Please enter a phone number with area code."}
+PASS missing name+service -> 400
+PASS honeypot -> 200 but nothing sent
+PASS malformed JSON -> 400
+PASS urlencoded (no-JS) -> 303 /thank-you/
+PASS urlencoded invalid -> 400 HTML page with phone
+PASS header injection neutralized + html escaped
+PASS rate limit after 5 per 10 min — 200,200,200,200,200,429,429
+PASS SMTP failure -> 502, no fake success

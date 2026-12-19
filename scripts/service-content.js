@@ -1,0 +1,193 @@
+/* Service architecture + detailed content for Peak Bio Clean service pages.
+   GROUPS decides navigation/homepage grouping. DETAIL adds service-specific sections; any
+   service without a DETAIL entry falls back to the shared template copy in generate-pages.js.
+   Keep wording factual: no guaranteed outcomes, no DIY cleanup instructions, no invented credentials. */
+
+const GROUPS = [
+  {
+    key: 'emergency',
+    name: 'Emergency Cleanup',
+    blurb: 'Urgent, discreet cleanup after a death, injury, crime, or other biohazard exposure. Available 24/7.',
+    featured: ['biohazard-cleanup', 'crime-scene-cleanup', 'trauma-cleanup', 'unattended-death-cleanup', 'blood-cleanup', 'suicide-cleanup'],
+    slugs: ['biohazard-cleanup', 'crime-scene-cleanup', 'trauma-cleanup', 'unattended-death-cleanup', 'blood-cleanup', 'suicide-cleanup', 'decomposition-cleanup', 'homicide-cleanup', 'accident-cleanup', 'infectious-disease-cleanup', 'biohazard-waste-disposal', 'commercial-biohazard-cleanup', 'industrial-accident-cleanup', 'jail-cell-cleanup', 'tear-gas-cleanup', 'covid-19-cleanup', 'medical-waste-cleanup']
+  },
+  {
+    key: 'specialty',
+    name: 'Specialty Cleaning',
+    blurb: 'Scheduled cleanup for hoarding, odors, animal and rodent contamination, vehicles, and neglected properties.',
+    featured: ['hoarding-cleanup', 'odor-removal', 'rodent-waste-removal', 'infectious-disease-cleanup', 'vehicle-cleanup', 'carpet-extraction-cleaning'],
+    slugs: ['hoarding-cleanup', 'odor-removal', 'rodent-waste-removal', 'vehicle-cleanup', 'vehicle-interior-deep-cleaning', 'carpet-extraction-cleaning', 'urine-and-feces-cleanup', 'animal-waste-removal', 'gross-filth-cleanup', 'nicotine-odor-removal', 'estate-cleanout', 'eviction-cleanout', 'homeless-camp-cleanup', 'attic-crawlspace-decontamination', 'deep-cleaning', 'rental-deep-cleaning', 'move-cleaning', 'junk-debris-removal', 'vandalism-cleanup']
+  },
+  {
+    key: 'property',
+    name: 'Water, Mold & Property Damage',
+    blurb: 'Water, sewage, mold, smoke, and storm cleanup. Ask us about scope for your situation.',
+    featured: [],
+    slugs: ['water-damage-cleanup', 'water-removal', 'sewage-cleanup', 'mold-remediation', 'water-damage-mold-removal', 'mold-damage-restoration', 'flood-cleanup', 'flood-restoration', 'fire-damage-cleanup', 'smoke-damage-cleanup', 'storm-damage-cleanup', 'storm-damage-restoration', 'hurricane-damage-cleanup', 'hurricane-restoration', 'chemical-spill-cleanup', 'drug-lab-cleanup', 'meth-lab-cleanup', 'meth-lab-testing']
+  }
+];
+
+// Short display names for cards and menus (fall back to the page title).
+const SHORT = {
+  'crime-scene-cleanup': 'Crime Scene Cleanup',
+  'suicide-cleanup': 'Suicide Cleanup',
+  'vehicle-cleanup': 'Vehicle Biohazard Cleanup',
+  'carpet-extraction-cleaning': 'Carpet & Upholstery Extraction',
+  'infectious-disease-cleanup': 'Disinfection & Decontamination',
+  'rodent-waste-removal': 'Rodent Contamination Cleanup',
+  'odor-removal': 'Professional Odor Removal',
+  'hoarding-cleanup': 'Hoarding & Extreme Cleanup',
+  'water-damage-cleanup': 'Water Damage Cleanup',
+  'mold-remediation': 'Mold Remediation',
+  'vehicle-interior-deep-cleaning': 'Vehicle Interior Deep Cleaning'
+};
+
+// One-line card descriptions for the homepage and /services/.
+const CARD = {
+  'biohazard-cleanup': 'Safe removal and decontamination of blood, bodily fluids, and other biological hazards in homes and businesses.',
+  'crime-scene-cleanup': 'Cleanup after authorities release a property, handled quietly and respectfully.',
+  'trauma-cleanup': 'Cleanup after accidents, injuries, and medical emergencies at home, work, or in a vehicle.',
+  'unattended-death-cleanup': 'Compassionate cleanup, decontamination, and odor control after a death that was not discovered right away.',
+  'blood-cleanup': 'Bloodborne-pathogen-safe cleanup of blood and bodily fluids, from small areas to whole rooms.',
+  'suicide-cleanup': 'Confidential, judgment-free cleanup so the family does not have to face it.',
+  'hoarding-cleanup': 'Patient, judgment-free clean-outs that restore a safe, livable home.',
+  'odor-removal': 'Source-focused treatment for odors from decomposition, smoke, pets, and waste.',
+  'rodent-waste-removal': 'Removal of droppings, nesting, and contaminated materials, followed by disinfection.',
+  'infectious-disease-cleanup': 'Disinfection of homes, offices, and facilities using EPA-registered products.',
+  'vehicle-cleanup': 'Biohazard decontamination of cars, trucks, and fleet vehicles after an incident.',
+  'carpet-extraction-cleaning': 'Hot-water extraction for carpets, rugs, and upholstery in homes and businesses.',
+  'vehicle-interior-deep-cleaning': 'Scheduled interior deep cleaning for everyday vehicles — upholstery, carpets, and surfaces.'
+};
+
+const DETAIL = {
+  'biohazard-cleanup': {
+    situations: ['Blood or bodily fluids after an injury, accident, or medical event', 'An unattended death or decomposition', 'A crime or trauma scene after authorities release it', 'Contamination from human or animal waste', 'Sharps, needles, or other potentially infectious materials left in a property'],
+    process: [['Call or send a request', 'Tell us what happened in general terms and where the property is.'], ['Assessment', 'We assess the affected area, by phone first and then on site.'], ['Written scope and estimate', 'You get a clear scope and price before any work begins.'], ['Cleanup and decontamination', 'Affected materials are removed and surfaces are cleaned and disinfected.'], ['Final walkthrough', 'We review the work with you and provide documentation for your records or insurer.']],
+    limits: ['We do not enter a scene until law enforcement or the medical examiner has released it.', 'Porous materials that absorbed fluids, such as carpet pad or drywall, often need to be removed rather than cleaned.', 'Structural repairs after removal are handled by your contractor; we can coordinate with them.'],
+    expect: 'Most residential biohazard jobs are completed in one visit, but larger or longer-undiscovered situations can take several days. We explain the expected timeline during the assessment and keep you updated.',
+    faqs: [['Is biohazard cleanup different from regular cleaning?', 'Yes. Biohazard cleanup involves materials that can carry bloodborne pathogens and other infectious agents, so it requires trained technicians, protective equipment, EPA-registered disinfectants, and proper packaging of contaminated waste. Household cleaning products and methods are not designed for it.'], ['Can I start cleaning before you arrive?', 'Please don\'t. Contact with blood or bodily fluids carries real health risks. Leave the area closed off and let a trained team handle it.'], ['Will you tell neighbors what happened?', 'No. We arrive in unmarked vehicles, keep details confidential, and only discuss the job with the people you authorize.']],
+    related: ['blood-cleanup', 'unattended-death-cleanup', 'crime-scene-cleanup', 'odor-removal']
+  },
+  'crime-scene-cleanup': {
+    situations: ['A home or business after a violent crime, once police release it', 'A vehicle involved in a crime', 'Fingerprint powder and other investigation residue left behind', 'Property managers or landlords who need a unit made safe again'],
+    process: [['Release confirmed', 'We confirm the scene has been released by the investigating agency.'], ['Assessment and estimate', 'We review the affected areas and give you a written scope before work begins.'], ['Remediation', 'Biohazards are removed, affected materials are packaged for proper disposal, and surfaces are disinfected.'], ['Residue cleanup', 'Investigation residue such as fingerprint powder is cleaned from surfaces.'], ['Walkthrough and documentation', 'We review the space with you and provide documentation for insurance.']],
+    limits: ['We cannot begin until the property is released by the investigating agency.', 'We do not provide investigative, legal, or forensic services.'],
+    expect: 'Families are never expected to see the affected area. We can work with a designated contact, a property manager, or an attorney if that is easier for you.',
+    faqs: [['Who is responsible for cleaning up after a crime?', 'Once the scene is released, cleanup is generally the responsibility of the property owner. Many people don\'t know that until it happens — we can explain your options by phone.'], ['Does homeowners insurance cover crime scene cleanup?', 'Sometimes. It depends on your policy and the circumstances. We document the work so you can discuss it with your insurer, and Florida\'s crime victim compensation program may help some victims with certain costs.'], ['Do I need to be present?', 'Not necessarily. Many clients authorize us to work while they stay elsewhere.']],
+    related: ['blood-cleanup', 'trauma-cleanup', 'biohazard-cleanup', 'vehicle-cleanup']
+  },
+  'trauma-cleanup': {
+    situations: ['Serious injuries at home or at work', 'Medical emergencies that left blood or bodily fluids behind', 'Accidents inside a vehicle', 'Self-harm incidents'],
+    process: [['Call us', 'We talk through what happened and what you need, without pressure.'], ['Assessment', 'We identify every affected surface and material.'], ['Estimate', 'You approve a written scope and price first.'], ['Cleanup', 'Contaminated materials are removed and the area is disinfected.'], ['Final review', 'We walk through the space with you or your designated contact.']],
+    limits: ['If someone is hurt or in danger, call 911 first. We handle cleanup after the emergency is over.'],
+    expect: 'Trauma cleanup is usually completed quickly once the area is assessed. Our priority is making the space safe and doing it discreetly.',
+    faqs: [['How quickly can you come out?', 'We\'re available 24/7. When you call, we\'ll give you a realistic arrival estimate for your location.'], ['Do you clean vehicles after an accident?', 'Yes — see our vehicle biohazard cleanup service for cars, trucks, and fleet vehicles.']],
+    related: ['blood-cleanup', 'accident-cleanup', 'vehicle-cleanup', 'biohazard-cleanup']
+  },
+  'unattended-death-cleanup': {
+    situations: ['A loved one who passed away at home and was not found right away', 'A tenant death discovered by a landlord or property manager', 'Estate properties that need to be made safe before they can be cleared or sold'],
+    process: [['Release confirmed', 'We confirm the medical examiner or authorities have released the property.'], ['Assessment', 'We determine how far contamination has spread, including flooring and subfloor.'], ['Written scope and estimate', 'You approve the plan and price before work begins.'], ['Removal and decontamination', 'Affected materials are removed and the area is cleaned and disinfected.'], ['Odor treatment and walkthrough', 'We treat remaining odor and review the results with you.']],
+    limits: ['Personal belongings in the affected area are handled with care; items that cannot be safely cleaned will be discussed with you before disposal.', 'Odor removal can take more than one treatment when an extended time has passed.', 'Repairs after material removal are typically handled by a contractor.'],
+    expect: 'South Florida heat and humidity can make these situations progress quickly, so it helps to call as soon as the property is released. We work with families, executors, and property managers, including people managing a property from out of state.',
+    faqs: [['Who pays for unattended death cleanup?', 'Typically the property owner or estate. Some homeowners policies may cover part of the cost depending on the policy; we document the work so you can discuss it with your insurer.'], ['Can you help if I live out of state?', 'Yes. We can coordinate access, send photos and documentation, and keep you updated by phone or email.'], ['Can personal items be saved?', 'Often, yes, if they were not affected. We set aside belongings and discuss anything we recommend disposing of before it leaves the property.']],
+    related: ['decomposition-cleanup', 'odor-removal', 'estate-cleanout', 'biohazard-cleanup']
+  },
+  'blood-cleanup': {
+    situations: ['Injuries at home, at work, or in a vehicle', 'Medical events such as a fall or hemorrhage', 'Blood found on carpet, upholstery, mattresses, or hard surfaces'],
+    process: [['Call or request help', 'Tell us roughly where the blood is and on what materials.'], ['Assessment', 'We check visible areas and materials underneath, like carpet pad.'], ['Estimate', 'You approve a written scope first.'], ['Cleanup', 'Contaminated materials are removed or cleaned and surfaces are disinfected.'], ['Disposal', 'Contaminated waste is packaged and handled according to applicable rules.']],
+    limits: ['Blood that has soaked into porous materials usually requires removing that material.'],
+    expect: 'Small, contained jobs are often finished in a few hours. We\'ll tell you what to expect after the assessment.',
+    faqs: [['Is it safe to clean up blood myself?', 'Blood can carry bloodborne pathogens such as hepatitis B, hepatitis C, and HIV. We recommend keeping the area closed off and having trained professionals handle it.'], ['Can you clean blood from a car?', 'Yes — see our vehicle biohazard cleanup service.']],
+    related: ['biohazard-cleanup', 'trauma-cleanup', 'vehicle-cleanup', 'crime-scene-cleanup']
+  },
+  'suicide-cleanup': {
+    situations: ['A loss at home, in a vehicle, or at a business', 'Families who want someone else to handle the cleanup entirely'],
+    process: [['A private conversation', 'We listen, answer questions, and never rush you.'], ['Assessment and estimate', 'A designated contact can approve the scope if the family prefers.'], ['Cleanup', 'The area is fully cleaned and disinfected, quietly and respectfully.'], ['Walkthrough', 'We confirm the work is complete with you or your designated contact.']],
+    limits: ['We do not discuss the job with anyone you have not authorized.'],
+    expect: 'You do not need to be present or see the affected area. We can coordinate with a family member, friend, attorney, or property manager.',
+    faqs: [['Will you be discreet?', 'Yes. Unmarked vehicles, plain clothing on arrival, and complete confidentiality.'], ['Where can I find support after a loss?', 'If you or someone you know is struggling, you can call or text 988 to reach the 988 Suicide & Crisis Lifeline any time.']],
+    related: ['biohazard-cleanup', 'unattended-death-cleanup', 'odor-removal', 'vehicle-cleanup']
+  },
+  'decomposition-cleanup': {
+    situations: ['Human decomposition after an unattended death', 'Animal decomposition inside walls, attics, crawl spaces, or living areas'],
+    process: [['Assessment', 'We locate the source and determine what materials were affected.'], ['Estimate', 'You approve a written scope.'], ['Removal', 'Affected materials are removed and packaged for proper disposal.'], ['Decontamination', 'The area is cleaned and disinfected.'], ['Odor treatment', 'We treat remaining odor and confirm results with you.']],
+    limits: ['Odor can take more than one treatment to resolve.', 'Removal of drywall, flooring, or subfloor may be needed; repairs are handled by a contractor.'],
+    expect: 'Timelines depend on how long the situation went undiscovered and what materials were affected. We explain this clearly before work begins.',
+    faqs: [['Why does the smell come back after cleaning?', 'Odor-causing material can soak into subfloor, drywall, and other porous materials. Treating only the surface rarely solves it, which is why we focus on finding and removing the source.']],
+    related: ['unattended-death-cleanup', 'odor-removal', 'animal-waste-removal', 'biohazard-cleanup']
+  },
+  'hoarding-cleanup': {
+    situations: ['A family member\'s home that has become unsafe or unlivable', 'Properties facing code enforcement, eviction, or sale', 'Homes with accumulated waste, animal contamination, or pest activity', 'Estate properties that need to be cleared'],
+    process: [['Conversation', 'We talk with you (and the resident, when appropriate) about goals and anything that must be saved.'], ['Walkthrough and estimate', 'We assess the property and give a written scope, often room by room.'], ['Sorting and removal', 'Items are sorted to keep, donate, or dispose of, following your instructions.'], ['Cleaning and sanitizing', 'Once cleared, the home is cleaned, sanitized, and deodorized.'], ['Final walkthrough', 'We review the results and any remaining concerns with you.']],
+    limits: ['We do not throw away personal items without the client\'s direction.', 'Structural, electrical, or plumbing repairs discovered during the clean-out need a licensed contractor.', 'Mental health support is outside our scope; we are glad to work alongside case managers and counselors.'],
+    expect: 'Hoarding clean-outs can take anywhere from one day to several weeks depending on the size of the home and how much needs to be sorted. We work at a pace the resident can handle and keep the process respectful.',
+    faqs: [['Do you judge or rush the homeowner?', 'No. We work patiently, and the resident or family decides what stays.'], ['Can you work with a case manager or family remotely?', 'Yes. We regularly coordinate with family members, case managers, landlords, and attorneys.'], ['Can you deal with animal waste or pests in the home?', 'We handle animal waste and contaminated materials. For active pest infestations we recommend a licensed pest control company, and we can coordinate timing.']],
+    related: ['estate-cleanout', 'odor-removal', 'urine-and-feces-cleanup', 'gross-filth-cleanup']
+  },
+  'odor-removal': {
+    situations: ['Odor after a death or decomposition', 'Smoke and nicotine odor', 'Pet urine and waste odor', 'Lingering odor after a hoarding clean-out or sewage problem', 'Odor in a vehicle'],
+    process: [['Find the source', 'We identify what is causing the odor and where it has spread.'], ['Remove or clean the source', 'Contaminated materials are cleaned or removed.'], ['Treat the space', 'We use professional deodorization methods suited to the situation.'], ['Check results', 'We confirm results with you and recommend next steps if any odor remains.']],
+    limits: ['Masking products are not a fix. If the source remains, the odor usually returns.', 'Some severe odors need more than one treatment, and some materials cannot be saved.', 'We do not promise complete odor elimination in every case; we will tell you honestly what to expect.'],
+    expect: 'Most odor jobs need a source-removal step followed by treatment. We\'ll explain which steps your situation needs and why.',
+    faqs: [['Can you get rid of odor without removing materials?', 'Sometimes. It depends on what caused the odor and what it soaked into. We will tell you after the assessment.'], ['Do you treat odor in cars?', 'Yes, we treat vehicle odors as part of our vehicle services.']],
+    related: ['decomposition-cleanup', 'nicotine-odor-removal', 'urine-and-feces-cleanup', 'vehicle-cleanup']
+  },
+  'rodent-waste-removal': {
+    situations: ['Droppings and nesting in attics, garages, cabinets, or crawl spaces', 'Contaminated insulation or stored items', 'Odor from rodent urine or a dead animal'],
+    process: [['Assessment', 'We find affected areas and materials.'], ['Containment', 'Work areas are contained to limit the spread of dust and particles.'], ['Removal', 'Droppings, nesting, and contaminated materials are removed.'], ['Disinfection', 'Surfaces are disinfected and deodorized.']],
+    limits: ['We are not a pest control company. Have a licensed exterminator address entry points and active activity; we can coordinate timing so cleanup happens after exclusion.'],
+    expect: 'Sweeping or vacuuming rodent droppings can stir up particles. Avoid disturbing the area and let us handle the cleanup.',
+    faqs: [['Is rodent waste dangerous?', 'Rodent droppings and urine can carry diseases, including hantavirus and salmonella. The CDC advises against sweeping or vacuuming droppings because it can put particles in the air.'], ['Do you replace insulation?', 'We can remove contaminated insulation. Replacement is typically done by an insulation contractor.']],
+    related: ['attic-crawlspace-decontamination', 'animal-waste-removal', 'odor-removal', 'infectious-disease-cleanup']
+  },
+  'infectious-disease-cleanup': {
+    situations: ['Homes after an illness when the family wants a thorough disinfection', 'Offices, gyms, and facilities after a reported illness', 'Shared spaces such as common areas in condos and rentals'],
+    process: [['Scope', 'We agree on the rooms, surfaces, and schedule.'], ['Cleaning', 'Surfaces are cleaned first, because disinfectants work best on clean surfaces.'], ['Disinfection', 'We apply EPA-registered disinfectants following label directions.'], ['Documentation', 'You receive a record of the areas treated.']],
+    limits: ['Disinfection reduces risk but cannot guarantee a space is free of all pathogens.', 'We follow product label directions and public health guidance; we do not provide medical advice.'],
+    expect: 'Commercial work can often be scheduled after hours to minimize disruption.',
+    faqs: [['Do you use hospital-grade products?', 'We use EPA-registered disinfectants appropriate for the situation and apply them according to label directions.']],
+    related: ['biohazard-cleanup', 'commercial-biohazard-cleanup', 'deep-cleaning', 'rodent-waste-removal']
+  },
+  'vehicle-cleanup': {
+    situations: ['Blood or bodily fluids in a vehicle after an accident, injury, or medical event', 'An unattended death inside a vehicle', 'Vomit, urine, or waste contamination', 'Fleet, rideshare, and emergency vehicles'],
+    process: [['Assessment', 'We check seats, carpets, headliner, and hidden areas under seats.'], ['Estimate', 'You approve the scope first.'], ['Removal and cleaning', 'Contaminated materials are cleaned or removed.'], ['Disinfection and odor treatment', 'The interior is disinfected and deodorized.']],
+    limits: ['Some seats, carpets, or components may need replacement by an auto upholstery shop if contamination is severe.', 'We clean the vehicle; we do not perform mechanical or body repairs.'],
+    expect: 'For everyday interior detailing that does not involve biohazards, see our scheduled vehicle interior deep cleaning service.',
+    faqs: [['Can you come to the vehicle?', 'In many cases, yes. Tell us where the vehicle is when you call.'], ['Is vehicle biohazard cleanup covered by auto insurance?', 'Sometimes, depending on your policy and what happened. We document the work for your insurer.']],
+    related: ['trauma-cleanup', 'blood-cleanup', 'odor-removal', 'biohazard-cleanup']
+  },
+  'carpet-extraction-cleaning': {
+    situations: ['Heavily soiled carpets and rugs in homes or offices', 'Upholstery that needs a deeper clean than vacuuming', 'Carpets after a pet, sewage-free water, or odor issue'],
+    process: [['Inspection', 'We check fiber type, stains, and condition.'], ['Pre-treatment', 'Stains and traffic areas are pre-treated.'], ['Hot-water extraction', 'Professional equipment rinses and extracts soil from the fibers.'], ['Drying', 'We speed up drying and let you know when it is safe to walk on.']],
+    limits: ['Some stains and damage are permanent; we will tell you before we start.', 'Carpet contaminated by blood, sewage, or decomposition is a biohazard job, not a routine carpet cleaning.'],
+    expect: 'Most carpets are dry within several hours depending on airflow and humidity.',
+    faqs: [['Is this the same as biohazard carpet cleanup?', 'No. Routine extraction is for normal soil and stains. If carpet was contaminated with blood or other bodily fluids, it is handled as biohazard cleanup and often needs to be removed.']],
+    related: ['deep-cleaning', 'odor-removal', 'rental-deep-cleaning', 'vehicle-cleanup']
+  },
+  'biohazard-waste-disposal': {
+    situations: ['Contaminated materials generated during a cleanup', 'Sharps and needles found on a property', 'Businesses that need a one-time removal of biohazardous materials'],
+    process: [['Identify materials', 'We determine what is regulated waste and what is ordinary debris.'], ['Package', 'Materials are packaged and labeled according to applicable rules.'], ['Transport and disposal', 'Waste is routed through compliant disposal channels.'], ['Records', 'Documentation is provided for your records where applicable.']],
+    limits: ['Regulated medical waste must be handled under Florida Department of Health rules; ask us how your waste will be transported and documented.'],
+    expect: 'Biohazardous waste should never go out with household trash.',
+    faqs: [['Can I put biohazard waste in my regular trash?', 'No. Materials contaminated with blood or other potentially infectious materials need proper packaging and disposal.']],
+    related: ['biohazard-cleanup', 'medical-waste-cleanup', 'homeless-camp-cleanup', 'crime-scene-cleanup']
+  }
+};
+
+// Scheduled, non-biohazard vehicle service. Not published until VEHICLE_INTERIOR_LIVE is true in generate-pages.js.
+const VEHICLE_INTERIOR = {
+  title: 'Vehicle Interior Deep Cleaning',
+  sub: 'Scheduled interior deep cleaning for everyday cars, trucks, and SUVs in South Florida.',
+  intros: [
+    'Not every vehicle job is an emergency. Peak Bio Clean also offers scheduled interior deep cleaning for vehicles that need more than a quick vacuum — family cars, work trucks, and vehicles being prepared for sale.',
+    'This is a different service from our vehicle biohazard cleanup. If your vehicle has blood, bodily fluids, or other biohazards inside, please see vehicle biohazard cleanup instead so the job is handled with the right precautions.'
+  ],
+  incl: ['Thorough vacuuming of seats, carpets, and cargo areas', 'Hot-water extraction of fabric seats and floor mats', 'Cleaning of hard interior surfaces, cup holders, and door panels', 'Treatment of common interior odors', 'Spot treatment of stains'],
+  situations: ['Everyday buildup in a family or work vehicle', 'Pet hair and odors', 'Food and drink spills', 'Preparing a vehicle for sale or return'],
+  process: [['Request a scheduled estimate', 'Tell us the vehicle type, its condition, and where it is.'], ['Quote', 'We confirm what is included and the price.'], ['Cleaning appointment', 'We clean the interior at the agreed time.'], ['Final check', 'We review the results with you.']],
+  limits: ['Some stains and odors cannot be fully removed, especially if they are old or have damaged the material.', 'This service does not include exterior detailing, paint correction, or mechanical work.', 'Biohazard contamination is handled under our vehicle biohazard cleanup service.'],
+  faqs: [['How is this different from vehicle biohazard cleanup?', 'Interior deep cleaning is a scheduled service for normal dirt, stains, and odors. Vehicle biohazard cleanup is for blood, bodily fluids, and other potentially infectious materials and follows biohazard safety procedures.'], ['Can you remove every odor?', 'Not always. Many common odors improve significantly, but odors that have soaked deep into materials may not be fully removable. We will tell you what to expect before we start.']],
+  related: ['vehicle-cleanup', 'carpet-extraction-cleaning', 'odor-removal']
+};
+
+module.exports = { GROUPS, SHORT, CARD, DETAIL, VEHICLE_INTERIOR };

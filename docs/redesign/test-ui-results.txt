@@ -1,0 +1,50 @@
+PASS service preset selected
+PASS empty submit shows inline errors — lf-name,lf-phone,lf-location,lf-service
+PASS focus moved to first invalid field
+PASS no request sent when invalid
+PASS server failure shows error, not success — Your request was not sent. Please try again, or call (407) 758-0682.
+PASS success state shown and focused
+PASS payload has utm + page + preferredContact — {"utm_source":"google","utm_medium":"cpc","utm_campaign":"test","landing_page":"/biohazard-cleanup/"}
+PASS events: start, error, success — lead_form_start,lead_submit_error,lead_submit_success
+PASS no PII in dataLayer
+PASS phone_click event tracked — [{"event":"phone_click","link_location":"mobile_bar","page_path":"/biohazard-cleanup/"}]
+PASS menu opens, aria-expanded true
+PASS services submenu opens on tap
+PASS Escape closes menu
+PASS mobile bar leaves page end reachable (body padding)
+PASS no tiny touch targets (<24px)
+PASS first Tab focuses skip link
+PASS desktop dropdown opens with keyboard
+PASS gallery filter works — 3
+PASS lightbox opens
+PASS lightbox closes with Escape
+PASS axe / @390
+PASS axe /biohazard-cleanup/ @390
+PASS axe /hoarding-cleanup-fort-lauderdale/ @390
+PASS axe /broward-county/ @390
+PASS axe /service-areas/ @390
+PASS axe /insurance-and-cost/ @390
+PASS axe /about/ @390
+PASS axe /contact/ @390
+PASS axe /help-guide/ @390
+PASS axe /privacy-policy/ @390
+PASS axe /gallery/ @390
+PASS axe /blog/ @390
+PASS axe /services/ @390
+PASS axe /vendor-partners/ @390
+PASS axe /blog/what-is-biohazard-cleanup/ @390
+PASS axe / @1366
+PASS axe /biohazard-cleanup/ @1366
+PASS axe /hoarding-cleanup-fort-lauderdale/ @1366
+PASS axe /broward-county/ @1366
+PASS axe /service-areas/ @1366
+PASS axe /insurance-and-cost/ @1366
+PASS axe /about/ @1366
+PASS axe /contact/ @1366
+PASS axe /help-guide/ @1366
+PASS axe /privacy-policy/ @1366
+PASS axe /gallery/ @1366
+PASS axe /blog/ @1366
+PASS axe /services/ @1366
+PASS axe /vendor-partners/ @1366
+PASS axe /blog/what-is-biohazard-cleanup/ @1366

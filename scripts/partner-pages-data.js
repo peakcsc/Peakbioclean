@@ -10,7 +10,7 @@ module.exports = [
     description: 'A referral partnership for Florida funeral homes and funeral directors — a trusted, discreet resource to recommend to families after an unattended death, suicide, or traumatic loss.',
     body: [
       'Families often ask their funeral director one question you’re not equipped to answer: "What do we do about the house?" Whether it was an unattended death, a suicide, or another traumatic loss, someone has to handle the biohazard cleanup before the property can be sold, rented, or simply lived in again — and most families have no idea where to start.',
-      'Peak Bio Clean gives you a simple, compassionate answer. We handle crime scene, trauma, and biohazard cleanup discreetly and respectfully, using unmarked vehicles and plain uniforms, and we coordinate directly with insurance so the family isn’t left to sort out paperwork during an already devastating time.',
+      'Peak Bio Clean gives you a simple, compassionate answer. We handle crime scene, trauma, and biohazard cleanup discreetly and respectfully, using unmarked vehicles and plain clothing on arrival, and we coordinate directly with insurance so the family isn’t left to sort out paperwork during an already devastating time.',
       'This isn’t a cold referral. We treat every family your firm sends us with the same dignity you do — because we understand we’re often the next call after yours.'
     ],
     listTitle: 'What We Handle For the Families You Refer',
@@ -29,16 +29,16 @@ module.exports = [
     h1Sub: 'Law Enforcement & Victim Advocates',
     h1: 'A Number You Can Hand a Family Without Hesitation',
     lead: 'Once a scene is released, families are often left standing in a house they can’t clean themselves. We’re the call that comes after yours.',
-    description: 'A resource for Florida law enforcement, crime scene units, and victim advocates — a licensed, compassionate cleanup company to refer once a scene has been released.',
+    description: 'A resource for Florida law enforcement, crime scene units, and victim advocates — a compassionate, discreet cleanup company to refer once a scene has been released.',
     body: [
       'Officers, detectives, and victim advocates are often the last official contact a family has before they’re left alone with what happened in their home. Once a scene is released, the property owner is responsible for the cleanup — and most people have never had to find a biohazard remediation company under pressure.',
-      'Peak Bio Clean exists for exactly that moment. We’re licensed, insured, and trained to OSHA and EPA standards for blood and bodily-fluid decontamination, and we treat every family with the same respect and patience your department already extends to them.',
+      'Peak Bio Clean exists for exactly that moment. Our team is trained in bloodborne-pathogen safety, uses proper protective equipment and EPA-registered disinfectants, and we treat every family with the same respect and patience your department already extends to them.',
       'We’re glad to meet with your department, precinct, or victim-services team to walk through what we do, leave cards and vendor information on file, and make sure your team has a name they trust to hand to a grieving family.'
     ],
     listTitle: 'Why Departments and Advocates Refer Us',
     list: [
-      'Licensed, insured, and OSHA/EPA-compliant biohazard remediation',
-      'Discreet response — unmarked vehicles, plain uniforms',
+      'Bloodborne-pathogen-trained biohazard cleanup with EPA-registered disinfectants',
+      'Discreet response — unmarked vehicles, plain clothing on arrival',
       'Direct coordination with the family’s insurance',
       'Available 24/7, including nights, weekends, and holidays',
       'No cost or referral fee — we simply want to be the name you trust'
@@ -98,7 +98,7 @@ module.exports = [
     description: 'A biohazard and trauma cleanup subcontractor for Florida water, fire, and mold restoration companies that want to keep the account without taking on trauma or biohazard work themselves.',
     body: [
       'Most restoration companies don’t want to train crews for bloodborne pathogens, decomposition, or crime scene protocols — and they shouldn’t have to. But turning away a call means losing the account entirely to a competitor who can do it all.',
-      'Peak Bio Clean works as a biohazard subcontractor behind the scenes: we handle the trauma, blood, or decomposition portion of the job to OSHA and EPA standards, then hand the property back to you clean and ready for your reconstruction and build-back work. You keep the relationship and the larger scope; we handle the part your crews shouldn’t.',
+      'Peak Bio Clean works as a biohazard subcontractor behind the scenes: we handle the trauma, blood, or decomposition portion of the job following bloodborne-pathogen safety practices, then hand the property back to you clean and ready for your reconstruction and build-back work. You keep the relationship and the larger scope; we handle the part your crews shouldn’t.',
       'We can work white-label on the biohazard portion or introduce ourselves directly to the client — whichever keeps the account with you.'
     ],
     listTitle: 'How the Partnership Works',

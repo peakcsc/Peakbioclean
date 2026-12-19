@@ -97,9 +97,9 @@ module.exports = [
 <h2>What police and crime scene units are responsible for</h2>
 <p>Officers, detectives, and crime scene technicians document, investigate, and process the scene for evidence. Once they've finished — which can take anywhere from a few hours to several days depending on the case — the property is released back to the owner or family.</p>
 <h2>What happens after the scene is released</h2>
-<p>At that point, the property owner (a homeowner, landlord, or business) becomes responsible for the cleanup. This often comes as a shock to families who assumed someone else would handle it. In practice, this means finding and hiring a licensed biohazard remediation company — which is a decision most people are making for the first time, under extremely difficult circumstances.</p>
+<p>At that point, the property owner (a homeowner, landlord, or business) becomes responsible for the cleanup. This often comes as a shock to families who assumed someone else would handle it. In practice, this means finding and hiring a qualified biohazard remediation company — which is a decision most people are making for the first time, under extremely difficult circumstances.</p>
 <h2>Why this isn't a DIY job or a standard cleaning job</h2>
-<p>Blood and other bodily fluids can carry bloodborne pathogens such as hepatitis and HIV, and they can penetrate flooring, walls, and subfloor. Florida and federal regulations (OSHA bloodborne pathogen standards, EPA waste disposal rules) govern how this material has to be handled, transported, and disposed of. A standard cleaning service isn't licensed or equipped for this — and attempting it yourself carries real health risk.</p>
+<p>Blood and other bodily fluids can carry bloodborne pathogens such as hepatitis and HIV, and they can penetrate flooring, walls, and subfloor. Florida and federal regulations (OSHA bloodborne pathogen standards, EPA waste disposal rules) govern how this material has to be handled, transported, and disposed of. A standard cleaning service isn't trained or equipped for this — and attempting it yourself carries real health risk.</p>
 <h2>What a professional crime scene cleanup includes</h2>
 <ul>
 <li>Removal of blood and bodily fluids from all affected surfaces</li>
@@ -137,7 +137,7 @@ module.exports = [
 </ul>
 <h2>What we do to keep things moving</h2>
 <p>We give you a clear estimate and timeline before we start — no vague answers. We work efficiently because we know every day matters, whether that's a family trying to move forward or a property manager trying to minimize vacancy time.</p>
-<p>If you're facing a situation right now and want a real answer for your specific case, <a href="/#contact">call us</a> and describe what's going on — we can usually give you a much more specific timeline over the phone.</p>
+<p>If you're facing a situation right now and want a real answer for your specific case, <a href="/contact/#estimate">call us</a> and describe what's going on — we can usually give you a much more specific timeline over the phone.</p>
 `
   },
   {
@@ -171,7 +171,7 @@ module.exports = [
 <h2>Does this connect to biohazard or decomposition cleanup?</h2>
 <p>Often, yes. After a biohazard, trauma, or decomposition job, the carpet and upholstery in the surrounding area frequently need the same kind of deep extraction — even in sections that weren't directly contaminated — to fully remove odor and give the property owner peace of mind. Peak Bio Clean offers this as a standalone service too, so you don't need a biohazard situation to have it done; a lot of our calls are simply offices and rental units due for a deep clean.</p>
 <h2>Get a straight answer for your space</h2>
-<p>Pricing depends on square footage, number of rooms or pieces of furniture, and condition of the carpet, so we always give an honest estimate before starting. If you want to know what it would cost for your specific office, home, or rental unit in South Florida, <a href="/carpet-extraction-cleaning/">see our Commercial Steam Cleaning &amp; Carpet Extraction page</a> or <a href="/#contact">call us</a> directly.</p>
+<p>Pricing depends on square footage, number of rooms or pieces of furniture, and condition of the carpet, so we always give an honest estimate before starting. If you want to know what it would cost for your specific office, home, or rental unit in South Florida, <a href="/carpet-extraction-cleaning/">see our Commercial Steam Cleaning &amp; Carpet Extraction page</a> or <a href="/contact/#estimate">call us</a> directly.</p>
 `
   },
   {
@@ -208,7 +208,7 @@ module.exports = [
 <h2>What to look for in a biohazard cleanup company</h2>
 <p>Ask directly about licensing, insurance, and bonding; whether technicians are OSHA trained and the company is EPA compliant; whether they provide documentation for your insurance claim; and whether they're available on short notice, since these situations are rarely convenient. A company that answers these questions clearly and doesn't pressure you is usually a good sign.</p>
 <h2>If you're dealing with this right now</h2>
-<p>Peak Bio Clean is a licensed, insured biohazard remediation company serving Miami-Dade, Broward, and Palm Beach counties, available 24/7. <a href="/biohazard-cleanup/">See our biohazard cleanup page</a> for more detail, or <a href="/#contact">call us</a> directly — we'll walk you through exactly what's involved for your specific situation before any work begins.</p>
+<p>Peak Bio Clean is a licensed, insured biohazard remediation company serving Miami-Dade, Broward, and Palm Beach counties, available 24/7. <a href="/biohazard-cleanup/">See our biohazard cleanup page</a> for more detail, or <a href="/contact/#estimate">call us</a> directly — we'll walk you through exactly what's involved for your specific situation before any work begins.</p>
 `
   },
   {
@@ -250,7 +250,7 @@ module.exports = [
 <li>Coordination with family members, property managers, or case workers throughout, with no judgment at any point in the process</li>
 </ul>
 <h2>If this looks familiar</h2>
-<p>If a home you're responsible for — your own, a family member's, or a rental property — is starting to look like what's in these photos, you're not alone, and it's not a sign you've failed. It's a solvable problem with the right crew. <a href="/hoarding-cleanup/">See our hoarding cleanup page</a> for details on how the process works, or <a href="/#contact">call us</a> directly for a confidential, judgment-free conversation about your specific situation.</p>
+<p>If a home you're responsible for — your own, a family member's, or a rental property — is starting to look like what's in these photos, you're not alone, and it's not a sign you've failed. It's a solvable problem with the right crew. <a href="/hoarding-cleanup/">See our hoarding cleanup page</a> for details on how the process works, or <a href="/contact/#estimate">call us</a> directly for a confidential, judgment-free conversation about your specific situation.</p>
 `
   },
   {
@@ -288,7 +288,7 @@ module.exports = [
 <h2>Why this matters if you're considering DIY cleanup</h2>
 <p>It's not about the mess looking bad — it's about what you can't see. Bloodborne pathogens, bacteria, and contamination can remain in porous materials (grout, subflooring, drywall) long after a surface looks clean, and standard household products and protective gear aren't designed to neutralize them or protect the person doing the cleaning. This is the core reason biohazard cleanup is a licensed, regulated trade rather than a weekend project.</p>
 <h2>If you're dealing with a biohazard situation</h2>
-<p>Peak Bio Clean is licensed, insured, OSHA trained, and EPA compliant, serving Miami-Dade, Broward, and Palm Beach counties 24/7. <a href="/biohazard-waste-disposal/">See how our biohazard waste disposal process works</a>, or <a href="/#contact">call us</a> directly — we'll tell you honestly whether your situation needs a professional crew or not.</p>
+<p>Peak Bio Clean is licensed, insured, OSHA trained, and EPA compliant, serving Miami-Dade, Broward, and Palm Beach counties 24/7. <a href="/biohazard-waste-disposal/">See how our biohazard waste disposal process works</a>, or <a href="/contact/#estimate">call us</a> directly — we'll tell you honestly whether your situation needs a professional crew or not.</p>
 `
   },
   {
@@ -319,7 +319,7 @@ module.exports = [
 <h2>Insurance and getting back to business</h2>
 <p>Commercial fire damage is typically covered under a business's property insurance policy, though the specifics depend on your policy and the cause of the fire. We document the full scope of damage and debris removed, which is exactly what most adjusters need to process a commercial claim efficiently — and our goal throughout is helping you get back to operating as quickly and safely as possible.</p>
 <h2>If you're facing fire damage at a commercial property</h2>
-<p>Peak Bio Clean handles fire damage cleanup and restoration for homes and businesses across South Florida, available 24/7. <a href="/fire-damage-cleanup/">See our fire damage cleanup page</a> for more detail, or <a href="/#contact">call us</a> directly to get an assessment started right away.</p>
+<p>Peak Bio Clean handles fire damage cleanup and restoration for homes and businesses across South Florida, available 24/7. <a href="/fire-damage-cleanup/">See our fire damage cleanup page</a> for more detail, or <a href="/contact/#estimate">call us</a> directly to get an assessment started right away.</p>
 `
   },
   {
@@ -355,7 +355,7 @@ module.exports = [
 <h2>Insurance</h2>
 <p>Vehicle biohazard cleanup is typically covered under the comprehensive portion of an auto insurance policy, separate from collision coverage. We can document the job in a way that's straightforward for your adjuster to process.</p>
 <h2>If you're dealing with this right now</h2>
-<p>Peak Bio Clean handles private and emergency vehicle decontamination across South Florida, 24/7. <a href="/vehicle-cleanup/">See our vehicle cleanup page</a> for more detail, or <a href="/#contact">call us</a> directly — we can usually tell you over the phone what's involved for your specific situation.</p>
+<p>Peak Bio Clean handles private and emergency vehicle decontamination across South Florida, 24/7. <a href="/vehicle-cleanup/">See our vehicle cleanup page</a> for more detail, or <a href="/contact/#estimate">call us</a> directly — we can usually tell you over the phone what's involved for your specific situation.</p>
 `
   },
   {
@@ -392,7 +392,7 @@ module.exports = [
 <li>Odor and allergen treatment targeted at the source, not masked with a scent</li>
 </ul>
 <h2>Get your vehicle's interior properly cleaned</h2>
-<p>Peak Bio Clean provides deep interior vehicle cleaning across South Florida, including allergen removal for families, pet owners, and drivers who spend significant time in their vehicle. <a href="/vehicle-cleanup/">See our vehicle cleanup page</a>, or <a href="/#contact">call us</a> to ask whether your vehicle could benefit from a deep clean.</p>
+<p>Peak Bio Clean provides deep interior vehicle cleaning across South Florida, including allergen removal for families, pet owners, and drivers who spend significant time in their vehicle. <a href="/vehicle-cleanup/">See our vehicle cleanup page</a>, or <a href="/contact/#estimate">call us</a> to ask whether your vehicle could benefit from a deep clean.</p>
 `
   },
   {
@@ -423,7 +423,7 @@ module.exports = [
 <li><strong>Any business with a health inspection, lease requirement, or client-facing standard</strong> should treat these as a minimum, not a maximum</li>
 </ul>
 <h2>Get a straight quote for your business</h2>
-<p>Pricing depends on square footage and the type of space, and we always provide an honest estimate before starting. <a href="/carpet-extraction-cleaning/">See our Commercial Steam Cleaning &amp; Carpet Extraction page</a> for more detail, or <a href="/#contact">call us</a> to schedule an assessment for your restaurant, office, or retail space.</p>
+<p>Pricing depends on square footage and the type of space, and we always provide an honest estimate before starting. <a href="/carpet-extraction-cleaning/">See our Commercial Steam Cleaning &amp; Carpet Extraction page</a> for more detail, or <a href="/contact/#estimate">call us</a> to schedule an assessment for your restaurant, office, or retail space.</p>
 `
   },
   {
@@ -458,7 +458,7 @@ module.exports = [
 <li>Can they provide before-and-after documentation, especially for a rental, insurance, or commercial job?</li>
 </ul>
 <h2>See it done the right way</h2>
-<p>Peak Bio Clean uses professional hot-water extraction for homes, offices, and commercial spaces across South Florida. <a href="/carpet-extraction-cleaning/">See our Commercial Steam Cleaning &amp; Carpet Extraction page</a>, or <a href="/#contact">call us</a> for an honest estimate for your space.</p>
+<p>Peak Bio Clean uses professional hot-water extraction for homes, offices, and commercial spaces across South Florida. <a href="/carpet-extraction-cleaning/">See our Commercial Steam Cleaning &amp; Carpet Extraction page</a>, or <a href="/contact/#estimate">call us</a> for an honest estimate for your space.</p>
 `
   }
 ];

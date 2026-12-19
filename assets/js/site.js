@@ -1,0 +1,176 @@
+/* Peak Bio Clean site script: navigation, estimate form, analytics events, gallery.
+   Analytics: events are pushed to window.dataLayer (and sent with gtag() if it exists).
+   No form contents or other personal information are ever included in events. */
+(function () {
+  'use strict';
+
+  function track(name, params) {
+    params = params || {};
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(Object.assign({ event: name }, params));
+    if (typeof window.gtag === 'function') window.gtag('event', name, params);
+  }
+
+  /* ---------- Navigation ---------- */
+  var toggle = document.querySelector('.nav-toggle');
+  var menu = document.getElementById('navMenu');
+  function closeDropdowns(except) {
+    document.querySelectorAll('.has-dropdown.is-open').forEach(function (li) {
+      if (li === except) return;
+      li.classList.remove('is-open');
+      var b = li.querySelector('.nav-label');
+      if (b) b.setAttribute('aria-expanded', 'false');
+    });
+  }
+  if (toggle && menu) {
+    toggle.addEventListener('click', function () {
+      var open = menu.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!open) closeDropdowns();
+    });
+  }
+  document.querySelectorAll('.nav-label').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var li = btn.parentElement;
+      var open = !li.classList.contains('is-open');
+      closeDropdowns(li);
+      li.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var openLi = document.querySelector('.has-dropdown.is-open');
+    if (openLi) { closeDropdowns(); var b = openLi.querySelector('.nav-label'); if (b) b.focus(); return; }
+    if (menu && menu.classList.contains('is-open')) { menu.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); toggle.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.has-dropdown')) closeDropdowns();
+  });
+
+  /* ---------- Phone click tracking ---------- */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="tel:"]');
+    if (!a) return;
+    track('phone_click', { link_location: a.getAttribute('data-call') || 'inline', page_path: location.pathname });
+  });
+
+  /* ---------- Campaign parameters (kept for this browser session only) ---------- */
+  var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'];
+  var utm = {};
+  try {
+    var qs = new URLSearchParams(location.search);
+    UTM_KEYS.forEach(function (k) { var v = qs.get(k); if (v) utm[k] = v.slice(0, 100); });
+    if (Object.keys(utm).length) {
+      utm.landing_page = location.pathname;
+      sessionStorage.setItem('pbc_utm', JSON.stringify(utm));
+    } else {
+      utm = JSON.parse(sessionStorage.getItem('pbc_utm') || '{}');
+    }
+  } catch (err) { utm = {}; }
+
+  /* ---------- Estimate form ---------- */
+  function setError(form, field, msg) {
+    var input = form.elements[field];
+    var err = form.querySelector('#lf-' + field + '-err');
+    if (!input || !err) return;
+    err.textContent = msg || '';
+    if (msg) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+  }
+  function validate(form) {
+    var errors = [];
+    var v = function (n) { return (form.elements[n].value || '').trim(); };
+    var checks = [
+      ['name', v('name').length >= 2, 'Please enter your name.'],
+      ['phone', v('phone').replace(/\D/g, '').length >= 10, 'Please enter a phone number with area code.'],
+      ['location', v('location').length >= 2, 'Please enter your ZIP code or city.'],
+      ['service', v('service') !== '', 'Please choose a service, or “Other / not sure”.'],
+      ['email', v('email') === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')), 'Please check the email address, or leave it blank.']
+    ];
+    checks.forEach(function (c) { setError(form, c[0], c[1] ? '' : c[2]); if (!c[1]) errors.push(c[0]); });
+    return errors;
+  }
+  document.querySelectorAll('form[data-lead-form]').forEach(function (form) {
+    var status = form.querySelector('.form-status');
+    var button = form.querySelector('button[type=submit]');
+    var started = false;
+    form.addEventListener('input', function () {
+      if (!started) { started = true; track('lead_form_start', { form_location: form.elements.formLocation.value }); }
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      status.className = 'form-status'; status.textContent = '';
+      var errors = validate(form);
+      if (errors.length) {
+        status.className = 'form-status is-error';
+        status.textContent = 'Please fix the highlighted field' + (errors.length > 1 ? 's' : '') + ' and try again.';
+        form.elements[errors[0]].focus();
+        return;
+      }
+      var fd = new FormData(form);
+      var payload = {};
+      fd.forEach(function (val, key) { payload[key] = String(val); });
+      payload.page = location.pathname;
+      payload.utm = utm;
+      button.disabled = true;
+      var label = button.textContent;
+      button.textContent = 'Sending…';
+      var formLocation = payload.formLocation;
+      fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
+        .then(function (res) { return res.json().catch(function () { return {}; }).then(function (j) { return { ok: res.ok && j && j.ok === true, status: res.status, body: j }; }); })
+        .then(function (r) {
+          if (!r.ok) throw r;
+          track('lead_submit_success', { form_location: formLocation, service: payload.service });
+          var wrap = form.closest('[data-form-wrap]');
+          wrap.innerHTML = '<div class="form-success" tabindex="-1" role="status"><h3>Thank you. We received your request.</h3><p>We’ll contact you as soon as possible. If this is urgent, please call <a href="tel:+14077580682" data-call="form_success">(407) 758-0682</a>.</p></div>';
+          wrap.querySelector('.form-success').focus();
+        })
+        .catch(function (r) {
+          track('lead_submit_error', { form_location: formLocation, status: (r && r.status) || 0 });
+          status.className = 'form-status is-error';
+          var msg = (r && r.body && r.body.error && r.status === 400) ? r.body.error + ' ' : '';
+          status.innerHTML = msg + 'Your request was not sent. Please try again, or call <a href="tel:+14077580682" data-call="form_error">(407) 758-0682</a>.';
+          button.disabled = false;
+          button.textContent = label;
+        });
+    });
+  });
+
+  /* ---------- Gallery ---------- */
+  var filters = document.querySelectorAll('.gallery-filter');
+  filters.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var f = btn.getAttribute('data-filter');
+      filters.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      document.querySelectorAll('.gallery-item').forEach(function (it) { it.hidden = !(f === 'all' || it.getAttribute('data-cat') === f); });
+    });
+  });
+  var lb = document.getElementById('lightbox');
+  if (lb) {
+    var lbImg = lb.querySelector('img'), lbText = lb.querySelector('p'), lbLink = lb.querySelector('a'), lbClose = lb.querySelector('.lightbox-close'), opener = null;
+    var close = function () { lb.hidden = true; document.body.style.overflow = ''; if (opener) opener.focus(); };
+    document.querySelectorAll('.gallery-item').forEach(function (it) {
+      it.addEventListener('click', function () {
+        opener = it;
+        var img = it.querySelector('img');
+        lbImg.src = it.getAttribute('data-full'); lbImg.alt = img.alt;
+        lbText.textContent = img.alt;
+        lbLink.href = it.getAttribute('data-href'); lbLink.textContent = 'View ' + it.getAttribute('data-label');
+        lb.hidden = false; document.body.style.overflow = 'hidden'; lbClose.focus();
+      });
+    });
+    lbClose.addEventListener('click', close);
+    lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) close(); });
+  }
+
+  /* ---------- Lite YouTube embeds ---------- */
+  document.querySelectorAll('.yt-short[data-yt-id]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt-id') + '?autoplay=1';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true; f.title = b.getAttribute('aria-label') || 'Video';
+      b.replaceWith(f);
+    });
+  });
+})();
