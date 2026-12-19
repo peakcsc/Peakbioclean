@@ -15,7 +15,7 @@ const GROUPS = [
     key: 'specialty',
     name: 'Specialty Cleaning',
     blurb: 'Scheduled cleanup for hoarding, odors, animal and rodent contamination, vehicles, and neglected properties.',
-    featured: ['hoarding-cleanup', 'odor-removal', 'rodent-waste-removal', 'infectious-disease-cleanup', 'vehicle-cleanup', 'carpet-extraction-cleaning'],
+    featured: ['hoarding-cleanup', 'odor-removal', 'rodent-waste-removal', 'vehicle-cleanup', 'vehicle-interior-deep-cleaning', 'carpet-extraction-cleaning'],
     slugs: ['hoarding-cleanup', 'odor-removal', 'rodent-waste-removal', 'vehicle-cleanup', 'vehicle-interior-deep-cleaning', 'carpet-extraction-cleaning', 'urine-and-feces-cleanup', 'animal-waste-removal', 'gross-filth-cleanup', 'nicotine-odor-removal', 'estate-cleanout', 'eviction-cleanout', 'homeless-camp-cleanup', 'attic-crawlspace-decontamination', 'deep-cleaning', 'rental-deep-cleaning', 'move-cleaning', 'junk-debris-removal', 'vandalism-cleanup']
   },
   {
@@ -188,7 +188,7 @@ const DETAIL = {
     limits: ['Some seats, carpets, or components may need replacement by an auto upholstery shop if contamination is severe.', 'We clean the vehicle; we do not perform mechanical or body repairs.'],
     expect: 'For everyday interior detailing that does not involve biohazards, see our scheduled vehicle interior deep cleaning service.',
     faqs: [['Can you come to the vehicle?', 'In many cases, yes. Tell us where the vehicle is when you call.'], ['Is vehicle biohazard cleanup covered by auto insurance?', 'Sometimes, depending on your policy and what happened. We document the work for your insurer.']],
-    related: ['trauma-cleanup', 'blood-cleanup', 'odor-removal', 'biohazard-cleanup']
+    related: ['vehicle-interior-deep-cleaning', 'trauma-cleanup', 'blood-cleanup', 'odor-removal']
   },
   'carpet-extraction-cleaning': {
     situations: ['Heavily soiled carpets and rugs in homes or offices', 'Upholstery that needs a deeper clean than vacuuming', 'Carpets after a pet, sewage-free water, or odor issue'],

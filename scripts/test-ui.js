@@ -83,7 +83,7 @@ const check = (n, c, d) => out.push(`${c ? 'PASS' : 'FAIL'} ${n}${d ? ' — ' + 
   // axe on key pages, both viewports
   for (const [w, h] of [[390, 844], [1366, 900]]) {
     const pg = await b.newPage({ viewport: { width: w, height: h } });
-    for (const u of ['/', '/biohazard-cleanup/', '/hoarding-cleanup-fort-lauderdale/', '/broward-county/', '/service-areas/', '/insurance-and-cost/', '/about/', '/contact/', '/help-guide/', '/privacy-policy/', '/gallery/', '/blog/', '/services/', '/vendor-partners/', '/blog/what-is-biohazard-cleanup/']) {
+    for (const u of ['/', '/biohazard-cleanup/', '/hoarding-cleanup-fort-lauderdale/', '/broward-county/', '/service-areas/', '/insurance-and-cost/', '/about/', '/contact/', '/help-guide/', '/privacy-policy/', '/gallery/', '/blog/', '/services/', '/vendor-partners/', '/blog/what-is-biohazard-cleanup/', '/vehicle-interior-deep-cleaning/']) {
       await pg.goto(BASE + u);
       await pg.addScriptTag({ content: axeSrc });
       const r = await pg.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] })).violations.map(v => `${v.id}(${v.nodes.length}): ${v.nodes[0].target.join(' ')}`));

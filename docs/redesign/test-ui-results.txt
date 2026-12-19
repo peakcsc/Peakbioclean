@@ -33,6 +33,7 @@ PASS axe /blog/ @390
 PASS axe /services/ @390
 PASS axe /vendor-partners/ @390
 PASS axe /blog/what-is-biohazard-cleanup/ @390
+PASS axe /vehicle-interior-deep-cleaning/ @390
 PASS axe / @1366
 PASS axe /biohazard-cleanup/ @1366
 PASS axe /hoarding-cleanup-fort-lauderdale/ @1366
@@ -48,3 +49,4 @@ PASS axe /blog/ @1366
 PASS axe /services/ @1366
 PASS axe /vendor-partners/ @1366
 PASS axe /blog/what-is-biohazard-cleanup/ @1366
+PASS axe /vehicle-interior-deep-cleaning/ @1366

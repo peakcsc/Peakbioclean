@@ -17,7 +17,7 @@ These items need your input, your accounts, or facts only you can confirm. Nothi
 6. **Photos.** Confirm whether `technician-portrait*.jpg` and `vehicle-cleaning.webp` are real Peak photos. The vehicle photo is still used in one blog post. More real job photos (non-graphic, no identifying details) would strengthen the service pages.
 7. **Analytics.** No analytics is installed. The site already emits `phone_click` and `lead_submit_success` events. Send a GA4 Measurement ID (or GTM container ID) and I'll install it and update the privacy policy.
 8. **24/7 availability.** The site says the phone is answered 24/7. Confirm that's accurate.
-9. **Vehicle interior deep cleaning.** It's built and staged. Confirm you're ready to sell it as a scheduled service (and any pricing notes), and I'll publish it.
+9. ~~**Vehicle interior deep cleaning.**~~ Answered: published 2026-12-19. It's built and staged. Confirm you're ready to sell it as a scheduled service (and any pricing notes), and I'll publish it.
 10. **Privacy policy.** Have it reviewed if you want legal certainty. It describes the current setup (Vercel hosting, Gmail delivery, SMS gateway, no analytics).
 11. **Print materials.** `vendor-packet.pdf` and `assets/print/*.pdf` weren't edited. Check them for the old "certified/licensed/bondable" wording.
 12. **Insurance certificate / "certificates of destruction".** Partner pages say a certificate of insurance and W-9 are available on request, and the insurance blog post mentions certificates of destruction. Confirm both are true.

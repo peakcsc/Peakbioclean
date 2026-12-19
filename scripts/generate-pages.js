@@ -44,7 +44,7 @@ function credentialsHtml(heading) {
 
 // Flip to true once the owner confirms the scheduled vehicle interior service is ready to sell.
 // While false the page is written to docs/redesign/staging/ (noindex) and is not linked or in the sitemap.
-const VEHICLE_INTERIOR_LIVE = false;
+const VEHICLE_INTERIOR_LIVE = true;
 
 const data = JSON.parse(fs.readFileSync(path.join(__dirname, 'site-data.json'), 'utf8'));
 const SERVICES = data.SERVICES; // [ [name, slug], ... ]

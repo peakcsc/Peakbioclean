@@ -54,7 +54,7 @@ Pre-redesign commit (rollback point): `8d7d055`. Verified locally on 2026-12-19.
 | Emergency / Specialty grouping | Done | `scripts/service-content.js`. Water, mold, fire, storm, sewage, chemical, drug/meth lab, and medical waste pages sit in a third group, "Water, Mold & Property Damage". They are kept live (existing indexed URLs) but are not promoted on the homepage, and each page carries a scope/licensing notice. Scope is for you to confirm (owner follow-up #4). |
 | Service template: unique title/meta, one H1, situations, included/excluded, expectations, process, cost factors, FAQs, call + in-page form, county/city links, related services, breadcrumbs, canonical, schema | Done | All 53 service pages. 14 priority services have detailed written content; others use the shared template. |
 | Compassionate, non-graphic language; no DIY advice for infectious material | Done | Safety notice on emergency pages says not to clean bodily fluids yourself. |
-| `/vehicle-interior-deep-cleaning/` | Blocked: needs owner confirmation that the service is ready to sell | Built and staged (noindex, not linked, not in sitemap) at `docs/redesign/staging/vehicle-interior-deep-cleaning/`. To publish: set `VEHICLE_INTERIOR_LIVE = true` in `scripts/generate-pages.js` and regenerate. |
+| `/vehicle-interior-deep-cleaning/` | Done | Owner confirmed it was ready on 2026-12-19. Published, in the sitemap, linked from the homepage Specialty Cleaning cards, the menu, and the vehicle biohazard page. |
 
 ## Local SEO
 | Requirement | Status | Notes |
