@@ -159,6 +159,7 @@ const MANIFEST_PATH = path.join(__dirname, 'lastmod.json');
 const manifest = fs.existsSync(MANIFEST_PATH) ? JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8')) : {};
 const newManifest = {};
 const UPDATED_TOKEN = '%%UPDATED%%';
+const LOCAL_SECTIONS = require('./local-intent-sections.js');
 function resolveLastmod(urlPath, mainHtml, seedDate) {
   const hash = crypto.createHash('sha256').update(mainHtml).digest('hex').slice(0, 16);
   const prev = manifest[urlPath];
@@ -422,6 +423,12 @@ ${footer()}
 
 // Writes a page, resolving its lastmod from the <main> content hash.
 function writePage(urlPath, opts, sitemap) {
+  const local = LOCAL_SECTIONS[urlPath];
+  if (local) {
+    const at = opts.bodyHtml.indexOf(local.before);
+    if (at < 0) throw new Error('Local section anchor missing on ' + urlPath);
+    opts = { ...opts, bodyHtml: opts.bodyHtml.slice(0, at) + local.html + '\n      ' + opts.bodyHtml.slice(at) };
+  }
   const probe = pageShell({ ...opts });
   const main = probe.slice(probe.indexOf('<main id="main">'), probe.indexOf('</main>'));
   const lastmod = resolveLastmod(urlPath, main, sitemap && sitemap.seedDate);
@@ -785,7 +792,7 @@ ${estimateSection({ location: 'home', intro: 'Tell us the basics and we’ll cal
   };
   const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': DOMAIN + '/#website', name: BRAND, url: DOMAIN + '/', publisher: { '@id': ORG_ID } };
   writePage('/', {
-    title: 'Biohazard Cleanup & Specialty Cleaning | Peak Bio Clean',
+    title: 'South Florida Biohazard & Specialty Cleanup | Peak Bio Clean',
     description: 'Biohazard, crime scene, hoarding, water, mold & fire cleanup across Broward, Miami-Dade & Palm Beach. Discreet, available 24/7. Call (407) 758-0682.',
     canonical: DOMAIN + '/', bodyHtml, jsonLd: [business, website, faqJsonLd(homeFaq)], estimateHref: '#estimate', outDir: '/'
   }, { seedDate: null });
@@ -1486,6 +1493,33 @@ writePage('/thank-you/', {
 
 // ============================= SITEMAP + MANIFEST =============================
 sitemapUrls.sort((a, b) => (a.loc === DOMAIN + '/' ? -1 : b.loc === DOMAIN + '/' ? 1 : a.loc.localeCompare(b.loc)));
+// ============================= 404 =============================
+// Served by Vercel with a 404 status for any missing URL (for example retired statewide county
+// pages). Not in the sitemap, not indexable, no canonical.
+{
+  const bodyHtml = `
+${pageHero({ crumbs: [['Home', '/']], eyebrow: 'Page not found', h1: 'We couldn’t find that page', lead: 'The page may have moved, or it covered an area we no longer serve. We serve Broward, Miami-Dade, and Palm Beach counties, and our phone line is answered 24/7.', ctas: false })}
+<section class="section">
+  <div class="container">
+    <div class="btn-row">${callBtn('404')}<a href="/" class="btn btn-outline">Go to the homepage</a></div>
+    <h2 class="mt-2">Popular pages</h2>
+    <ul class="check-list">
+      <li><a href="/services/">All services</a></li>
+      <li><a href="/biohazard-cleanup/">Biohazard cleanup</a></li>
+      <li><a href="/unattended-death-cleanup/">Unattended death cleanup</a></li>
+      <li><a href="/hoarding-cleanup/">Hoarding cleanup</a></li>
+      <li><a href="/vehicle-interior-deep-cleaning/">Vehicle interior deep cleaning</a></li>
+      <li><a href="/service-areas/">Service areas</a></li>
+      <li><a href="/insurance-and-cost/">Insurance &amp; cost</a></li>
+    </ul>
+  </div>
+</section>
+`;
+  const html = pageShell({ title: 'Page Not Found | Peak Bio Clean', description: 'The page you were looking for could not be found.', canonical: DOMAIN + '/', bodyHtml, robots: 'noindex, follow' })
+    .replace(/<link rel="canonical"[^>]*>\n?/, '').split(UPDATED_TOKEN).join('');
+  fs.writeFileSync(path.join(ROOT, '404.html'), html);
+}
+
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapUrls.map(u => `  <url>

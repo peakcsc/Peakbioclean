@@ -14,7 +14,7 @@ These items need your input, your accounts, or facts only you can confirm. Nothi
 3. **About page.** A short owner bio (background, why you started Peak) and a real photo of yourself or your team.
 4. **Scope of property-damage services.** Water, sewage, mold, fire/smoke, storm/hurricane, chemical spill, drug/meth lab, and medical-waste pages are still live but no longer featured. Confirm which you actually perform. Florida requires a mold remediator license for most mold jobs over 10 sq ft, and medical-waste transport has its own registration. Pages for services you don't offer should be redirected to a related page; I can do that once you decide.
 5. **Reviews.** The old homepage had an unattributed 5-star "Satisfied Client" quote; it was removed. If you have real Google reviews, I can link to your profile, or quote reviews with the reviewer's first name/initial and the source.
-6. **Photos.** Confirm whether `technician-portrait*.jpg` and `vehicle-cleaning.webp` are real Peak photos. The vehicle photo is still used in one blog post. More real job photos (non-graphic, no identifying details) would strengthen the service pages.
+6. **Photos.** Confirm whether `technician-portrait*.jpg` are real Peak photos. (`vehicle-cleaning.webp` was confirmed not yours and was removed on 2026-12-20.) More real job photos (non-graphic, no identifying details) would strengthen the service pages.
 7. **Analytics.** No analytics is installed. The site already emits `phone_click` and `lead_submit_success` events. Send a GA4 Measurement ID (or GTM container ID) and I'll install it and update the privacy policy.
 8. **24/7 availability.** The site says the phone is answered 24/7. Confirm that's accurate.
 9. ~~**Vehicle interior deep cleaning.**~~ Answered: published 2026-12-19. It's built and staged. Confirm you're ready to sell it as a scheduled service (and any pricing notes), and I'll publish it.
@@ -30,3 +30,20 @@ These items need your input, your accounts, or facts only you can confirm. Nothi
 - **Reviews:** ask satisfied clients for reviews through your Google review link. Never offer incentives or write reviews yourself.
 
 Not done, intentionally: renaming any listing, creating listings, buying links, or soliciting reviews.
+
+## SEO implementation brief (December 20, 2026): status
+Private Search Console figures stay out of this repository on purpose.
+
+Done in source (on `claude/gracious-noether-scw1wo`, waiting for the next production build):
+- The 11 local-intent sections and the homepage title merged to `main` in 8e14402 were direct HTML edits. They now live in `scripts/local-intent-sections.js` and the homepage title in the generator, so rebuilding the site keeps them. Output was compared with `main`: identical apart from asset version hashes.
+- Added honest FAQs from the brief's question list where pages had a gap: blood cleanup timeline, when crime scene cleanup can start, what happens at a hoarding assessment, how to arrange rodent cleanup, what hot-water extraction can clean, and vehicle biohazard cleanup vs. interior deep cleaning.
+- Branded `404.html` (noindex, no canonical) so retired statewide county URLs return a real 404 that points visitors to South Florida services, instead of redirecting everything to the homepage.
+- Blog: every post has an owner byline, a quick answer, FAQs, and a South Florida section. There are 10 new posts.
+
+Not done, and why:
+- Production deploy: Vercel build rate limit. The public HTML must be checked after the next successful build before calling anything live.
+- Redirect checks (http to https, www to apex, deep paths): peakbioclean.com isn't reachable from the build sandbox. Check in a browser or with `curl -I` after deploy.
+- Rollback PR #3 was left unmerged on purpose.
+- Lighthouse/PageSpeed field metrics: not measured here; no numbers are claimed.
+- Listings, reviews, outreach, and Search Console actions need the owner's accounts.
+- Pages for Sarasota, Collier, Lee, and other out-of-area queries: intentionally not targeted.

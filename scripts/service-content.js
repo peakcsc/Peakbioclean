@@ -107,7 +107,8 @@ const DETAIL = {
     process: [['Release confirmed', 'We confirm the scene has been released by the investigating agency.'], ['Assessment and estimate', 'We review the affected areas and give you a written scope before work begins.'], ['Remediation', 'Biohazards are removed, affected materials are packaged for proper disposal, and surfaces are disinfected.'], ['Residue cleanup', 'Investigation residue such as fingerprint powder is cleaned from surfaces.'], ['Walkthrough and documentation', 'We review the space with you and provide documentation for insurance.']],
     limits: ['We cannot begin until the property is released by the investigating agency.', 'We do not provide investigative, legal, or forensic services.'],
     expect: 'Families are never expected to see the affected area. We can work with a designated contact, a property manager, or an attorney if that is easier for you.',
-    faqs: [['Who is responsible for cleaning up after a crime?', 'Once the scene is released, cleanup is generally the responsibility of the property owner. Many people don\'t know that until it happens — we can explain your options by phone.'], ['Does homeowners insurance cover crime scene cleanup?', 'Sometimes. It depends on your policy and the circumstances. We document the work so you can discuss it with your insurer, and Florida\'s crime victim compensation program may help some victims with certain costs.'], ['Do I need to be present?', 'Not necessarily. Many clients authorize us to work while they stay elsewhere.']],
+    faqs: [['Who is responsible for cleaning up after a crime?', 'Once the scene is released, cleanup is generally the responsibility of the property owner. Many people don\'t know that until it happens — we can explain your options by phone.'], ['Does homeowners insurance cover crime scene cleanup?', 'Sometimes. It depends on your policy and the circumstances. We document the work so you can discuss it with your insurer, and Florida\'s crime victim compensation program may help some victims with certain costs.'], ['Do I need to be present?', 'Not necessarily. Many clients authorize us to work while they stay elsewhere.'],
+      ['When can crime scene cleanup start?', 'Cleanup can begin once law enforcement or the medical examiner releases the property. Our phone line is answered 24/7, so you can call before the release to plan access and get the next steps.']],
     related: ['blood-cleanup', 'trauma-cleanup', 'biohazard-cleanup', 'vehicle-cleanup']
   },
   'trauma-cleanup': {
@@ -131,7 +132,8 @@ const DETAIL = {
     process: [['Call or request help', 'Tell us roughly where the blood is and on what materials.'], ['Assessment', 'We check visible areas and materials underneath, like carpet pad.'], ['Estimate', 'You approve a written scope first.'], ['Cleanup', 'Contaminated materials are removed or cleaned and surfaces are disinfected.'], ['Disposal', 'Contaminated waste is packaged and handled according to applicable rules.']],
     limits: ['Blood that has soaked into porous materials usually requires removing that material.'],
     expect: 'Small, contained jobs are often finished in a few hours. We\'ll tell you what to expect after the assessment.',
-    faqs: [['Is it safe to clean up blood myself?', 'Blood can carry bloodborne pathogens such as hepatitis B, hepatitis C, and HIV. We recommend keeping the area closed off and having trained professionals handle it.'], ['Can you clean blood from a car?', 'Yes — see our vehicle biohazard cleanup service.']],
+    faqs: [['Is it safe to clean up blood myself?', 'Blood can carry bloodborne pathogens such as hepatitis B, hepatitis C, and HIV. We recommend keeping the area closed off and having trained professionals handle it.'], ['Can you clean blood from a car?', 'Yes — see our vehicle biohazard cleanup service.'],
+      ['How long does blood cleanup take?', 'Many blood cleanups are finished within a few hours to one day. Larger areas, blood that has soaked into carpet, padding, or drywall, and materials that must be removed can take longer. We explain the expected timeline with your written estimate.']],
     related: ['biohazard-cleanup', 'trauma-cleanup', 'vehicle-cleanup', 'crime-scene-cleanup']
   },
   'suicide-cleanup': {
@@ -155,7 +157,8 @@ const DETAIL = {
     process: [['Conversation', 'We talk with you (and the resident, when appropriate) about goals and anything that must be saved.'], ['Walkthrough and estimate', 'We assess the property and give a written scope, often room by room.'], ['Sorting and removal', 'Items are sorted to keep, donate, or dispose of, following your instructions.'], ['Cleaning and sanitizing', 'Once cleared, the home is cleaned, sanitized, and deodorized.'], ['Final walkthrough', 'We review the results and any remaining concerns with you.']],
     limits: ['We do not throw away personal items without the client\'s direction.', 'Structural, electrical, or plumbing repairs discovered during the clean-out need a licensed contractor.', 'Mental health support is outside our scope; we are glad to work alongside case managers and counselors.'],
     expect: 'Hoarding clean-outs can take anywhere from one day to several weeks depending on the size of the home and how much needs to be sorted. We work at a pace the resident can handle and keep the process respectful.',
-    faqs: [['Do you judge or rush the homeowner?', 'No. We work patiently, and the resident or family decides what stays.'], ['Can you work with a case manager or family remotely?', 'Yes. We regularly coordinate with family members, case managers, landlords, and attorneys.'], ['Can you deal with animal waste or pests in the home?', 'We handle animal waste and contaminated materials. For active pest infestations we recommend a licensed pest control company, and we can coordinate timing.']],
+    faqs: [['Do you judge or rush the homeowner?', 'No. We work patiently, and the resident or family decides what stays.'], ['Can you work with a case manager or family remotely?', 'Yes. We regularly coordinate with family members, case managers, landlords, and attorneys.'], ['Can you deal with animal waste or pests in the home?', 'We handle animal waste and contaminated materials. For active pest infestations we recommend a licensed pest control company, and we can coordinate timing.'],
+      ['What happens at a hoarding cleanup assessment?', 'We start with a private phone conversation, then walk through the home or review photos. Together we agree on what is being kept, what we should look for, and any safety concerns, and you get a written scope and estimate before work begins.']],
     related: ['estate-cleanout', 'odor-removal', 'urine-and-feces-cleanup', 'gross-filth-cleanup']
   },
   'odor-removal': {
@@ -171,7 +174,8 @@ const DETAIL = {
     process: [['Assessment', 'We find affected areas and materials.'], ['Containment', 'Work areas are contained to limit the spread of dust and particles.'], ['Removal', 'Droppings, nesting, and contaminated materials are removed.'], ['Disinfection', 'Surfaces are disinfected and deodorized.']],
     limits: ['We are not a pest control company. Have a licensed exterminator address entry points and active activity; we can coordinate timing so cleanup happens after exclusion.'],
     expect: 'Sweeping or vacuuming rodent droppings can stir up particles. Avoid disturbing the area and let us handle the cleanup.',
-    faqs: [['Is rodent waste dangerous?', 'Rodent droppings and urine can carry diseases, including hantavirus and salmonella. The CDC advises against sweeping or vacuuming droppings because it can put particles in the air.'], ['Do you replace insulation?', 'We can remove contaminated insulation. Replacement is typically done by an insulation contractor.']],
+    faqs: [['Is rodent waste dangerous?', 'Rodent droppings and urine can carry diseases, including hantavirus and salmonella. The CDC advises against sweeping or vacuuming droppings because it can put particles in the air.'], ['Do you replace insulation?', 'We can remove contaminated insulation. Replacement is typically done by an insulation contractor.'],
+      ['How do I arrange rodent contamination cleanup?', 'Have a pest control company remove the rodents and seal entry points first, so the area does not get recontaminated. Then call us for an assessment and a written estimate for the cleanup.']],
     related: ['attic-crawlspace-decontamination', 'animal-waste-removal', 'odor-removal', 'infectious-disease-cleanup']
   },
   'infectious-disease-cleanup': {
@@ -187,7 +191,8 @@ const DETAIL = {
     process: [['Assessment', 'We check seats, carpets, headliner, and hidden areas under seats.'], ['Estimate', 'You approve the scope first.'], ['Removal and cleaning', 'Contaminated materials are cleaned or removed.'], ['Disinfection and odor treatment', 'The interior is disinfected and deodorized.']],
     limits: ['Some seats, carpets, or components may need replacement by an auto upholstery shop if contamination is severe.', 'We clean the vehicle; we do not perform mechanical or body repairs.'],
     expect: 'For everyday interior detailing that does not involve biohazards, see our scheduled vehicle interior deep cleaning service.',
-    faqs: [['Can you come to the vehicle?', 'In many cases, yes. Tell us where the vehicle is when you call.'], ['Is vehicle biohazard cleanup covered by auto insurance?', 'Sometimes, depending on your policy and what happened. We document the work for your insurer.']],
+    faqs: [['Can you come to the vehicle?', 'In many cases, yes. Tell us where the vehicle is when you call.'], ['Is vehicle biohazard cleanup covered by auto insurance?', 'Sometimes, depending on your policy and what happened. We document the work for your insurer.'],
+      ['What is the difference between vehicle biohazard cleanup and an interior deep clean?', 'Vehicle biohazard cleanup is for blood, bodily fluids, or a death in a vehicle and follows biohazard safety and disposal practices. For everyday dirt, pet hair, odors, and allergens, see our separate vehicle interior deep cleaning service.']],
     related: ['vehicle-interior-deep-cleaning', 'trauma-cleanup', 'blood-cleanup', 'odor-removal']
   },
   'carpet-extraction-cleaning': {
@@ -195,7 +200,8 @@ const DETAIL = {
     process: [['Inspection', 'We check fiber type, stains, and condition.'], ['Pre-treatment', 'Stains and traffic areas are pre-treated.'], ['Hot-water extraction', 'Professional equipment rinses and extracts soil from the fibers.'], ['Drying', 'We speed up drying and let you know when it is safe to walk on.']],
     limits: ['Some stains and damage are permanent; we will tell you before we start.', 'Carpet contaminated by blood, sewage, or decomposition is a biohazard job, not a routine carpet cleaning.'],
     expect: 'Most carpets are dry within several hours depending on airflow and humidity.',
-    faqs: [['Is this the same as biohazard carpet cleanup?', 'No. Routine extraction is for normal soil and stains. If carpet was contaminated with blood or other bodily fluids, it is handled as biohazard cleanup and often needs to be removed.']],
+    faqs: [['Is this the same as biohazard carpet cleanup?', 'No. Routine extraction is for normal soil and stains. If carpet was contaminated with blood or other bodily fluids, it is handled as biohazard cleanup and often needs to be removed.'],
+      ['What can be cleaned with hot-water extraction?', 'Carpets, area rugs, and upholstery in homes, rentals, and businesses. We will tell you during the estimate if a material is not suited to extraction.']],
     related: ['deep-cleaning', 'odor-removal', 'rental-deep-cleaning', 'vehicle-cleanup']
   },
   'biohazard-waste-disposal': {
