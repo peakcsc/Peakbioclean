@@ -556,28 +556,46 @@ function jobGallery(items) {
     PHOTO('equipment/kit-flatlay-3.webp', 'Respirators, gloves, and disinfectants staged before a job'),
     PHOTO('commercial/warehouse-debris-2.webp', 'Fire-damaged warehouse before debris removal')
   ];
+  const HERO_SLIDES = [
+    { name: 'equipment', alt: 'Respirators, PPE, sprayers and a HEPA vacuum staged before a Peak Bio Clean biohazard job' },
+    { name: 'van', alt: 'Biohazard waste containers loaded in the back of the Peak Bio Clean service van' },
+    { name: 'equipment2', alt: 'Biohazard bags, disinfectants and protective gear laid out for a cleanup' },
+    { name: 'owner', alt: `${OWNER}, owner of Peak Bio Clean, wearing a respirator` },
+    { name: 'hoarding', alt: 'A cluttered living room before a Peak Bio Clean hoarding clean-out' }
+  ];
+  const heroSlide = (sl, i) => {
+    const b = `/assets/photos/hero/${sl.name}`;
+    const first = i === 0;
+    const a = (k) => first ? k : `data-${k}`;
+    return `<picture class="hero-slide${first ? ' is-active' : ''}"${first ? '' : ' aria-hidden="true"'}>
+      <source media="(max-width: 767px)" ${a('srcset')}="${b}-m640.webp 640w, ${b}-m1080.webp 1080w" sizes="100vw" type="image/webp" />
+      <img ${a('src')}="${b}-d1280.webp" ${a('srcset')}="${b}-d1280.webp 1280w, ${b}-d1920.webp 1920w" sizes="100vw" alt="${sl.alt}" width="1920" height="1080"${first ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async" />
+    </picture>`;
+  };
   const bodyHtml = `
-<section class="hero on-dark">
-  <div class="container hero-grid">
-    <div>
-      <p class="eyebrow">South Florida · Phone answered 24/7</p>
-      <h1>Biohazard Cleanup &amp; Specialty Cleaning in South Florida</h1>
-      <p class="lead">${SUPPORT_LINE}</p>
-      <div class="btn-row">
-        ${callBtn('hero', 'btn-primary', 'Call Now ' + PHONE_DISPLAY)}
-        <a href="#estimate" class="btn btn-light">Request a Confidential Estimate</a>
-      </div>
-      <ul class="hero-points">
-        <li>${ICON.check}<span>Written estimate before any work begins</span></li>
-        <li>${ICON.check}<span>Unmarked vehicles and complete confidentiality</span></li>
-        <li>${ICON.check}<span>Owner-operated by ${OWNER}</span></li>
-      </ul>
-    </div>
-    <figure class="hero-photo">
-      <img src="/assets/photos/thumbs/hero-kit.webp" srcset="/assets/photos/thumbs/hero-kit-640.webp 640w, /assets/photos/thumbs/hero-kit.webp 1040w" sizes="(min-width: 900px) 520px, 100vw" alt="Protective equipment, waste bags, and cleaning equipment laid out before a Peak Bio Clean job" width="1040" height="780" fetchpriority="high" />
-      <figcaption>Our gear staged before a job: a real Peak Bio Clean photo.</figcaption>
-    </figure>
+<section class="hero hero--slides on-dark" aria-label="Peak Bio Clean">
+  <div class="hero-slides" data-hero-slides>
+    ${HERO_SLIDES.map((sl, i) => heroSlide(sl, i)).join('\n    ')}
   </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="container hero-content">
+    <p class="eyebrow">South Florida · Phone answered 24/7</p>
+    <h1>Biohazard Cleanup &amp; Specialty Cleaning in South Florida</h1>
+    <p class="lead">${SUPPORT_LINE}</p>
+    <div class="btn-row">
+      ${callBtn('hero', 'btn-primary', 'Call Now ' + PHONE_DISPLAY)}
+      <a href="#estimate" class="btn btn-light">Request a Confidential Estimate</a>
+    </div>
+    <ul class="hero-points">
+      <li>${ICON.check}<span>Written estimate before any work begins</span></li>
+      <li>${ICON.check}<span>Unmarked vehicles and complete confidentiality</span></li>
+      <li>${ICON.check}<span>Owner-operated by ${OWNER}</span></li>
+    </ul>
+  </div>
+  <button type="button" class="hero-toggle" data-hero-toggle aria-pressed="false" aria-label="Pause slideshow" hidden>
+    <svg class="i-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+    <svg class="i-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7 5v14l12-7z"/></svg>
+  </button>
 </section>
 
 <section class="trust" aria-label="Why customers call us">

@@ -173,4 +173,49 @@
       b.replaceWith(f);
     });
   });
+
+  /* ---------- Home hero slideshow (5s per photo; pausable; off for reduced motion) ---------- */
+  var heroWrap = document.querySelector('[data-hero-slides]');
+  if (heroWrap) {
+    var slides = heroWrap.querySelectorAll('.hero-slide');
+    var heroToggle = document.querySelector('[data-hero-toggle]');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (slides.length > 1 && !reduce) {
+      var idx = 0, timer = null, paused = false, ready = false;
+      var hydrate = function (s) {
+        s.querySelectorAll('[data-srcset],[data-src]').forEach(function (el) {
+          if (el.hasAttribute('data-srcset')) { el.setAttribute('srcset', el.getAttribute('data-srcset')); el.removeAttribute('data-srcset'); }
+          if (el.hasAttribute('data-src')) { el.setAttribute('src', el.getAttribute('data-src')); el.removeAttribute('data-src'); }
+        });
+        var img = s.querySelector('img'); if (img) img.loading = 'eager';
+      };
+      var show = function (n) {
+        var next = slides[n], img = next.querySelector('img');
+        var go = function () {
+          slides[idx].classList.remove('is-active'); slides[idx].setAttribute('aria-hidden', 'true');
+          next.classList.add('is-active'); next.removeAttribute('aria-hidden'); idx = n;
+          hydrate(slides[(n + 1) % slides.length]); // fetch the next photo during this one's 5s
+        };
+        if (img && !img.complete) { img.addEventListener('load', go, { once: true }); } else { go(); }
+      };
+      var tick = function () { show((idx + 1) % slides.length); };
+      var start = function () { if (!timer && !paused && ready && !document.hidden) timer = setInterval(tick, 5000); };
+      var stop = function () { clearInterval(timer); timer = null; };
+      var begin = function () {
+        hydrate(slides[1]);
+        ready = true; start();
+      };
+      if (document.readyState === 'complete') { setTimeout(begin, 300); } else { window.addEventListener('load', function () { setTimeout(begin, 300); }); }
+      document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+      if (heroToggle) {
+        heroToggle.hidden = false;
+        heroToggle.addEventListener('click', function () {
+          paused = !paused;
+          heroToggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+          heroToggle.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+          paused ? stop() : start();
+        });
+      }
+    }
+  }
 })();
