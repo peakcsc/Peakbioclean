@@ -117,7 +117,8 @@ const BLOG_SEO_TITLES = {
   'professional-vehicle-interior-cleaning-what-to-expect': 'Vehicle Interior Decontamination: What It Involves',
   'how-to-remove-allergens-from-your-car': 'How to Remove Allergens From Your Car',
   'commercial-steam-cleaning-for-businesses': 'Commercial Steam Cleaning for Businesses',
-  'what-is-hot-water-carpet-extraction': 'What Is Hot-Water Carpet Extraction?'
+  'what-is-hot-water-carpet-extraction': 'What Is Hot-Water Carpet Extraction?',
+  'how-to-get-smoke-smell-out-of-a-car': 'How to Get Smoke Smell Out of a Car'
 };
 // Picks the first candidate title that fits in 60 characters (falls back to the last one).
 function fitTitle(...cands) { return cands.find(t => t.length <= 60) || cands[cands.length - 1]; }
@@ -198,6 +199,17 @@ function serviceJsonLd(name, description, url, areaServed) {
 }
 
 // ---------------- Icons ----------------
+const VI_ICON = {
+  steam: '<path d="M7 21h10"/><path d="M8 17h8l1-5H7z"/><path d="M9 9c0-1.5 1.5-1.5 1.5-3S9 4.5 9 3"/><path d="M13 9c0-1.5 1.5-1.5 1.5-3S13 4.5 13 3"/>',
+  water: '<path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 002.5 2.5"/>',
+  paw: '<circle cx="6.5" cy="10" r="1.8"/><circle cx="10" cy="6.5" r="1.8"/><circle cx="14" cy="6.5" r="1.8"/><circle cx="17.5" cy="10" r="1.8"/><path d="M12 12c-2.8 0-5 2.6-5 4.8 0 1.6 1.4 2.2 2.6 2.2 1 0 1.5-.5 2.4-.5s1.4.5 2.4.5c1.2 0 2.6-.6 2.6-2.2 0-2.2-2.2-4.8-5-4.8z"/>',
+  wind: '<path d="M3 8h11a3 3 0 10-3-3"/><path d="M3 12h15a3 3 0 11-3 3"/><path d="M3 16h7"/>',
+  leaf: '<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/>',
+  seat: '<path d="M8 3h5a2 2 0 012 2v7H8z"/><path d="M6 12h11l1 5H6z"/><path d="M8 17v4M16 17v4"/>',
+  car: '<path d="M5 16l1.5-5a2 2 0 012-1.5h7a2 2 0 012 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/>',
+  home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'
+};
+const viIcon = k => `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${VI_ICON[k]}</svg>`;
 const ICON = {
   phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
@@ -420,7 +432,7 @@ function writePage(urlPath, opts, sitemap) {
   if (sitemap) sitemapUrls.push({ loc: DOMAIN + urlPath, lastmod });
 }
 
-function pageHero({ crumbs, eyebrow, h1, lead, ctas, updated }) {
+function pageHero({ crumbs, eyebrow, h1, lead, ctas, ctaLabel, updated }) {
   const trail = crumbs.map(([n, u], i) => i === crumbs.length - 1
     ? `<li aria-current="page">${esc(n)}</li>` : `<li><a href="${u}">${esc(n)}</a></li>`).join('');
   return `<section class="page-hero on-dark">
@@ -429,7 +441,7 @@ function pageHero({ crumbs, eyebrow, h1, lead, ctas, updated }) {
     ${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ''}
     <h1>${h1}</h1>
     ${lead ? `<p class="lead">${lead}</p>` : ''}
-    ${ctas === false ? '' : `<div class="btn-row">${callBtn('hero')}<a href="${ctas || '#estimate'}" class="btn btn-light">Request a Confidential Estimate</a></div>`}
+    ${ctas === false ? '' : `<div class="btn-row">${callBtn('hero')}<a href="${ctas || '#estimate'}" class="btn btn-light">${ctaLabel || 'Request a Confidential Estimate'}</a></div>`}
     ${updated ? `<p class="updated">Updated ${UPDATED_TOKEN}</p>` : ''}
   </div>
 </section>`;
@@ -490,7 +502,7 @@ const GENERIC_PROCESS = [
   ['Final walkthrough', 'We review the results with you and provide documentation for your records.']
 ];
 const IMAGES = {
-  'vehicle-cleanup': null // vehicle-cleaning.webp provenance unconfirmed; not shown until the owner confirms it is a Peak job photo.
+  'vehicle-cleanup': null // no confirmed Peak vehicle photos yet (owner confirmed the old vehicle-cleaning.webp was not theirs; removed)
 };
 
 // Real job-site photos (owner-supplied).
@@ -603,6 +615,89 @@ function jobGallery(items) {
     <li><img src="/assets/certs/iicrc-certified.webp" alt="IICRC Certified (Institute of Inspection Cleaning and Restoration Certification)" width="754" height="316" decoding="async" /></li>
     ${CREDENTIALS.filter(c => c.img).map(c => `<li><img src="${c.img}" alt="${esc(c.label)}" width="${c.w}" height="${c.h}" decoding="async" /></li>`).join('')}
   </ul>
+</section>
+
+<section class="section offer" aria-labelledby="offer-heading">
+  <div class="container">
+    <div class="offer-head">
+      <p class="eyebrow">Specialty deep cleaning</p>
+      <h2 id="offer-heading">Deep Cleaning for Your Vehicle and Carpets</h2>
+    </div>
+    <div class="offer-tabs" role="tablist" aria-label="Specialty deep cleaning services" data-tabs>
+      <button type="button" role="tab" id="tab-vehicle" aria-controls="panel-vehicle" aria-selected="true">${viIcon('car')}<span>Vehicle Interior Deep Clean</span></button>
+      <button type="button" role="tab" id="tab-carpet" aria-controls="panel-carpet" aria-selected="false">${viIcon('home')}<span>Carpet &amp; Upholstery Extraction</span></button>
+    </div>
+    <div class="offer-panel" role="tabpanel" id="panel-vehicle" aria-labelledby="tab-vehicle">
+      <div class="offer-copy">
+        <span class="offer-badge">Mobile or drop-off · South Florida</span>
+        <h3>Vehicle Interior Deep Clean</h3>
+        <p class="offer-sub">Commercial-grade steam &amp; hot-water extraction</p>
+        <p>More than a detail. We steam-clean and extract your seats, carpets, mats, vents, and every seam, then treat pet hair, odors, and allergens. Ideal for allergy sufferers, pet owners, families, rideshare drivers, and cars headed for sale.</p>
+        <ul class="offer-points">
+          <li>${ICON.check}Commercial-grade steam cleaning</li>
+          <li>${ICON.check}Hot-water extraction of seats &amp; carpets</li>
+          <li>${ICON.check}Pet hair removal</li>
+          <li>${ICON.check}Odor treatment at the source</li>
+          <li>${ICON.check}Allergen reduction</li>
+          <li>${ICON.check}Leather cleaning &amp; conditioning</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/vehicle-interior-deep-cleaning/#estimate">Get a Vehicle Quote</a>
+          <a class="btn btn-light" href="/vehicle-interior-deep-cleaning/">See what’s included</a>
+        </div>
+      </div>
+      <div class="offer-visual" aria-hidden="true">
+        <svg viewBox="0 0 320 260" role="presentation">
+          <defs><linearGradient id="ov-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00A800" stop-opacity=".35"/><stop offset="1" stop-color="#00A800" stop-opacity=".05"/></linearGradient></defs>
+          <circle cx="160" cy="135" r="118" fill="url(#ov-g)"/>
+          <g fill="none" stroke="#7CE07C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="122" y="48" width="56" height="26" rx="10"/>
+            <path d="M128 74v10M172 74v10"/>
+            <path d="M110 92c0-6 4-10 10-10h60c6 0 10 4 10 10l-6 78H116z"/>
+            <path d="M96 176c0-4 4-8 8-8h112c4 0 8 4 8 8l-4 24c-1 5-5 8-10 8H110c-5 0-9-3-10-8z"/>
+            <path d="M130 208v20M190 208v20"/>
+          </g>
+          <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9" class="ov-steam">
+            <path d="M232 150c-8-10 8-16 0-26s8-16 0-26"/>
+            <path d="M252 158c-8-10 8-16 0-26s8-16 0-26"/>
+            <path d="M272 150c-8-10 8-16 0-26s8-16 0-26"/>
+          </g>
+          <g fill="#fff" class="ov-spark"><path d="M70 70l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M262 54l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M60 170l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/></g>
+        </svg>
+      </div>
+    </div>
+    <div class="offer-panel" role="tabpanel" id="panel-carpet" aria-labelledby="tab-carpet">
+      <div class="offer-copy">
+        <span class="offer-badge">Homes &amp; businesses</span>
+        <h3>Carpet &amp; Upholstery Extraction</h3>
+        <p class="offer-sub">Professional hot-water extraction</p>
+        <p>Pre-treatment and hot-water extraction that rinses deep soil, stains, and odors out of carpets, rugs, and upholstery, not just the surface. Great after pets, spills, a move-out, or a long stretch without a deep clean.</p>
+        <ul class="offer-points">
+          <li>${ICON.check}Hot-water extraction</li>
+          <li>${ICON.check}Stain &amp; traffic-lane pre-treatment</li>
+          <li>${ICON.check}Carpets, area rugs &amp; upholstery</li>
+          <li>${ICON.check}Pet and odor issues</li>
+          <li>${ICON.check}Faster drying, usually within hours</li>
+          <li>${ICON.check}Homes, rentals &amp; offices</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/carpet-extraction-cleaning/#estimate">Get a Carpet Quote</a>
+          <a class="btn btn-light" href="/carpet-extraction-cleaning/">Learn more</a>
+        </div>
+      </div>
+      <div class="offer-visual" aria-hidden="true">
+        <svg viewBox="0 0 320 260" role="presentation">
+          <defs><linearGradient id="ov-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00A800" stop-opacity=".35"/><stop offset="1" stop-color="#00A800" stop-opacity=".05"/></linearGradient></defs>
+          <circle cx="160" cy="135" r="118" fill="url(#ov-g2)"/>
+          <path d="M60 210l40-120h160l-40 120z" fill="none" stroke="#7CE07C" stroke-width="6" stroke-linejoin="round"/>
+          <g stroke="#7CE07C" stroke-width="5" opacity=".55"><path d="M108 210l40-120M156 210l40-120"/></g>
+          <g stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"><path d="M236 40l-44 120"/><path d="M178 160h30"/></g>
+          <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9" class="ov-steam"><path d="M196 186c-6-8 6-12 0-20"/><path d="M214 186c-6-8 6-12 0-20"/></g>
+          <g fill="#fff" class="ov-spark"><path d="M80 60l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M270 120l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
+        </svg>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="section" aria-labelledby="services-heading">
@@ -823,8 +918,74 @@ ${estimateSection({ preset: slug, location: 'service:' + slug, heading: `Request
   }, opts.noSitemap ? null : {});
 }
 SERVICES.forEach(([, slug]) => { if (SVC[slug]) servicePage(slug, SVC[slug]); });
-if (VEHICLE_INTERIOR_LIVE) servicePage('vehicle-interior-deep-cleaning', SC.VEHICLE_INTERIOR);
-else servicePage('vehicle-interior-deep-cleaning', SC.VEHICLE_INTERIOR, { outDir: '/docs/redesign/staging/vehicle-interior-deep-cleaning', robots: 'noindex, nofollow', noSitemap: true });
+// ============================= VEHICLE INTERIOR (dedicated layout) =============================
+function vehicleInteriorPage() {
+  const d = SC.VEHICLE_INTERIOR, slug = 'vehicle-interior-deep-cleaning';
+  const urlPath = `/${slug}/`, canonical = DOMAIN + urlPath;
+  const crumbs = [['Home', '/'], ['Services', '/services/'], [d.title, urlPath]];
+  const cell = v => v === true ? `<td class="yes">${ICON.check}<span class="visually-hidden">Yes</span></td>` : v === false ? '<td class="no">No</td>' : `<td>${esc(v)}</td>`;
+  const bodyHtml = `
+${pageHero({ crumbs, eyebrow: 'Vehicle interior deep cleaning', h1: esc(d.h1), lead: esc(d.lead), ctas: '#estimate', ctaLabel: 'Get a Vehicle Quote', updated: true })}
+<section class="section">
+  <div class="container with-sidebar">
+    <div class="prose">
+      ${d.intros.map(p => `<p>${esc(p).replace('see vehicle biohazard cleanup instead', 'see <a href="/vehicle-cleanup/">vehicle biohazard cleanup</a> instead')}</p>`).join('\n      ')}
+      <h2>What our deep interior clean covers</h2>
+      <ul class="feature-grid">${d.features.map(([k, t, x]) => `<li>${viIcon(k)}<h3>${esc(t)}</h3><p>${esc(x)}</p></li>`).join('')}</ul>
+      <h2>Mobile interior cleaning or drop-off</h2>
+      <div class="grid-2 mode-cards">
+        <div class="card">${viIcon('home')}<h3>Mobile: we come to you</h3><p>We clean the interior at your home or workplace in Broward, Miami-Dade, or Palm Beach County.</p></div>
+        <div class="card">${viIcon('car')}<h3>Drop-off</h3><p>Prefer to drop the vehicle off? We will set a time and let you know when it is ready.</p></div>
+      </div>
+      <h2>Deep interior clean vs. a regular car detail</h2>
+      <div class="table-wrap"><table class="compare">
+        <thead><tr><th scope="col">What gets done</th><th scope="col">Typical basic detail</th><th scope="col">Peak Bio Clean deep clean</th></tr></thead>
+        <tbody>${d.compare.map(([t, a, b]) => `<tr><th scope="row">${esc(t)}</th>${cell(a)}${cell(b)}</tr>`).join('')}</tbody>
+      </table></div>
+      <p class="small muted">Basic detail packages vary from shop to shop; this compares what is commonly included.</p>
+      <h2>Who books an interior deep clean</h2>
+      <ul class="check-list">${d.situations.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <h2>Everything that’s included</h2>
+      <ul class="check-list">${d.incl.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <h2>How it works</h2>
+      ${stepsHtml(d.process)}
+      <h2>How much does car interior deep cleaning cost?</h2>
+      <p>Every vehicle is quoted individually, so you only pay for what your interior needs. The main things that affect price:</p>
+      <ul><li>Vehicle size (car, SUV, truck, or minivan)</li><li>Overall condition and how long since the last deep clean</li><li>Amount of pet hair, staining, and odor</li><li>Leather or fabric seats, and mobile service or drop-off</li></ul>
+      <p>You get a clear quote before any work begins. <a href="#estimate">Request a quote</a> or call <a href="tel:${PHONE_TEL}">${PHONE_DISPLAY}</a>; a few photos of the interior help us quote faster.</p>
+      <h2>What we can’t promise</h2>
+      <ul>${d.limits.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <h2>Frequently asked questions</h2>
+      ${faqHtml(d.faqs)}
+      <h2>Car interior cleaning across South Florida</h2>
+      <p>We provide mobile and drop-off interior deep cleaning throughout ${COUNTIES.map(c => `<a href="/${countySlug(c)}/">${esc(c)} County</a>`).join(', ').replace(/, ([^,]*)$/, ', and $1')}, including ${CITIES.map(c => esc(c.name)).join(', ').replace(/, ([^,]*)$/, ', and $1')}.</p>
+      <h2>Helpful reading</h2>
+      <ul>
+        <li><a href="/blog/how-to-get-smoke-smell-out-of-a-car/">How to get smoke smell out of a car</a></li>
+        <li><a href="/blog/how-to-remove-allergens-from-your-car/">How to remove allergens from your car</a></li>
+      </ul>
+      <h2>Related services</h2>
+      ${relatedCards(d.related)}
+    </div>
+    <aside class="sidebar" aria-label="Contact options">
+      ${sideCallCard('Get a vehicle quote', 'Mobile or drop-off. Send a few photos for a faster quote.')}
+    </aside>
+  </div>
+</section>
+${estimateSection({ preset: slug, location: 'service:' + slug, heading: 'Request a Vehicle Interior Quote' })}
+`;
+  const service = Object.assign(serviceJsonLd(d.title, d.sub, canonical), {
+    serviceType: 'Car interior detailing and deep cleaning',
+    alternateName: ['Car interior detailing', 'Interior car cleaning', 'Car upholstery cleaning', 'Mobile interior detailing'],
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Vehicle interior deep cleaning', itemListElement: d.features.map(([, t]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: t } })) }
+  });
+  writePage(urlPath, {
+    title: d.seoTitle, description: d.metaDescription, canonical, bodyHtml,
+    jsonLd: [service, faqJsonLd(d.faqs)],
+    breadcrumb: crumbsLd(crumbs), estimateHref: '#estimate'
+  }, {});
+}
+if (VEHICLE_INTERIOR_LIVE) vehicleInteriorPage();
 
 // ============================= ALL SERVICES =============================
 {

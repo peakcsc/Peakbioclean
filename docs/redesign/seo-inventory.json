@@ -1,8 +1,8 @@
 {
   "summary": {
-    "generated": "2026-12-20T04:59:51.706Z",
-    "pagesOnDisk": 255,
-    "sitemapUrls": 254,
+    "generated": "2026-12-20T05:14:56.972Z",
+    "pagesOnDisk": 256,
+    "sitemapUrls": 255,
     "issueCounts": {
       "sitemapUrlsMissingOnDisk": 0,
       "canonicalNotSelf": 0,
@@ -46,7 +46,7 @@
       "inSitemap": true,
       "internalLinksOut": 52,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/about/",
@@ -63,7 +63,7 @@
       "inSitemap": true,
       "internalLinksOut": 37,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/accident-cleanup/",
@@ -80,7 +80,7 @@
       "inSitemap": true,
       "internalLinksOut": 37,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/animal-waste-removal/",
@@ -97,7 +97,7 @@
       "inSitemap": true,
       "internalLinksOut": 37,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/attic-crawlspace-decontamination/",
@@ -386,7 +386,7 @@
       "inSitemap": true,
       "internalLinksOut": 52,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/biohazard-waste-disposal-boca-raton/",
@@ -673,9 +673,9 @@
       "h1Count": 1,
       "jsonLd": "BreadcrumbList",
       "inSitemap": true,
-      "internalLinksOut": 51,
+      "internalLinksOut": 52,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/blog/commercial-fire-damage-cleanup-what-to-expect/",
@@ -726,7 +726,7 @@
       "inSitemap": true,
       "internalLinksOut": 40,
       "leadForms": 0,
-      "internalLinksIn": 14
+      "internalLinksIn": 4
     },
     {
       "url": "https://peakbioclean.com/blog/does-insurance-cover-crime-scene-cleanup/",
@@ -780,6 +780,23 @@
       "internalLinksIn": 1
     },
     {
+      "url": "https://peakbioclean.com/blog/how-to-get-smoke-smell-out-of-a-car/",
+      "path": "/blog/how-to-get-smoke-smell-out-of-a-car/",
+      "status": 200,
+      "lang": "en",
+      "title": "How to Get Smoke Smell Out of a Car | Peak Bio Clean",
+      "description": "Why cigarette and smoke odor lingers in a car, the steps you can take yourself, and when steam cleaning and hot-water extraction are worth it.",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "canonical": "https://peakbioclean.com/blog/how-to-get-smoke-smell-out-of-a-car/",
+      "h1": "How to Get Smoke Smell Out of a Car (and When You Need a Deep Clean)",
+      "h1Count": 1,
+      "jsonLd": "BlogPosting,BreadcrumbList",
+      "inSitemap": true,
+      "internalLinksOut": 40,
+      "leadForms": 0,
+      "internalLinksIn": 16
+    },
+    {
       "url": "https://peakbioclean.com/blog/how-to-remove-allergens-from-your-car/",
       "path": "/blog/how-to-remove-allergens-from-your-car/",
       "status": 200,
@@ -794,7 +811,7 @@
       "inSitemap": true,
       "internalLinksOut": 40,
       "leadForms": 0,
-      "internalLinksIn": 14
+      "internalLinksIn": 16
     },
     {
       "url": "https://peakbioclean.com/blog/professional-vehicle-interior-cleaning-what-to-expect/",
@@ -811,7 +828,7 @@
       "inSitemap": true,
       "internalLinksOut": 40,
       "leadForms": 0,
-      "internalLinksIn": 14
+      "internalLinksIn": 15
     },
     {
       "url": "https://peakbioclean.com/blog/what-does-hoarding-cleanup-really-look-like-photos/",
@@ -896,7 +913,7 @@
       "inSitemap": true,
       "internalLinksOut": 40,
       "leadForms": 0,
-      "internalLinksIn": 4
+      "internalLinksIn": 1
     },
     {
       "url": "https://peakbioclean.com/blog/who-is-responsible-for-crime-scene-cleanup-in-florida/",
@@ -1185,7 +1202,7 @@
       "inSitemap": true,
       "internalLinksOut": 52,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/broward-county/",
@@ -1202,7 +1219,7 @@
       "inSitemap": true,
       "internalLinksOut": 92,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/carpet-extraction-cleaning/",
@@ -1219,7 +1236,7 @@
       "inSitemap": true,
       "internalLinksOut": 39,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/chemical-spill-cleanup/",
@@ -1270,7 +1287,7 @@
       "inSitemap": true,
       "internalLinksOut": 37,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/covid-19-cleanup/",
@@ -1559,7 +1576,7 @@
       "inSitemap": true,
       "internalLinksOut": 52,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/decomposition-cleanup-boca-raton/",
@@ -1831,7 +1848,7 @@
       "inSitemap": true,
       "internalLinksOut": 52,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/deep-cleaning/",
@@ -1916,7 +1933,7 @@
       "inSitemap": true,
       "internalLinksOut": 43,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/flood-cleanup/",
@@ -2086,7 +2103,7 @@
       "inSitemap": true,
       "internalLinksOut": 37,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/gross-filth-cleanup/",
@@ -2103,7 +2120,7 @@
       "inSitemap": true,
       "internalLinksOut": 37,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/help-guide/",
@@ -2120,7 +2137,7 @@
       "inSitemap": true,
       "internalLinksOut": 37,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/hoarding-cleanup-boca-raton/",
@@ -2392,7 +2409,7 @@
       "inSitemap": true,
       "internalLinksOut": 53,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/homeless-camp-cleanup/",
@@ -2426,7 +2443,7 @@
       "inSitemap": true,
       "internalLinksOut": 37,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/hurricane-damage-cleanup/",
@@ -2511,7 +2528,7 @@
       "inSitemap": true,
       "internalLinksOut": 37,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/jail-cell-cleanup/",
@@ -2613,7 +2630,7 @@
       "inSitemap": true,
       "internalLinksOut": 80,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/mold-damage-restoration/",
@@ -2902,7 +2919,7 @@
       "inSitemap": true,
       "internalLinksOut": 57,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/move-cleaning/",
@@ -2953,7 +2970,7 @@
       "inSitemap": true,
       "internalLinksOut": 38,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/palm-beach-county/",
@@ -2970,7 +2987,7 @@
       "inSitemap": true,
       "internalLinksOut": 68,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/privacy-policy/",
@@ -2987,7 +3004,7 @@
       "inSitemap": true,
       "internalLinksOut": 37,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/rental-deep-cleaning/",
@@ -3021,7 +3038,7 @@
       "inSitemap": true,
       "internalLinksOut": 39,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/service-areas/",
@@ -3038,7 +3055,7 @@
       "inSitemap": true,
       "internalLinksOut": 202,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/services/",
@@ -3055,7 +3072,7 @@
       "inSitemap": true,
       "internalLinksOut": 68,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/sewage-cleanup/",
@@ -3089,7 +3106,7 @@
       "inSitemap": true,
       "internalLinksOut": 42,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/storm-damage-cleanup/",
@@ -3395,7 +3412,7 @@
       "inSitemap": true,
       "internalLinksOut": 52,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/tear-gas-cleanup/",
@@ -3446,7 +3463,7 @@
       "inSitemap": true,
       "internalLinksOut": 37,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/unattended-death-cleanup-boca-raton/",
@@ -3718,7 +3735,7 @@
       "inSitemap": true,
       "internalLinksOut": 53,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/urine-and-feces-cleanup/",
@@ -3735,7 +3752,7 @@
       "inSitemap": true,
       "internalLinksOut": 37,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/vandalism-cleanup/",
@@ -4024,24 +4041,24 @@
       "inSitemap": true,
       "internalLinksOut": 52,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/vehicle-interior-deep-cleaning/",
       "path": "/vehicle-interior-deep-cleaning/",
       "status": 200,
       "lang": "en",
-      "title": "Vehicle Interior Deep Cleaning in South Florida",
-      "description": "Scheduled interior deep cleaning for everyday cars, trucks, and SUVs in South Florida. Serving Broward, Miami-Dade & Palm Beach. Available 24/7. Call…",
+      "title": "Car Interior Deep Cleaning & Detailing | Peak Bio Clean",
+      "description": "Car interior deep cleaning with commercial-grade steam and hot-water extraction. Pet hair, odor, allergen and leather care. Mobile or drop-off in South Florida.",
       "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
       "canonical": "https://peakbioclean.com/vehicle-interior-deep-cleaning/",
-      "h1": "Vehicle Interior Deep Cleaning in South Florida",
+      "h1": "Car Interior Deep Cleaning & Detailing in South Florida",
       "h1Count": 1,
       "jsonLd": "Service,FAQPage,BreadcrumbList",
       "inSitemap": true,
-      "internalLinksOut": 37,
+      "internalLinksOut": 39,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/vendor-partners/",
@@ -4058,7 +4075,7 @@
       "inSitemap": true,
       "internalLinksOut": 44,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/water-damage-cleanup-boca-raton/",
@@ -4330,7 +4347,7 @@
       "inSitemap": true,
       "internalLinksOut": 57,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     },
     {
       "url": "https://peakbioclean.com/water-damage-mold-removal/",
@@ -4364,7 +4381,7 @@
       "inSitemap": true,
       "internalLinksOut": 42,
       "leadForms": 0,
-      "internalLinksIn": 255
+      "internalLinksIn": 256
     }
   ]
 }

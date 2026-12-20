@@ -3,6 +3,49 @@
    not just to rank. bodyHtml is hand-authored HTML (h2/p/ul), no templating. */
 module.exports = [
   {
+    slug: 'how-to-get-smoke-smell-out-of-a-car',
+    title: 'How to Get Smoke Smell Out of a Car (and When You Need a Deep Clean)',
+    description: 'Why cigarette and smoke odor lingers in a car, the steps you can take yourself, and when steam cleaning and hot-water extraction are worth it.',
+    date: '2026-12-20',
+    category: 'Vehicle Interior',
+    bodyHtml: `
+<p>Smoke smell is one of the hardest odors to get out of a vehicle. A car is a small, closed space full of fabric, foam, and plastic, and smoke residue settles into all of it. Air fresheners cover it for a day or two, then it comes back, especially on hot South Florida afternoons when the cabin heats up.</p>
+<h2>Why smoke smell keeps coming back</h2>
+<p>Smoke leaves a sticky film of residue on every surface it touches. In a car that means:</p>
+<ul>
+<li><strong>Seats and carpet:</strong> fabric and the foam underneath absorb residue deep below the surface.</li>
+<li><strong>Headliner:</strong> smoke rises, so the fabric ceiling often holds a lot of odor.</li>
+<li><strong>Vents and the cabin air filter:</strong> the A/C system pulls smoky air through and keeps recirculating it.</li>
+<li><strong>Hard surfaces:</strong> the dash, door panels, console, and windows get a film that you can sometimes see as a yellow haze on the glass.</li>
+</ul>
+<p>Heat reactivates that residue, which is why the smell is often worse when the car has been parked in the sun.</p>
+<h2>What you can do yourself</h2>
+<ol>
+<li><strong>Remove the source.</strong> Empty and clean the ashtray and remove anything that has absorbed smoke, like old floor mats, seat covers, or clothing left in the car.</li>
+<li><strong>Vacuum everything thoroughly,</strong> including under the seats, between the cushions, and the trunk.</li>
+<li><strong>Wipe down hard surfaces</strong> with a cleaner made for automotive interiors, including the inside of the windows.</li>
+<li><strong>Replace the cabin air filter.</strong> It is usually inexpensive and is one of the most overlooked sources of lingering odor.</li>
+<li><strong>Use baking soda on fabric and carpet,</strong> leave it for several hours, then vacuum it up.</li>
+<li><strong>Air the car out</strong> with the windows down when you can.</li>
+</ol>
+<p>These steps help with light odor. For a car that was smoked in regularly, the residue inside the seat foam, carpet padding, and headliner usually needs more than surface cleaning.</p>
+<h2>When a professional deep clean makes sense</h2>
+<p>If the smell returns after you have cleaned and replaced the cabin filter, the residue is below the surface. A professional interior deep clean goes after it directly:</p>
+<ul>
+<li><strong>Hot-water extraction</strong> flushes residue out of fabric seats, carpets, and floor mats instead of just lifting the top layer.</li>
+<li><strong>Commercial-grade steam</strong> cleans vents, seams, cup holders, and the console, where residue and odor hide.</li>
+<li><strong>Odor treatment at the source</strong> instead of a fragrance that fades.</li>
+<li><strong>Leather cleaning and conditioning</strong> for leather seats, which also hold smoke film.</li>
+</ul>
+<h2>Can every smoke smell be removed?</h2>
+<p>Not always. Smoke odor usually improves a lot with a deep clean, but years of heavy smoking can leave odor in materials that cannot be fully cleaned. A good company will tell you what to expect before starting, rather than promising a guaranteed result.</p>
+<h2>Buying a used car that smells like smoke?</h2>
+<p>A deep interior clean is often worth it before you settle in with a used car. It also helps if you are selling or trading in a car that was smoked in, since odor can lower what buyers are willing to pay.</p>
+<h2>Get a vehicle interior deep clean in South Florida</h2>
+<p>Peak Bio Clean offers <a href="/vehicle-interior-deep-cleaning/">vehicle interior deep cleaning</a> with commercial-grade steam and hot-water extraction across Broward, Miami-Dade, and Palm Beach counties, with mobile service or drop-off. <a href="/vehicle-interior-deep-cleaning/#estimate">Request a vehicle quote</a> or call <a href="tel:+14077580682">(407) 758-0682</a>. Pet hair or allergies too? See <a href="/blog/how-to-remove-allergens-from-your-car/">how to remove allergens from your car</a>.</p>
+`
+  },
+  {
     slug: 'does-insurance-cover-crime-scene-cleanup',
     title: 'Does Insurance Cover Crime Scene and Biohazard Cleanup in Florida?',
     description: 'When homeowners, renters, and auto insurance typically cover crime scene, trauma, and biohazard cleanup in Florida — and what to do if you’re not sure.',
@@ -330,7 +373,7 @@ module.exports = [
     category: 'Vehicle Cleanup',
     bodyHtml: `
 <p>A vehicle is a small, enclosed space — which means when something happens inside one (an accident, a medical event, a biohazard exposure), it can be just as serious a cleanup job as a room in a house, just on a smaller scale. Here's what's actually involved in a professional vehicle decontamination, and why it's a different service than a car wash or standard detail.</p>
-<img src="/assets/photos/vehicle-cleaning.webp" alt="Peak Bio Clean technician cleaning a vehicle interior" style="width:100%;max-width:480px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,0.12);margin:1rem 0 0.5rem;" loading="lazy" />
+<p class="muted">Just need a really thorough clean for everyday dirt, pet hair, or odors? That is our <a href="/vehicle-interior-deep-cleaning/">vehicle interior deep cleaning</a> service.</p>
 <h2>When a vehicle needs biohazard-level cleaning, not just detailing</h2>
 <ul>
 <li>A car accident involving blood or injury</li>
@@ -383,16 +426,17 @@ module.exports = [
 <li>Anyone who's recently bought a used vehicle and doesn't know its full history</li>
 </ul>
 <h2>Why vacuuming at home isn't enough</h2>
-<p>A standard vacuum — even a good one — mostly picks up surface debris. It doesn't reach allergens embedded deep in seat foam or carpet padding, and it does nothing for a contaminated cabin air filter or HVAC system, which will simply keep recirculating the problem. This is the same reason allergists often recommend professional deep cleaning for a home with an allergy sufferer — a vehicle is no different, just smaller.</p>
+<p>A standard vacuum — even a good one — mostly picks up surface debris. It doesn't reach allergens embedded deep in seat foam or carpet padding, and it does nothing for a contaminated cabin air filter or HVAC system, which will simply keep recirculating the problem.</p>
 <h2>What a professional allergen removal service includes</h2>
 <ul>
 <li>Hot-water extraction of seats, carpet, and floor mats — the same deep-cleaning method used on carpet and upholstery in homes and offices, sized for a vehicle interior</li>
-<li>HEPA vacuuming to capture fine particulates that standard vacuums leave behind</li>
-<li>Full interior disinfection, addressing surfaces where mold or bacteria can grow</li>
+<li>Commercial-grade steam cleaning of vents, consoles, cup holders, door panels, and seat seams, where dust and dander collect</li>
+<li>Thorough vacuuming and pet hair removal from upholstery, carpet, and the cargo area</li>
+<li>Leather seat cleaning and conditioning</li>
 <li>Odor and allergen treatment targeted at the source, not masked with a scent</li>
 </ul>
 <h2>Get your vehicle's interior properly cleaned</h2>
-<p>Peak Bio Clean provides deep interior vehicle cleaning across South Florida, including allergen removal for families, pet owners, and drivers who spend significant time in their vehicle. <a href="/vehicle-cleanup/">See our vehicle cleanup page</a>, or <a href="/contact/#estimate">call us</a> to ask whether your vehicle could benefit from a deep clean.</p>
+<p>Peak Bio Clean provides deep interior vehicle cleaning across South Florida, including allergen removal for families, pet owners, and drivers who spend significant time in their vehicle. Mobile service or drop-off. <a href="/vehicle-interior-deep-cleaning/">See what our vehicle interior deep clean includes</a>, or <a href="/vehicle-interior-deep-cleaning/#estimate">request a vehicle quote</a>.</p>
 `
   },
   {

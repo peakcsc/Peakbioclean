@@ -208,20 +208,82 @@ const DETAIL = {
   }
 };
 
-// Scheduled, non-biohazard vehicle service. Not published until VEHICLE_INTERIOR_LIVE is true in generate-pages.js.
+// Scheduled, non-biohazard vehicle service. Owner-confirmed scope (Dec 2026): commercial-grade steam, hot-water
+// extraction, pet hair and odor treatment, leather cleaning and conditioning; mobile service or drop-off.
+// No prices are published (estimate-based). Do not add vehicle types (boats, RVs) or claims the owner hasn't confirmed.
 const VEHICLE_INTERIOR = {
   title: 'Vehicle Interior Deep Cleaning',
-  sub: 'Scheduled interior deep cleaning for everyday cars, trucks, and SUVs in South Florida.',
+  h1: 'Car Interior Deep Cleaning & Detailing in South Florida',
+  seoTitle: 'Car Interior Deep Cleaning & Detailing | Peak Bio Clean',
+  metaDescription: 'Car interior deep cleaning with commercial-grade steam and hot-water extraction. Pet hair, odor, allergen and leather care. Mobile or drop-off in South Florida.',
+  sub: 'Commercial-grade steam and hot-water extraction for car, truck, and SUV interiors, with pet hair, odor, and allergen treatment.',
+  lead: 'A deeper clean than a standard detail. We steam-clean and hot-water extract your seats, carpets, mats, and every surface, then treat pet hair, odors, and allergens. Mobile service at your home or work, or drop-off, across Broward, Miami-Dade, and Palm Beach.',
   intros: [
-    'Not every vehicle job is an emergency. Peak Bio Clean also offers scheduled interior deep cleaning for vehicles that need more than a quick vacuum — family cars, work trucks, and vehicles being prepared for sale.',
-    'This is a different service from our vehicle biohazard cleanup. If your vehicle has blood, bodily fluids, or other biohazards inside, please see vehicle biohazard cleanup instead so the job is handled with the right precautions.'
+    'Most car washes and quick details vacuum the floor and wipe the dash. A deep interior clean goes after what lives below the surface: the dust, pollen, pet dander, spilled drinks, and odors that work their way into seat foam, carpet padding, vents, and seams.',
+    'Peak Bio Clean is a specialty cleaning company, so we approach a vehicle interior the way we approach any space that needs to be truly clean, with commercial-grade steam, hot-water extraction, and attention to the spots people miss. It is a good fit for allergy sufferers, pet owners, families with car seats, rideshare drivers, and anyone preparing a vehicle for sale.',
+    'This is a scheduled service for everyday dirt, stains, and odors. If a vehicle has blood, bodily fluids, or other biohazards inside, see vehicle biohazard cleanup instead so the job is handled with the right precautions.'
   ],
-  incl: ['Thorough vacuuming of seats, carpets, and cargo areas', 'Hot-water extraction of fabric seats and floor mats', 'Cleaning of hard interior surfaces, cup holders, and door panels', 'Treatment of common interior odors', 'Spot treatment of stains'],
-  situations: ['Everyday buildup in a family or work vehicle', 'Pet hair and odors', 'Food and drink spills', 'Preparing a vehicle for sale or return'],
-  process: [['Request a scheduled estimate', 'Tell us the vehicle type, its condition, and where it is.'], ['Quote', 'We confirm what is included and the price.'], ['Cleaning appointment', 'We clean the interior at the agreed time.'], ['Final check', 'We review the results with you.']],
-  limits: ['Some stains and odors cannot be fully removed, especially if they are old or have damaged the material.', 'This service does not include exterior detailing, paint correction, or mechanical work.', 'Biohazard contamination is handled under our vehicle biohazard cleanup service.'],
-  faqs: [['How is this different from vehicle biohazard cleanup?', 'Interior deep cleaning is a scheduled service for normal dirt, stains, and odors. Vehicle biohazard cleanup is for blood, bodily fluids, and other potentially infectious materials and follows biohazard safety procedures.'], ['Can you remove every odor?', 'Not always. Many common odors improve significantly, but odors that have soaked deep into materials may not be fully removable. We will tell you what to expect before we start.']],
-  related: ['vehicle-cleanup', 'carpet-extraction-cleaning', 'odor-removal']
+  features: [
+    ['steam', 'Commercial-grade steam cleaning', 'High-temperature steam lifts grime from vents, cup holders, consoles, door pockets, seat seams, and other hard-to-reach areas.'],
+    ['water', 'Hot-water extraction', 'Seats, carpets, and floor mats are shampooed and extracted to pull out soil, spills, and residue, not just surface dirt.'],
+    ['paw', 'Pet hair removal', 'Embedded pet hair is worked out of carpet and upholstery fibers, including the cargo area.'],
+    ['wind', 'Odor treatment', 'We find and treat the source of common odors from pets, smoke, food, spills, and mildew instead of covering them up.'],
+    ['leaf', 'Allergen reduction', 'Steam and extraction help remove dust, pollen, and dander trapped in fabric, carpet, and vents.'],
+    ['seat', 'Leather cleaning & conditioning', 'Leather seats are cleaned and conditioned to remove body oils and grime and help keep the leather supple.']
+  ],
+  incl: [
+    'Thorough vacuuming of seats, carpets, floor mats, and cargo area',
+    'Commercial-grade steam cleaning of vents, consoles, cup holders, door panels, and seams',
+    'Hot-water extraction (shampoo) of fabric seats, carpets, and floor mats',
+    'Pet hair removal from upholstery and carpet',
+    'Odor treatment at the source',
+    'Leather seat cleaning and conditioning',
+    'Spot treatment of stains',
+    'Interior glass and hard surfaces wiped down'
+  ],
+  situations: [
+    'Allergies or asthma and you want dust, pollen, and dander out of the cabin',
+    'Pet hair and pet odors in the seats and cargo area',
+    'Smoke, food, or mildew smells that keep coming back',
+    'Kids, car seats, and spilled drinks and snacks',
+    'Rideshare, delivery, and work vehicles that see heavy use',
+    'Preparing to sell a car or turn in a lease',
+    'You bought a used car and want it truly clean'
+  ],
+  compare: [
+    ['Vacuum and wipe-down', true, true],
+    ['Steam cleaning of vents, consoles, and seams', 'Sometimes, as an add-on', true],
+    ['Hot-water extraction of seats and carpets', 'Often an add-on', true],
+    ['Embedded pet hair removal', 'Light only', true],
+    ['Odor treated at the source', 'Usually air freshener', true],
+    ['Allergen-focused cleaning', false, true],
+    ['Leather cleaning and conditioning', 'Varies', true]
+  ],
+  process: [
+    ['Request a quote', 'Tell us the vehicle, its condition, and whether you want mobile service or drop-off. Photos help us quote faster.'],
+    ['Quote and schedule', 'We confirm exactly what is included and the price before booking.'],
+    ['Deep clean', 'Vacuum, steam, extraction, pet hair, odor, and leather care, based on what your vehicle needs.'],
+    ['Walkthrough', 'We review the results with you and let you know when the seats and carpets are dry.']
+  ],
+  limits: [
+    'Some stains and odors cannot be fully removed, especially if they are old or have damaged the material. We tell you what to expect before we start.',
+    'This service does not include exterior washing, paint correction, or mechanical work.',
+    'Biohazard contamination (blood, bodily fluids) is handled under vehicle biohazard cleanup.'
+  ],
+  faqs: [
+    ['How much does car interior deep cleaning cost?', 'It depends on the vehicle size, how dirty it is, and how much pet hair, staining, or odor is involved. We give you a clear quote before any work begins, and sending a few photos usually gets you a quote faster.'],
+    ['Do you come to me, or do I drop the vehicle off?', 'Either. We offer mobile interior cleaning at your home or workplace in South Florida, or you can drop the vehicle off.'],
+    ['How is this different from a regular car detail?', 'A standard detail usually focuses on vacuuming and wiping surfaces. A deep interior clean adds commercial-grade steam, hot-water extraction of seats and carpets, source-level odor treatment, and thorough pet hair removal.'],
+    ['Can you get the smoke smell out of my car?', 'Smoke odor often improves significantly with extraction of the fabric, steam cleaning of hard surfaces and vents, and odor treatment. Very old or heavy smoke odor may not be fully removable, and we will tell you what to expect up front.'],
+    ['Does steam cleaning help with allergies?', 'Steam and hot-water extraction help remove dust, pollen, and pet dander that build up in fabric, carpet, and vents, which many allergy sufferers notice. It is a cleaning service, not a medical treatment.'],
+    ['How long does it take, and how long do the seats take to dry?', 'Most interior deep cleans take a few hours depending on the vehicle and its condition. Seats and carpets are usually dry within several hours depending on humidity and airflow; we let you know when the vehicle is ready.'],
+    ['Do you clean leather seats?', 'Yes. Leather seats are cleaned and then conditioned.'],
+    ['Can you remove pet hair completely?', 'We remove pet hair thoroughly from upholstery, carpet, and the cargo area. Hair that is woven deep into some fabrics can be stubborn, but most vehicles come out dramatically better.'],
+    ['Is this the same as vehicle biohazard cleanup?', 'No. Interior deep cleaning is for normal dirt, stains, pet hair, and odors. Blood, bodily fluids, or decomposition in a vehicle is a biohazard job and is handled as vehicle biohazard cleanup.'],
+    ['Which areas do you serve?', 'Broward, Miami-Dade, and Palm Beach counties, including Fort Lauderdale, Miami, West Palm Beach, Boca Raton, Hollywood, Pembroke Pines, Coral Springs, and nearby cities.']
+  ],
+  keywords: ['car interior detailing', 'interior car cleaning', 'car upholstery cleaning', 'car seat shampoo', 'steam cleaning car interior', 'mobile interior detailing', 'pet hair removal', 'car odor removal', 'leather seat cleaning'],
+  related: ['carpet-extraction-cleaning', 'odor-removal', 'vehicle-cleanup']
 };
 
 module.exports = { GROUPS, SHORT, CARD, DETAIL, VEHICLE_INTERIOR, CONFIRMED_PROPERTY };
