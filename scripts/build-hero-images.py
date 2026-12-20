@@ -52,19 +52,6 @@ save_set('equipment-outdoor', bgo, crop_to(out, M, cy=0.4))
 van = load('equipment/service-van-interior.webp')
 save_set('van', crop_to(van, D, cy=0.5), crop_to(van, M, cy=0.6))
 
-# Owner portrait: on desktop, extend the studio background so the subject sits on the right,
-# leaving the left side clear for the headline.
-por = load('technician-portrait-blue.jpg')
-canvas = Image.new('RGB', (1920, 1080))
-bg = por.crop((0, 0, 60, int(por.height * 0.6))).resize((1, 1), Image.LANCZOS).getpixel((0, 0))
-canvas.paste(bg, (0, 0, 1920, 1080))
-ph = por.resize((int(por.width * 1080 / por.height), 1080), Image.LANCZOS)
-mask = Image.new('L', ph.size, 255)
-d = ImageDraw.Draw(mask)
-for x in range(160):
-    d.line([(x, 0), (x, ph.height)], fill=int(255 * x / 160))
-canvas.paste(ph, (1920 - ph.width - 140, 0), mask)
-save_set('owner', canvas, crop_to(por, M, cy=0.35))
 
 hoard = load('hoarding/property-b-7.webp')
 save_set('hoarding', crop_to(hoard, D, cy=0.45), crop_to(hoard, M, cy=0.5))

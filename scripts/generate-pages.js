@@ -560,7 +560,6 @@ function jobGallery(items) {
     { name: 'equipment', alt: 'Respirators, PPE, sprayers and a HEPA vacuum staged before a Peak Bio Clean biohazard job' },
     { name: 'van', alt: 'Biohazard waste containers loaded in the back of the Peak Bio Clean service van' },
     { name: 'equipment-outdoor', alt: 'Biohazard bags, sprayers, a protective suit and gloves laid out outdoors before a Peak Bio Clean job' },
-    { name: 'owner', alt: `${OWNER}, owner of Peak Bio Clean, wearing a respirator` },
     { name: 'hoarding', alt: 'A cluttered living room before a Peak Bio Clean hoarding clean-out' }
   ];
   const heroSlide = (sl, i) => {

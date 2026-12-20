@@ -174,7 +174,7 @@
     });
   });
 
-  /* ---------- Home hero slideshow (5s per photo; pausable; off for reduced motion) ---------- */
+  /* ---------- Home hero slideshow (3s per photo; pausable; off for reduced motion) ---------- */
   var heroWrap = document.querySelector('[data-hero-slides]');
   if (heroWrap) {
     var slides = heroWrap.querySelectorAll('.hero-slide');
@@ -194,12 +194,12 @@
         var go = function () {
           slides[idx].classList.remove('is-active'); slides[idx].setAttribute('aria-hidden', 'true');
           next.classList.add('is-active'); next.removeAttribute('aria-hidden'); idx = n;
-          hydrate(slides[(n + 1) % slides.length]); // fetch the next photo during this one's 5s
+          hydrate(slides[(n + 1) % slides.length]); // fetch the next photo during this one's 3s
         };
         if (img && !img.complete) { img.addEventListener('load', go, { once: true }); } else { go(); }
       };
       var tick = function () { show((idx + 1) % slides.length); };
-      var start = function () { if (!timer && !paused && ready && !document.hidden) timer = setInterval(tick, 5000); };
+      var start = function () { if (!timer && !paused && ready && !document.hidden) timer = setInterval(tick, 3000); };
       var stop = function () { clearInterval(timer); timer = null; };
       var begin = function () {
         hydrate(slides[1]);
