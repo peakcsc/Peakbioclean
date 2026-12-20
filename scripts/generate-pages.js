@@ -2,7 +2,7 @@
 /* Generates every public page of peakbioclean.com (homepage included) plus sitemap.xml.
    Run: node scripts/generate-pages.js
    Data:   scripts/site-data.json (service list + base copy), scripts/service-content.js (groups,
-           detailed service sections), scripts/blog-data.js, scripts/partner-pages-data.js
+           detailed service sections), scripts/blog-data.js, scripts/blog-posts-dec2026.js, scripts/partner-pages-data.js
    Assets: assets/css/site.css and assets/js/site.js are hand-written and linked with a content hash.
    lastmod: scripts/lastmod.json stores a hash of each page's <main> content; a page's lastmod and
             "Updated" label only change when that content actually changes. */
@@ -1093,7 +1093,7 @@ ${estimateSection({ preset: slug, location: `city:${slug}-${city.slug}` })}
 });
 
 // ============================= BLOG =============================
-const BLOG_POSTS = require('./blog-data.js').slice().sort((a, b) => b.date.localeCompare(a.date));
+const BLOG_POSTS = require('./blog-posts-dec2026.js').concat(require('./blog-data.js')).sort((a, b) => b.date.localeCompare(a.date));
 BLOG_POSTS.forEach(post => {
   const urlPath = `/blog/${post.slug}/`;
   const canonical = DOMAIN + urlPath;
@@ -1114,7 +1114,7 @@ ${pageHero({ crumbs, eyebrow: `${post.category} · ${formatDate(post.date)}`, h1
   </div>
 </section>
 `;
-  const seoTitle = BLOG_SEO_TITLES[post.slug] || post.title;
+  const seoTitle = post.seoTitle || BLOG_SEO_TITLES[post.slug] || post.title;
   writePage(urlPath, {
     title: brandTitle(seoTitle, '| Peak Bio Clean'),
     description: metaDesc(post.description), canonical, bodyHtml, breadcrumb: crumbsLd(crumbs),

@@ -1,8 +1,8 @@
 {
   "summary": {
-    "generated": "2026-12-20T05:29:30.343Z",
-    "pagesOnDisk": 256,
-    "sitemapUrls": 255,
+    "generated": "2026-12-20T05:41:35.432Z",
+    "pagesOnDisk": 266,
+    "sitemapUrls": 265,
     "issueCounts": {
       "sitemapUrlsMissingOnDisk": 0,
       "canonicalNotSelf": 0,
@@ -46,7 +46,7 @@
       "inSitemap": true,
       "internalLinksOut": 52,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/about/",
@@ -63,7 +63,7 @@
       "inSitemap": true,
       "internalLinksOut": 37,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/accident-cleanup/",
@@ -80,7 +80,7 @@
       "inSitemap": true,
       "internalLinksOut": 37,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/animal-waste-removal/",
@@ -97,7 +97,7 @@
       "inSitemap": true,
       "internalLinksOut": 37,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/attic-crawlspace-decontamination/",
@@ -114,7 +114,7 @@
       "inSitemap": true,
       "internalLinksOut": 37,
       "leadForms": 0,
-      "internalLinksIn": 2
+      "internalLinksIn": 3
     },
     {
       "url": "https://peakbioclean.com/biohazard-cleanup-boca-raton/",
@@ -386,7 +386,7 @@
       "inSitemap": true,
       "internalLinksOut": 52,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/biohazard-waste-disposal-boca-raton/",
@@ -673,9 +673,43 @@
       "h1Count": 1,
       "jsonLd": "BreadcrumbList",
       "inSitemap": true,
-      "internalLinksOut": 52,
+      "internalLinksOut": 62,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
+    },
+    {
+      "url": "https://peakbioclean.com/blog/can-you-clean-up-blood-yourself/",
+      "path": "/blog/can-you-clean-up-blood-yourself/",
+      "status": 200,
+      "lang": "en",
+      "title": "Can You Clean Up Blood Yourself? | Peak Bio Clean",
+      "description": "When a small amount of blood is safe to clean yourself, how to do it safely, and why larger blood and bodily fluid scenes need professional biohazard cleanup.",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "canonical": "https://peakbioclean.com/blog/can-you-clean-up-blood-yourself/",
+      "h1": "Can You Clean Up Blood Yourself? Risks and When to Call a Pro",
+      "h1Count": 1,
+      "jsonLd": "BlogPosting,BreadcrumbList",
+      "inSitemap": true,
+      "internalLinksOut": 41,
+      "leadForms": 0,
+      "internalLinksIn": 1
+    },
+    {
+      "url": "https://peakbioclean.com/blog/car-detailing-vs-interior-deep-cleaning/",
+      "path": "/blog/car-detailing-vs-interior-deep-cleaning/",
+      "status": 200,
+      "lang": "en",
+      "title": "Car Detailing vs. Interior Deep Cleaning | Peak Bio Clean",
+      "description": "What a standard interior detail usually includes, what a deep clean adds, and how to choose the right one for pet hair, odors, allergies, or resale.",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "canonical": "https://peakbioclean.com/blog/car-detailing-vs-interior-deep-cleaning/",
+      "h1": "Car Detailing vs. Interior Deep Cleaning: What Is the Difference?",
+      "h1Count": 1,
+      "jsonLd": "BlogPosting,BreadcrumbList",
+      "inSitemap": true,
+      "internalLinksOut": 40,
+      "leadForms": 0,
+      "internalLinksIn": 1
     },
     {
       "url": "https://peakbioclean.com/blog/commercial-fire-damage-cleanup-what-to-expect/",
@@ -726,7 +760,7 @@
       "inSitemap": true,
       "internalLinksOut": 40,
       "leadForms": 0,
-      "internalLinksIn": 4
+      "internalLinksIn": 1
     },
     {
       "url": "https://peakbioclean.com/blog/does-insurance-cover-crime-scene-cleanup/",
@@ -743,7 +777,24 @@
       "inSitemap": true,
       "internalLinksOut": 40,
       "leadForms": 0,
-      "internalLinksIn": 2
+      "internalLinksIn": 3
+    },
+    {
+      "url": "https://peakbioclean.com/blog/hoarding-cleanup-cost-factors/",
+      "path": "/blog/hoarding-cleanup-cost-factors/",
+      "status": 200,
+      "lang": "en",
+      "title": "How Much Does Hoarding Cleanup Cost? | Peak Bio Clean",
+      "description": "The factors that drive hoarding cleanup cost (volume, biohazards, access, sorting, and disposal), whether insurance helps, and how to get an accurate quote.",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "canonical": "https://peakbioclean.com/blog/hoarding-cleanup-cost-factors/",
+      "h1": "How Much Does Hoarding Cleanup Cost? What Affects the Price",
+      "h1Count": 1,
+      "jsonLd": "BlogPosting,BreadcrumbList",
+      "inSitemap": true,
+      "internalLinksOut": 40,
+      "leadForms": 0,
+      "internalLinksIn": 1
     },
     {
       "url": "https://peakbioclean.com/blog/hoarding-disorder-signs-and-cleanup/",
@@ -760,7 +811,7 @@
       "inSitemap": true,
       "internalLinksOut": 40,
       "leadForms": 0,
-      "internalLinksIn": 1
+      "internalLinksIn": 2
     },
     {
       "url": "https://peakbioclean.com/blog/how-long-does-biohazard-cleanup-take/",
@@ -780,6 +831,57 @@
       "internalLinksIn": 1
     },
     {
+      "url": "https://peakbioclean.com/blog/how-to-get-mildew-smell-out-of-car/",
+      "path": "/blog/how-to-get-mildew-smell-out-of-car/",
+      "status": 200,
+      "lang": "en",
+      "title": "How to Get Mildew Smell Out of a Car | Peak Bio Clean",
+      "description": "Why South Florida cars get musty, how to find the moisture source, how to dry and clean the interior, and when to stop and call a professional.",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "canonical": "https://peakbioclean.com/blog/how-to-get-mildew-smell-out-of-car/",
+      "h1": "How to Get a Musty Mildew Smell Out of Your Car",
+      "h1Count": 1,
+      "jsonLd": "BlogPosting,BreadcrumbList",
+      "inSitemap": true,
+      "internalLinksOut": 40,
+      "leadForms": 0,
+      "internalLinksIn": 4
+    },
+    {
+      "url": "https://peakbioclean.com/blog/how-to-get-rid-of-bad-smells-in-car/",
+      "path": "/blog/how-to-get-rid-of-bad-smells-in-car/",
+      "status": 200,
+      "lang": "en",
+      "title": "How to Get Rid of Bad Smells in Your Car | Peak Bio Clean",
+      "description": "How to find the source of a car odor (spills, pets, mildew, smoke, food), what you can fix yourself, and why air fresheners keep failing.",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "canonical": "https://peakbioclean.com/blog/how-to-get-rid-of-bad-smells-in-car/",
+      "h1": "How to Get Rid of Bad Smells in Your Car for Good",
+      "h1Count": 1,
+      "jsonLd": "BlogPosting,BreadcrumbList",
+      "inSitemap": true,
+      "internalLinksOut": 41,
+      "leadForms": 0,
+      "internalLinksIn": 25
+    },
+    {
+      "url": "https://peakbioclean.com/blog/how-to-get-rid-of-decomposition-smell/",
+      "path": "/blog/how-to-get-rid-of-decomposition-smell/",
+      "status": 200,
+      "lang": "en",
+      "title": "How to Get Rid of Decomposition Smell in a Home",
+      "description": "Why the odor after a death or a dead animal lingers, why air fresheners and paint do not fix it, and what professional decomposition cleanup involves.",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "canonical": "https://peakbioclean.com/blog/how-to-get-rid-of-decomposition-smell/",
+      "h1": "How to Get Rid of Decomposition Smell in a Home",
+      "h1Count": 1,
+      "jsonLd": "BlogPosting,BreadcrumbList",
+      "inSitemap": true,
+      "internalLinksOut": 42,
+      "leadForms": 0,
+      "internalLinksIn": 1
+    },
+    {
       "url": "https://peakbioclean.com/blog/how-to-get-smoke-smell-out-of-a-car/",
       "path": "/blog/how-to-get-smoke-smell-out-of-a-car/",
       "status": 200,
@@ -792,9 +894,26 @@
       "h1Count": 1,
       "jsonLd": "BlogPosting,BreadcrumbList",
       "inSitemap": true,
-      "internalLinksOut": 40,
+      "internalLinksOut": 41,
       "leadForms": 0,
-      "internalLinksIn": 16
+      "internalLinksIn": 3
+    },
+    {
+      "url": "https://peakbioclean.com/blog/how-to-help-a-family-member-who-hoards/",
+      "path": "/blog/how-to-help-a-family-member-who-hoards/",
+      "status": 200,
+      "lang": "en",
+      "title": "How to Help a Family Member Who Hoards | Peak Bio Clean",
+      "description": "How to talk to a loved one about hoarding, what tends to backfire, how to plan a cleanup together, and when to bring in professionals.",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "canonical": "https://peakbioclean.com/blog/how-to-help-a-family-member-who-hoards/",
+      "h1": "How to Help a Family Member Who Hoards",
+      "h1Count": 1,
+      "jsonLd": "BlogPosting,BreadcrumbList",
+      "inSitemap": true,
+      "internalLinksOut": 42,
+      "leadForms": 0,
+      "internalLinksIn": 1
     },
     {
       "url": "https://peakbioclean.com/blog/how-to-remove-allergens-from-your-car/",
@@ -811,7 +930,41 @@
       "inSitemap": true,
       "internalLinksOut": 40,
       "leadForms": 0,
-      "internalLinksIn": 16
+      "internalLinksIn": 4
+    },
+    {
+      "url": "https://peakbioclean.com/blog/how-to-remove-pet-hair-from-car/",
+      "path": "/blog/how-to-remove-pet-hair-from-car/",
+      "status": 200,
+      "lang": "en",
+      "title": "How to Remove Pet Hair From Your Car | Peak Bio Clean",
+      "description": "Why dog and cat hair weaves into car upholstery, the tools that actually pull it out, and when a professional deep clean is worth it.",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "canonical": "https://peakbioclean.com/blog/how-to-remove-pet-hair-from-car/",
+      "h1": "How to Remove Pet Hair From Your Car (Seats, Carpet & Trunk)",
+      "h1Count": 1,
+      "jsonLd": "BlogPosting,BreadcrumbList",
+      "inSitemap": true,
+      "internalLinksOut": 41,
+      "leadForms": 0,
+      "internalLinksIn": 25
+    },
+    {
+      "url": "https://peakbioclean.com/blog/is-steam-cleaning-car-interior-worth-it/",
+      "path": "/blog/is-steam-cleaning-car-interior-worth-it/",
+      "status": 200,
+      "lang": "en",
+      "title": "Is Steam Cleaning Your Car Interior Worth It?",
+      "description": "What commercial-grade steam cleaning actually does inside a car, where it works best, which surfaces need care, and how it pairs with hot-water extraction.",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "canonical": "https://peakbioclean.com/blog/is-steam-cleaning-car-interior-worth-it/",
+      "h1": "Is Steam Cleaning Your Car Interior Worth It?",
+      "h1Count": 1,
+      "jsonLd": "BlogPosting,BreadcrumbList",
+      "inSitemap": true,
+      "internalLinksOut": 41,
+      "leadForms": 0,
+      "internalLinksIn": 25
     },
     {
       "url": "https://peakbioclean.com/blog/professional-vehicle-interior-cleaning-what-to-expect/",
@@ -828,7 +981,24 @@
       "inSitemap": true,
       "internalLinksOut": 40,
       "leadForms": 0,
-      "internalLinksIn": 15
+      "internalLinksIn": 1
+    },
+    {
+      "url": "https://peakbioclean.com/blog/rodent-droppings-cleanup-hantavirus/",
+      "path": "/blog/rodent-droppings-cleanup-hantavirus/",
+      "status": 200,
+      "lang": "en",
+      "title": "How to Safely Clean Up Rodent Droppings | Peak Bio Clean",
+      "description": "Why you should never sweep or vacuum rat and mouse droppings, the safer wet-cleaning method public health agencies recommend, and when to call a pro.",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "canonical": "https://peakbioclean.com/blog/rodent-droppings-cleanup-hantavirus/",
+      "h1": "How to Clean Up Rodent Droppings Safely (and the Hantavirus Risk)",
+      "h1Count": 1,
+      "jsonLd": "BlogPosting,BreadcrumbList",
+      "inSitemap": true,
+      "internalLinksOut": 41,
+      "leadForms": 0,
+      "internalLinksIn": 1
     },
     {
       "url": "https://peakbioclean.com/blog/what-does-hoarding-cleanup-really-look-like-photos/",
@@ -845,7 +1015,7 @@
       "inSitemap": true,
       "internalLinksOut": 40,
       "leadForms": 0,
-      "internalLinksIn": 1
+      "internalLinksIn": 2
     },
     {
       "url": "https://peakbioclean.com/blog/what-equipment-do-professional-biohazard-cleaners-use/",
@@ -879,7 +1049,7 @@
       "inSitemap": true,
       "internalLinksOut": 40,
       "leadForms": 0,
-      "internalLinksIn": 1
+      "internalLinksIn": 2
     },
     {
       "url": "https://peakbioclean.com/blog/what-is-biohazard-cleanup/",
@@ -896,7 +1066,7 @@
       "inSitemap": true,
       "internalLinksOut": 40,
       "leadForms": 0,
-      "internalLinksIn": 1
+      "internalLinksIn": 2
     },
     {
       "url": "https://peakbioclean.com/blog/what-is-hot-water-carpet-extraction/",
@@ -913,7 +1083,7 @@
       "inSitemap": true,
       "internalLinksOut": 40,
       "leadForms": 0,
-      "internalLinksIn": 1
+      "internalLinksIn": 2
     },
     {
       "url": "https://peakbioclean.com/blog/who-is-responsible-for-crime-scene-cleanup-in-florida/",
@@ -1202,7 +1372,7 @@
       "inSitemap": true,
       "internalLinksOut": 52,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/broward-county/",
@@ -1219,7 +1389,7 @@
       "inSitemap": true,
       "internalLinksOut": 92,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/carpet-extraction-cleaning/",
@@ -1236,7 +1406,7 @@
       "inSitemap": true,
       "internalLinksOut": 39,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/chemical-spill-cleanup/",
@@ -1287,7 +1457,7 @@
       "inSitemap": true,
       "internalLinksOut": 37,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/covid-19-cleanup/",
@@ -1576,7 +1746,7 @@
       "inSitemap": true,
       "internalLinksOut": 52,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/decomposition-cleanup-boca-raton/",
@@ -1848,7 +2018,7 @@
       "inSitemap": true,
       "internalLinksOut": 52,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/deep-cleaning/",
@@ -1933,7 +2103,7 @@
       "inSitemap": true,
       "internalLinksOut": 43,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/flood-cleanup/",
@@ -2103,7 +2273,7 @@
       "inSitemap": true,
       "internalLinksOut": 37,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/gross-filth-cleanup/",
@@ -2120,7 +2290,7 @@
       "inSitemap": true,
       "internalLinksOut": 37,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/help-guide/",
@@ -2137,7 +2307,7 @@
       "inSitemap": true,
       "internalLinksOut": 37,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/hoarding-cleanup-boca-raton/",
@@ -2409,7 +2579,7 @@
       "inSitemap": true,
       "internalLinksOut": 53,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/homeless-camp-cleanup/",
@@ -2443,7 +2613,7 @@
       "inSitemap": true,
       "internalLinksOut": 37,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/hurricane-damage-cleanup/",
@@ -2528,7 +2698,7 @@
       "inSitemap": true,
       "internalLinksOut": 37,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/jail-cell-cleanup/",
@@ -2630,7 +2800,7 @@
       "inSitemap": true,
       "internalLinksOut": 80,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/mold-damage-restoration/",
@@ -2919,7 +3089,7 @@
       "inSitemap": true,
       "internalLinksOut": 57,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/move-cleaning/",
@@ -2970,7 +3140,7 @@
       "inSitemap": true,
       "internalLinksOut": 38,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/palm-beach-county/",
@@ -2987,7 +3157,7 @@
       "inSitemap": true,
       "internalLinksOut": 68,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/privacy-policy/",
@@ -3004,7 +3174,7 @@
       "inSitemap": true,
       "internalLinksOut": 37,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/rental-deep-cleaning/",
@@ -3038,7 +3208,7 @@
       "inSitemap": true,
       "internalLinksOut": 39,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/service-areas/",
@@ -3055,7 +3225,7 @@
       "inSitemap": true,
       "internalLinksOut": 202,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/services/",
@@ -3072,7 +3242,7 @@
       "inSitemap": true,
       "internalLinksOut": 68,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/sewage-cleanup/",
@@ -3106,7 +3276,7 @@
       "inSitemap": true,
       "internalLinksOut": 42,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/storm-damage-cleanup/",
@@ -3412,7 +3582,7 @@
       "inSitemap": true,
       "internalLinksOut": 52,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/tear-gas-cleanup/",
@@ -3463,7 +3633,7 @@
       "inSitemap": true,
       "internalLinksOut": 37,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/unattended-death-cleanup-boca-raton/",
@@ -3735,7 +3905,7 @@
       "inSitemap": true,
       "internalLinksOut": 53,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/urine-and-feces-cleanup/",
@@ -3752,7 +3922,7 @@
       "inSitemap": true,
       "internalLinksOut": 37,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/vandalism-cleanup/",
@@ -4041,7 +4211,7 @@
       "inSitemap": true,
       "internalLinksOut": 52,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/vehicle-interior-deep-cleaning/",
@@ -4058,7 +4228,7 @@
       "inSitemap": true,
       "internalLinksOut": 39,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/vendor-partners/",
@@ -4075,7 +4245,7 @@
       "inSitemap": true,
       "internalLinksOut": 44,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/water-damage-cleanup-boca-raton/",
@@ -4347,7 +4517,7 @@
       "inSitemap": true,
       "internalLinksOut": 57,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     },
     {
       "url": "https://peakbioclean.com/water-damage-mold-removal/",
@@ -4381,7 +4551,7 @@
       "inSitemap": true,
       "internalLinksOut": 42,
       "leadForms": 0,
-      "internalLinksIn": 256
+      "internalLinksIn": 266
     }
   ]
 }
