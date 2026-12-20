@@ -425,7 +425,7 @@ function writePage(urlPath, opts, sitemap) {
   const probe = pageShell({ ...opts });
   const main = probe.slice(probe.indexOf('<main id="main">'), probe.indexOf('</main>'));
   const lastmod = resolveLastmod(urlPath, main, sitemap && sitemap.seedDate);
-  const html = probe.split(UPDATED_TOKEN).join(monthLabel(lastmod));
+  const html = probe.split(UPDATED_TOKEN).join(monthLabel(lastmod)).split('%%LASTMOD_ISO%%').join(lastmod);
   const outDir = path.join(ROOT, opts.outDir || urlPath);
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'index.html'), html);
@@ -1093,49 +1093,93 @@ ${estimateSection({ preset: slug, location: `city:${slug}-${city.slug}` })}
 });
 
 // ============================= BLOG =============================
-const BLOG_POSTS = require('./blog-posts-dec2026.js').concat(require('./blog-data.js')).sort((a, b) => b.date.localeCompare(a.date));
+const BLOG_EXTRA = require('./blog-enhancements.js');
+const BLOG_POSTS = require('./blog-posts-dec2026.js').concat(require('./blog-data.js'))
+  .map(p => Object.assign({}, p, BLOG_EXTRA[p.slug] || {}))
+  .sort((a, b) => b.date.localeCompare(a.date));
+const LASTMOD_TOKEN = '%%LASTMOD_ISO%%';
+const slugId = t => t.replace(/&amp;/g, 'and').replace(/<[^>]+>/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+const plainText = h => h.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/g, ' ').replace(/\s+/g, ' ').trim();
+// Local block: links the post to the counties and, where city pages exist for the post's service, to those city pages.
+function blogLocalHtml(svc) {
+  const name = svc ? svcName(svc) : 'cleanup services';
+  const hasCity = svc && CITY_SERVICE_SLUGS.includes(svc);
+  const picks = ['fort-lauderdale', 'hollywood', 'pembroke-pines', 'coral-springs', 'miami', 'hialeah', 'miami-beach', 'boca-raton', 'delray-beach', 'west-palm-beach'];
+  const cities = picks.map(sl => CITIES.find(c => c.slug === sl)).filter(Boolean)
+    .map(c => hasCity ? `<a href="/${svc}-${c.slug}/">${esc(c.name)}</a>` : esc(c.name));
+  const counties = COUNTIES.map(c => `<a href="/${countySlug(c)}/">${esc(c)} County</a>`);
+  return `<h2 id="south-florida">${esc(name)} in South Florida</h2>
+<p>Peak Bio Clean is a locally owned company serving homes, businesses, and vehicles across ${counties.slice(0, -1).join(', ')}, and ${counties[counties.length - 1]}, including ${cities.slice(0, -1).join(', ')}, and ${cities[cities.length - 1]}. ${svc ? `Learn more about our <a href="/${svc}/">${esc(name.toLowerCase())}</a> service, or call` : 'Call'} <a href="tel:${PHONE_TEL}">${PHONE_DISPLAY}</a>. Our phone line is answered 24/7.</p>`;
+}
 BLOG_POSTS.forEach(post => {
   const urlPath = `/blog/${post.slug}/`;
   const canonical = DOMAIN + urlPath;
   const crumbs = [['Home', '/'], ['Blog', '/blog/'], [post.title, urlPath]];
-  const others = BLOG_POSTS.filter(p => p.slug !== post.slug).slice(0, 3);
+  const others = BLOG_POSTS.filter(p => p.slug !== post.slug)
+    .map((p, i) => [p, (p.service && p.service === post.service ? 0 : p.category === post.category ? 1 : 2) * 1000 + i])
+    .sort((x, y) => x[1] - y[1]).slice(0, 3).map(x => x[0]);
+  // Give every h2 an id so the table of contents and search engines can link to sections.
+  const toc = [];
+  const body = post.bodyHtml.replace(/<h2>([\s\S]*?)<\/h2>/g, (m, t) => { const id = slugId(t); toc.push([id, t]); return `<h2 id="${id}">${t}</h2>`; });
+  const svc = post.service;
+  const faqs = post.faqs || [];
+  if (faqs.length) toc.push(['faq', 'Frequently asked questions']);
+  toc.push(['south-florida', `${svc ? esc(svcName(svc)) : 'Cleanup'} in South Florida`]);
+  const firstImg = (post.bodyHtml.match(/<img[^>]+src="([^"]+)"/) || [])[1];
+  const articleHtml = `
+<p class="byline">By <a href="/about/">${OWNER}</a>, owner of ${BRAND} · IICRC certified · Updated ${UPDATED_TOKEN}</p>
+${post.answer ? `<div class="quick-answer"><p class="qa-label">Quick answer</p><p>${esc(post.answer)}</p></div>` : ''}
+${toc.length >= 4 ? `<nav class="toc" aria-label="In this article"><p class="toc-label">In this article</p><ol>${toc.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ol></nav>` : ''}
+${body}
+${post.tip ? `<aside class="owner-tip" aria-label="Tip from the owner"><img src="${OWNER_PHOTO.src}" alt="" width="64" height="64" loading="lazy" decoding="async" /><div><p class="ot-label">Parker’s tip</p><p>${esc(post.tip)}</p></div></aside>` : ''}
+${faqs.length ? `<h2 id="faq">Frequently asked questions</h2>\n<div class="blog-faq">${faqs.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}</div>` : ''}
+${blogLocalHtml(svc)}
+<div class="author-box"><img src="${OWNER_PHOTO.src}" alt="${esc(OWNER_PHOTO.alt)}" width="96" height="120" loading="lazy" decoding="async" /><div><p class="ab-label">About the author</p><p><strong>${OWNER}</strong> is the owner and operator of ${BRAND}, an IICRC-certified cleaning company in South Florida trained in bloodborne pathogens and HAZWOPER safety. He handles biohazard, trauma, hoarding, and specialty deep cleaning across Broward, Miami-Dade, and Palm Beach counties. <a href="/about/">More about Parker</a>.</p></div></div>`;
   const bodyHtml = `
 ${pageHero({ crumbs, eyebrow: `${post.category} · ${formatDate(post.date)}`, h1: esc(post.title), lead: esc(post.description), ctas: false })}
 <section class="section">
   <div class="container with-sidebar">
-    <article class="prose">${post.bodyHtml}</article>
-    <aside class="sidebar" aria-label="Contact options">
-      <div class="side-card"><h2 class="h3">Need help now?</h2><p class="muted">Our phone line is answered 24/7.</p>${callBtn('blog_sidebar')}<a href="/contact/#estimate" class="btn btn-outline">Request an Estimate</a></div>
+    <article class="prose">${articleHtml}</article>
+    <aside class="sidebar" aria-label="Related service and contact options">
+      ${svc ? `<div class="side-card"><h2 class="h3">${esc(svcName(svc))}</h2><p class="muted">${esc(svcCard(svc))}</p><a href="/${svc}/" class="btn btn-primary">See the service</a></div>` : ''}
+      <div class="side-card"><h2 class="h3">Need help now?</h2><p class="muted">Our phone line is answered 24/7.</p>${callBtn('blog_sidebar')}<a href="${svc ? `/${svc}/#estimate` : '/contact/#estimate'}" class="btn btn-outline">Request an Estimate</a></div>
     </aside>
   </div>
   <div class="container mt-2">
-    <h2>More from the blog</h2>
+    <h2>Related articles</h2>
     <div class="grid-3">${others.map(p => `<a class="card card-link" href="/blog/${p.slug}/"><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></a>`).join('')}</div>
   </div>
 </section>
 `;
   const seoTitle = post.seoTitle || BLOG_SEO_TITLES[post.slug] || post.title;
+  const words = plainText(articleHtml).split(' ').length;
+  const ld = [{
+    '@context': 'https://schema.org', '@type': 'BlogPosting', '@id': canonical + '#article',
+    headline: post.title, description: post.description, inLanguage: 'en-US',
+    image: firstImg ? DOMAIN + firstImg : DOMAIN + '/og-image.png',
+    datePublished: post.date, dateModified: LASTMOD_TOKEN, mainEntityOfPage: canonical,
+    articleSection: post.category, wordCount: words,
+    author: { '@type': 'Person', name: OWNER, jobTitle: 'Owner', url: DOMAIN + '/about/', worksFor: { '@id': ORG_ID } },
+    publisher: { '@type': 'Organization', '@id': ORG_ID, name: BRAND, url: DOMAIN + '/', logo: { '@type': 'ImageObject', url: DOMAIN + '/assets/logo/logo-color-2.png' } },
+    ...(svc ? { about: { '@type': 'Service', name: svcName(svc), url: `${DOMAIN}/${svc}/`, provider: { '@id': ORG_ID }, areaServed: AREA_SERVED } } : {})
+  }];
+  if (faqs.length) ld.push(faqJsonLd(faqs));
   writePage(urlPath, {
     title: brandTitle(seoTitle, '| Peak Bio Clean'),
     description: metaDesc(post.description), canonical, bodyHtml, breadcrumb: crumbsLd(crumbs),
-    jsonLd: [{
-      '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.description,
-      datePublished: post.date, dateModified: post.date, mainEntityOfPage: canonical,
-      author: { '@type': 'Organization', name: BRAND, url: DOMAIN + '/' },
-      publisher: { '@type': 'Organization', name: BRAND, url: DOMAIN + '/', logo: { '@type': 'ImageObject', url: DOMAIN + '/assets/logo/logo-color-2.png' } }
-    }]
+    jsonLd: ld
   }, { seedDate: post.date });
 });
 {
   const crumbs = [['Home', '/'], ['Blog', '/blog/']];
   const bodyHtml = `
-${pageHero({ crumbs, eyebrow: 'Resources', h1: 'The Peak Bio Clean Blog', lead: 'Plain-language answers about insurance, what to expect, and how cleanup works.', ctas: false })}
+${pageHero({ crumbs, eyebrow: 'Resources', h1: 'The Peak Bio Clean Blog', lead: 'Plain-language answers from owner Parker Peak about biohazard and hoarding cleanup, insurance, and deep cleaning for homes and vehicles.', ctas: false })}
 <section class="section"><div class="container"><div class="grid-3">${BLOG_POSTS.map(p => `<a class="card card-link" href="/blog/${p.slug}/"><p class="eyebrow">${esc(p.category)} · ${formatDate(p.date)}</p><h2 class="h3">${esc(p.title)}</h2><p>${esc(p.description)}</p></a>`).join('')}</div>
 <p class="mt-2">New to this? Start with our <a href="/help-guide/">help guide: what to do first</a>.</p></div></section>
 `;
   writePage('/blog/', {
     title: 'Blog: Cleanup Guides & Answers | Peak Bio Clean',
-    description: 'Guides on insurance, what to expect, and how crime scene, trauma, biohazard, and hoarding cleanup work in Florida.',
+    description: 'South Florida cleanup guides: biohazard, crime scene, and hoarding cleanup, insurance, plus car interior deep cleaning, pet hair, odor, and carpet care.',
     canonical: DOMAIN + '/blog/', bodyHtml, breadcrumb: crumbsLd(crumbs)
   }, {});
 }
