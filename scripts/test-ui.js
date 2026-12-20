@@ -85,6 +85,9 @@ const check = (n, c, d) => out.push(`${c ? 'PASS' : 'FAIL'} ${n}${d ? ' — ' + 
     const pg = await b.newPage({ viewport: { width: w, height: h } });
     for (const u of ['/', '/biohazard-cleanup/', '/hoarding-cleanup-fort-lauderdale/', '/broward-county/', '/service-areas/', '/insurance-and-cost/', '/about/', '/contact/', '/help-guide/', '/privacy-policy/', '/gallery/', '/blog/', '/services/', '/vendor-partners/', '/blog/what-is-biohazard-cleanup/', '/vehicle-interior-deep-cleaning/']) {
       await pg.goto(BASE + u);
+      // Scroll-reveal content starts transparent until scrolled into view; audit the final, revealed state.
+      await pg.evaluate(() => document.querySelectorAll('.reveal').forEach(e => e.classList.add('is-in')));
+      await pg.waitForTimeout(1300);
       await pg.addScriptTag({ content: axeSrc });
       const r = await pg.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] })).violations.map(v => `${v.id}(${v.nodes.length}): ${v.nodes[0].target.join(' ')}`));
       check(`axe ${u} @${w}`, r.length === 0, r.join(' ; '));

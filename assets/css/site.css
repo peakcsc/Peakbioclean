@@ -350,3 +350,43 @@ body { padding-bottom: 54px; }
 .owner-bio { display: grid; gap: 1.5rem; margin-bottom: 1.5rem; }
 .owner-bio .portrait { max-width: 280px; }
 @media (min-width: 700px) { .owner-bio { grid-template-columns: 240px 1fr; align-items: start; } .owner-bio h2 { margin-top: 0; } }
+
+/* ---------- Interaction & motion (all motion disabled for prefers-reduced-motion) ---------- */
+/* Scroll reveal: only applied when JS adds .reveal (never hides content if JS fails). */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+.reveal.is-in { opacity: 1; transform: none; }
+/* Process steps: number badge pops and a progress line draws as each step appears. */
+.steps li::before { transition: transform .45s cubic-bezier(.3,1.6,.5,1), background-color .4s ease; transition-delay: calc(var(--d, 0s) + .2s); }
+.steps li.reveal:not(.is-in)::before { transform: scale(.4); background: var(--red); }
+.steps li::after { content: ''; position: absolute; background: var(--red); transition: transform .7s ease; transition-delay: calc(var(--d, 0s) + .35s); }
+.steps li::after { z-index: 1; }
+.steps:not(.steps--row) li:not(:last-child)::after { left: calc(1rem + .95rem - 1px); top: 3.1rem; width: 2px; height: calc(100% - 1.1rem); transform-origin: top; }
+.steps--row li:not(:last-child)::after { left: calc(1rem + .95rem - 1px); top: calc(100% + 1px); width: 2px; height: 2rem; transform-origin: top; }
+@media (min-width: 900px) { .steps--row li:not(:last-child)::after { left: 3.1rem; top: 1.95rem; height: 2px; width: calc(100% - 1.1rem); transform-origin: left; } }
+.steps li.reveal:not(.is-in)::after { transform: scale(0); }
+/* Cards: lift on hover, "Learn more" arrow slides. */
+.card-link { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.card-link:hover, .card-link:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: #c9d5e2; }
+.card-link .more::after { content: ' →'; display: inline-block; transition: transform .2s ease; }
+.card-link:hover .more::after { transform: translateX(4px); }
+/* Photos: gentle zoom on hover. */
+.photo-grid figure { overflow: hidden; border-radius: var(--radius-sm); }
+.photo-grid img { transition: transform .5s ease; }
+.photo-grid figure:hover img { transform: scale(1.05); }
+/* Header gains a shadow once the page is scrolled. */
+.site-header { transition: box-shadow .25s ease; }
+.site-header.is-scrolled { box-shadow: 0 6px 18px rgba(8,20,36,.08); }
+/* FAQ answers slide in when opened. */
+.faq details[open] > div { animation: faqIn .3s ease; }
+@keyframes faqIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.faq summary::after { transition: transform .2s ease; }
+.faq details[open] summary::after { transform: rotate(180deg); }
+/* Buttons: subtle press feedback. */
+.btn { transition: transform .12s ease, background-color .2s ease, box-shadow .2s ease; }
+.btn:active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .card-link, .photo-grid img, .btn, .steps li::before, .steps li::after { transition: none !important; }
+  .card-link:hover, .photo-grid figure:hover img, .btn:active { transform: none !important; }
+  .faq details[open] > div { animation: none; }
+}

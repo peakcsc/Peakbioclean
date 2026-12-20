@@ -218,4 +218,26 @@
       }
     }
   }
+  /* ---------- Scroll reveal + header shadow ---------- */
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var header = document.querySelector('.site-header');
+  if (header) {
+    var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  }
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var sel = 'main .section-head, main .svc-group-head, main .card, main .steps li, main .photo-grid figure, main .faq details, main .owner-bio, main .creds, main .split > *, main .check-list li, main .side-card';
+    var els = Array.prototype.slice.call(document.querySelectorAll(sel));
+    var vh = window.innerHeight;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    els.forEach(function (el) {
+      if (el.closest('.hero') || el.getBoundingClientRect().top < vh) return; // never hide what's already on screen
+      var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.style.setProperty('--d', (Math.min(sib, 5) * 0.09) + 's');
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+  }
 })();
