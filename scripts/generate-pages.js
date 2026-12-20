@@ -598,15 +598,10 @@ function jobGallery(items) {
   </button>
 </section>
 
-<section class="trust" aria-label="Why customers call us">
-  <div class="container">
-    <ul class="trust-list">
-      <li>${ICON.clock}<span>Available 24/7<small>Including holidays</small></span></li>
-      <li>${ICON.user}<span>Owner-operated<small>${EXPERIENCE} experience</small></span></li>
-      <li>${ICON.shield}<span>Discreet &amp; confidential<small>Unmarked vehicles</small></span></li>
-      <li>${ICON.doc}<span>Trained &amp; equipped<small>Bloodborne pathogens · HAZWOPER</small></span></li>
-      <li>${ICON.pin}<span>South Florida<small>Broward · Miami-Dade · Palm Beach</small></span></li>
-    </ul>
+<section class="trust" aria-label="Certification">
+  <div class="container trust-cert">
+    <img src="/assets/certs/iicrc-certified.webp" alt="IICRC Certified" width="754" height="316" decoding="async" />
+    <p>Institute of Inspection Cleaning and Restoration Certification</p>
   </div>
 </section>
 
