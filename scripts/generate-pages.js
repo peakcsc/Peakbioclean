@@ -33,9 +33,9 @@ const CREDENTIALS = [
   { label: 'EPA-registered disinfectants', sub: 'Used per label directions' },
   { label: 'Florida DOH biomedical waste rules', sub: 'Proper packaging and disposal' }
 ];
-function credentialsHtml(heading, imagesOnly) {
-  const items = imagesOnly ? CREDENTIALS.filter(c => c.img) : CREDENTIALS;
-  return `<div class="creds${imagesOnly ? ' creds--badges' : ''}">
+function credentialsHtml(heading) {
+  const items = CREDENTIALS;
+  return `<div class="creds">
   ${heading ? `<h2 class="h3">${heading}</h2>` : ''}
   <ul class="creds-list">${items.map(c => c.img
     ? `<li class="cred cred--img"><img src="${c.img}" alt="${esc(c.label)}" width="${c.w}" height="${c.h}" loading="lazy" decoding="async" /></li>`
@@ -599,10 +599,10 @@ function jobGallery(items) {
 </section>
 
 <section class="trust" aria-label="Certification">
-  <div class="container trust-cert">
-    <img src="/assets/certs/iicrc-certified.webp" alt="IICRC Certified" width="754" height="316" decoding="async" />
-    <p>Institute of Inspection Cleaning and Restoration Certification</p>
-  </div>
+  <ul class="container trust-cert">
+    <li><img src="/assets/certs/iicrc-certified.webp" alt="IICRC Certified (Institute of Inspection Cleaning and Restoration Certification)" width="754" height="316" decoding="async" /></li>
+    ${CREDENTIALS.filter(c => c.img).map(c => `<li><img src="${c.img}" alt="${esc(c.label)}" width="${c.w}" height="${c.h}" decoding="async" /></li>`).join('')}
+  </ul>
 </section>
 
 <section class="section" aria-labelledby="services-heading">
@@ -642,7 +642,6 @@ function jobGallery(items) {
       <div class="card"><h3>Done safely</h3><p>Protective equipment, EPA-registered disinfectants, and proper packaging and disposal of contaminated materials.</p></div>
       <div class="card"><h3>Help with paperwork</h3><p>Photos, a written scope, and an itemized invoice you can share with your insurer, landlord, or estate.</p></div>
     </div>
-    ${credentialsHtml('Safety training', true)}
   </div>
 </section>
 
