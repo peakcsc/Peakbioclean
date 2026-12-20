@@ -12,6 +12,8 @@ const path = require('path');
 const crypto = require('crypto');
 
 const ROOT = path.join(__dirname, '..');
+// Cache-busting version for the favicon set (changes whenever the icon artwork changes).
+const FAVICON_V = require('crypto').createHash('md5').update(require('fs').readFileSync(require('path').join(__dirname, '..', 'assets/logo/favicon-180.png'))).digest('hex').slice(0, 8);
 const DOMAIN = 'https://peakbioclean.com';
 const PHONE_DISPLAY = '(407) 758-0682';
 const PHONE_TEL = '+14077580682';
@@ -372,9 +374,10 @@ function pageShell({ title, description, canonical, bodyHtml, jsonLd, breadcrumb
 <meta name="robots" content="${robots || 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}" />
 <link rel="canonical" href="${canonical}" />
 <meta name="theme-color" content="#0B1F33" />
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/favicon-32.png" />
-<link rel="icon" type="image/png" sizes="64x64" href="/assets/logo/favicon-64.png" />
-<link rel="apple-touch-icon" href="/assets/logo/favicon-180.png" />
+<link rel="icon" href="/favicon.ico?v=${FAVICON_V}" sizes="48x48" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/favicon-32.png?v=${FAVICON_V}" />
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/logo/favicon-96.png?v=${FAVICON_V}" />
+<link rel="apple-touch-icon" href="/assets/logo/favicon-180.png?v=${FAVICON_V}" />
 <meta property="og:site_name" content="${BRAND}" />
 <meta property="og:title" content="${esc(title)}" />
 <meta property="og:description" content="${esc(description)}" />
