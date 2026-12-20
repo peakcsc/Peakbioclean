@@ -38,8 +38,16 @@ D, M = 16 / 9, 1 / 1.45
 kit = load('equipment/kit-flatlay-1.webp')                     # now landscape
 save_set('equipment', crop_to(kit, D, cy=0.55), crop_to(kit, M, cx=0.5))
 
-kit2 = load('equipment/kit-flatlay-2.webp')                    # now landscape
-save_set('equipment2', crop_to(kit2, D, cy=0.55), crop_to(kit2, M, cx=0.5))
+out = load('equipment/kit-flatlay-4.webp')                     # outdoor overhead shot (already upright)
+# Desktop: the full photo on the right; a blurred, enlarged copy fills the left behind the headline.
+oc = crop_to(out, 1600 / 1900, cy=0.35)                         # trim some empty paver at the bottom
+bgo = crop_to(out, D).resize((1920, 1080), Image.LANCZOS).filter(ImageFilter.GaussianBlur(28))
+fg = oc.resize((int(oc.width * 1080 / oc.height), 1080), Image.LANCZOS)
+fm = Image.new('L', fg.size, 255); d = ImageDraw.Draw(fm)
+for x in range(120):
+    d.line([(x, 0), (x, fg.height)], fill=int(255 * x / 120))
+bgo.paste(fg, (1920 - fg.width - 120, 0), fm)
+save_set('equipment-outdoor', bgo, crop_to(out, M, cy=0.4))
 
 van = load('equipment/service-van-interior.webp')
 save_set('van', crop_to(van, D, cy=0.5), crop_to(van, M, cy=0.6))
