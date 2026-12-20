@@ -480,3 +480,8 @@ body { padding-bottom: 54px; }
   .ho-sub { font-size: .8rem; }
   .ho-body { margin: 0 .8rem; }
 }
+@media (min-width: 1024px) {
+  .hero-offer summary { cursor: default; }
+  .hero-offer .ho-chev { display: none; }
+  .hero-offer[open] .ho-body { animation: none; }
+}

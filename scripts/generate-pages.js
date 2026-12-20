@@ -605,7 +605,7 @@ function jobGallery(items) {
       <li>${ICON.check}<span>Owner-operated by ${OWNER}</span></li>
     </ul>
    </div>
-   <details class="hero-offer">
+   <details class="hero-offer" open data-hero-offer>
      <summary>
        <span class="ho-icon" aria-hidden="true">${viIcon('car')}</span>
        <span class="ho-head">
@@ -627,6 +627,7 @@ function jobGallery(items) {
        <a class="ho-alt" href="/carpet-extraction-cleaning/">Also offering carpet &amp; upholstery extraction &rarr;</a>
      </div>
    </details>
+   <script>if(!window.matchMedia('(min-width: 1024px)').matches)document.querySelector('[data-hero-offer]').removeAttribute('open');</script>
   </div>
   <button type="button" class="hero-toggle" data-hero-toggle aria-pressed="false" aria-label="Pause slideshow" hidden>
     <svg class="i-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>

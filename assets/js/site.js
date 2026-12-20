@@ -313,4 +313,17 @@
     } else { mqVisible = true; }
     requestAnimationFrame(mqFrame);
   }
+  /* ---------- Hero offer: always open on desktop, tap to open on phones ---------- */
+  var heroOffer = document.querySelector('[data-hero-offer]');
+  if (heroOffer && window.matchMedia) {
+    var hoDesk = window.matchMedia('(min-width: 1024px)');
+    var hoSum = heroOffer.querySelector('summary');
+    var hoSync = function () {
+      if (hoDesk.matches) { heroOffer.open = true; hoSum.tabIndex = -1; }
+      else { hoSum.removeAttribute('tabindex'); }
+    };
+    hoSum.addEventListener('click', function (e) { if (hoDesk.matches) e.preventDefault(); });
+    if (hoDesk.addEventListener) hoDesk.addEventListener('change', hoSync); else if (hoDesk.addListener) hoDesk.addListener(hoSync);
+    hoSync();
+  }
 })();
