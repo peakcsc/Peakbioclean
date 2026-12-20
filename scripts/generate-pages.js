@@ -551,12 +551,9 @@ function jobGallery(items) {
     ['Should I try to clean it up myself first?', 'Please don’t. Blood and other bodily fluids can carry infectious diseases. Keep the area closed off, keep children and pets away, and let a trained team handle it.']
   ];
   const svcCards = g => g.featured.map(s => `<a class="card card-link" href="/${s}/"><h3>${esc(svcName(s))}</h3><p>${esc(svcCard(s))}</p><span class="more">Learn more</span></a>`).join('');
-  const homePhotos = [
-    PHOTO('equipment/service-van-interior.webp', 'Inside our service van: labeled biohazard waste containers ready for proper disposal'),
-    PHOTO('hoarding/property-b-7.webp', 'A living room before a hoarding clean-out'),
-    PHOTO('equipment/kit-flatlay-3.webp', 'Respirators, gloves, and disinfectants staged before a job'),
-    PHOTO('commercial/warehouse-debris-2.webp', 'Fire-damaged warehouse before debris removal')
-  ];
+  // Homepage photo strip: mixes the three galleries so the loop never shows two similar shots in a row.
+  const gH = GALLERIES['hoarding-cleanup'], gE = GALLERIES['biohazard-waste-disposal'], gC = GALLERIES['fire-damage-cleanup'];
+  const homePhotos = [gE[4], gH[16], gE[0], gC[1], gH[0], gE[3], gC[0], gH[11], gE[1], gH[6], gC[2], gH[13], gE[2], gH[2]].filter(Boolean);
   const HERO_SLIDES = [
     { name: 'equipment', alt: 'Respirators, PPE, sprayers and a HEPA vacuum staged before a Peak Bio Clean biohazard job' },
     { name: 'van', alt: 'Biohazard waste containers loaded in the back of the Peak Bio Clean service van' },
@@ -676,14 +673,22 @@ function jobGallery(items) {
   </div>
 </section>
 
-<section class="section" aria-labelledby="gallery-heading">
-  <div class="container">
-    <div class="section-head">
-      <h2 id="gallery-heading">From Our Jobs</h2>
+<section class="section section--marquee" aria-labelledby="gallery-heading">
+  <div class="container marquee-head">
+    <h2 id="gallery-heading">From Our Jobs</h2>
+    <div class="marquee-controls">
+      <button type="button" class="mq-btn" data-mq-prev aria-label="Previous photos"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="mq-btn" data-mq-toggle aria-pressed="false" aria-label="Pause scrolling photos" hidden><svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 5v14l12-7z"/></svg></button>
+      <button type="button" class="mq-btn" data-mq-next aria-label="Next photos"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button>
     </div>
-    <div class="photo-grid">${homePhotos.map(p => `<figure><img src="${p.thumb}" alt="${esc(p.alt)}" width="640" height="480" loading="lazy" decoding="async" /><figcaption>${esc(p.alt)}</figcaption></figure>`).join('')}</div>
-    <p class="mt-1"><a href="/gallery/">View the photo gallery</a></p>
   </div>
+  <div class="marquee" data-marquee role="region" aria-label="Photos from our jobs" tabindex="0">
+    <ul class="marquee-track">
+      ${homePhotos.map(p => `<li><img src="${p.thumb}" alt="${esc(p.alt)}" width="640" height="480" loading="lazy" decoding="async" draggable="false" /><span class="mq-cap" aria-hidden="true">${esc(p.alt)}</span></li>`).join('\n      ')}
+      ${homePhotos.map(p => `<li aria-hidden="true" data-mq-clone><img src="${p.thumb}" alt="" width="640" height="480" loading="lazy" decoding="async" draggable="false" /><span class="mq-cap">${esc(p.alt)}</span></li>`).join('\n      ')}
+    </ul>
+  </div>
+  <div class="container"><p class="mt-1"><a href="/gallery/">View the photo gallery</a></p></div>
 </section>
 
 <section class="section section--soft" aria-labelledby="insurance-heading">

@@ -240,4 +240,77 @@
       io.observe(el);
     });
   }
+  /* ---------- Homepage photo strip: continuous scroll you can swipe, drag or pause ---------- */
+  var mq = document.querySelector('[data-marquee]');
+  if (mq) {
+    var mqTrack = mq.querySelector('.marquee-track');
+    var mqToggle = document.querySelector('[data-mq-toggle]');
+    var mqAuto = !reduceMotion;
+    var mqPos = 0, mqLast = null, mqHover = false, mqDown = false, mqUserPaused = false, mqVisible = false, mqResumeAt = 0;
+    var mqHalf = function () { return mqTrack.scrollWidth / 2; };
+    var mqWrap = function () {
+      var h = mqHalf();
+      if (mq.scrollLeft >= h) mq.scrollLeft -= h;
+      else if (mq.scrollLeft <= 0) mq.scrollLeft += h;
+      mqPos = mq.scrollLeft;
+    };
+    var mqHold = function (ms) { mqResumeAt = performance.now() + (ms || 2500); };
+    var mqFrame = function (t) {
+      if (mqLast !== null && mqAuto && !mqHover && !mqDown && !mqUserPaused && mqVisible && !document.hidden && t > mqResumeAt) {
+        mqPos += 38 * Math.min(t - mqLast, 50) / 1000;           // ~38px per second
+        if (mqPos >= mqHalf()) mqPos -= mqHalf();
+        mq.scrollLeft = mqPos;
+      }
+      mqLast = t;
+      requestAnimationFrame(mqFrame);
+    };
+    mq.addEventListener('scroll', function () {
+      if (Math.abs(mq.scrollLeft - mqPos) > 2) { mqHold(); mqWrap(); } // user swiped/scrolled
+    }, { passive: true });
+    mq.addEventListener('mouseenter', function () { mqHover = true; });
+    mq.addEventListener('mouseleave', function () { mqHover = false; });
+    mq.addEventListener('touchstart', function () { mqDown = true; }, { passive: true });
+    mq.addEventListener('touchend', function () { mqDown = false; mqHold(); }, { passive: true });
+    mq.addEventListener('focusin', function () { mqHover = true; });
+    mq.addEventListener('focusout', function () { mqHover = false; });
+    // Drag to scroll with a mouse
+    var dragX = 0, dragStart = 0;
+    mq.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      mqDown = true; dragX = e.clientX; dragStart = mq.scrollLeft; mq.classList.add('is-dragging'); mq.setPointerCapture(e.pointerId);
+    });
+    mq.addEventListener('pointermove', function (e) {
+      if (!mqDown || e.pointerType !== 'mouse') return;
+      mq.scrollLeft = dragStart - (e.clientX - dragX); mqWrap(); dragStart = mq.scrollLeft; dragX = e.clientX;
+    });
+    var endDrag = function () { if (mq.classList.contains('is-dragging')) { mqDown = false; mq.classList.remove('is-dragging'); mqHold(1500); } };
+    mq.addEventListener('pointerup', endDrag); mq.addEventListener('pointercancel', endDrag);
+    // Arrow buttons and keyboard
+    var step = function (dir) {
+      var li = mqTrack.querySelector('li'); var w = li ? li.getBoundingClientRect().width + 16 : 300;
+      if (dir < 0 && mq.scrollLeft < w) { mq.scrollLeft += mqHalf(); }
+      if (dir > 0 && mq.scrollLeft + w * 2 > mqHalf() * 2 - mq.clientWidth) { mq.scrollLeft -= mqHalf(); }
+      mqPos = mq.scrollLeft; mqHold(3000);
+      mq.scrollBy({ left: dir * w, behavior: reduceMotion ? 'auto' : 'smooth' });
+    };
+    var prevBtn = document.querySelector('[data-mq-prev]'), nextBtn = document.querySelector('[data-mq-next]');
+    if (prevBtn) prevBtn.addEventListener('click', function () { step(-1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { step(1); });
+    mq.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    });
+    if (mqToggle && mqAuto) {
+      mqToggle.hidden = false;
+      mqToggle.addEventListener('click', function () {
+        mqUserPaused = !mqUserPaused;
+        mqToggle.setAttribute('aria-pressed', mqUserPaused ? 'true' : 'false');
+        mqToggle.setAttribute('aria-label', mqUserPaused ? 'Play scrolling photos' : 'Pause scrolling photos');
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { mqVisible = en[0].isIntersecting; }).observe(mq);
+    } else { mqVisible = true; }
+    requestAnimationFrame(mqFrame);
+  }
 })();

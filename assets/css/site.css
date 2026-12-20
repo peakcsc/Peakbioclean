@@ -390,3 +390,25 @@ body { padding-bottom: 54px; }
   .card-link:hover, .photo-grid figure:hover img, .btn:active { transform: none !important; }
   .faq details[open] > div { animation: none; }
 }
+
+/* ---------- Homepage photo strip: continuous, swipeable, pausable ---------- */
+.marquee-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.marquee-head h2 { margin: 0; }
+.marquee-controls { display: flex; gap: .5rem; }
+.mq-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--navy-800); display: grid; place-items: center; cursor: pointer; transition: background-color .2s ease, color .2s ease, transform .12s ease; }
+.mq-btn:hover { background: var(--navy-800); color: #fff; }
+.mq-btn:active { transform: scale(.94); }
+.mq-btn .i-play, .mq-btn[aria-pressed="true"] .i-pause { display: none; }
+.mq-btn[aria-pressed="true"] .i-play { display: block; }
+.marquee { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; cursor: grab; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%); }
+.marquee::-webkit-scrollbar { display: none; }
+.marquee.is-dragging { cursor: grabbing; user-select: none; }
+.marquee:focus-visible { outline: 3px solid var(--navy-700); outline-offset: 4px; }
+.marquee-track { list-style: none; margin: 0; padding: .25rem 0 .5rem; display: flex; gap: .9rem; width: max-content; }
+.marquee-track li { position: relative; flex: none; width: 250px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: var(--navy-50); }
+.marquee-track img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; transition: transform .5s ease; pointer-events: none; }
+.marquee-track li:hover img { transform: scale(1.06); }
+.mq-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6rem .8rem .65rem; font-size: .8rem; line-height: 1.35; color: #fff; background: linear-gradient(180deg, transparent, rgba(8,20,36,.85)); }
+@media (hover: hover) { .mq-cap { opacity: 0; transform: translateY(6px); transition: opacity .25s ease, transform .25s ease; } .marquee-track li:hover .mq-cap { opacity: 1; transform: none; } }
+@media (min-width: 700px) { .marquee-track li { width: 320px; } .marquee-track { gap: 1.1rem; } }
+@media (prefers-reduced-motion: reduce) { .marquee-track img, .mq-cap, .mq-btn { transition: none !important; } .marquee-track li:hover img { transform: none; } }
