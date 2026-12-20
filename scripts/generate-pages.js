@@ -591,6 +591,7 @@ function jobGallery(items) {
   </div>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="container hero-content">
+   <div class="hero-main">
     <p class="eyebrow">South Florida · Phone answered 24/7</p>
     <h1>Biohazard Cleanup &amp; Specialty Cleaning in South Florida</h1>
     <p class="lead">${SUPPORT_LINE}</p>
@@ -603,6 +604,29 @@ function jobGallery(items) {
       <li>${ICON.check}<span>Unmarked vehicles and complete confidentiality</span></li>
       <li>${ICON.check}<span>Owner-operated by ${OWNER}</span></li>
     </ul>
+   </div>
+   <details class="hero-offer">
+     <summary>
+       <span class="ho-icon" aria-hidden="true">${viIcon('car')}</span>
+       <span class="ho-head">
+         <span class="ho-tag">New service</span>
+         <span class="ho-title">Vehicle Interior Deep Clean</span>
+         <span class="ho-sub">Commercial-grade steam vacuum &amp; extraction</span>
+       </span>
+       <span class="ho-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></span>
+     </summary>
+     <div class="ho-body">
+       <p>More than a detail: we steam-clean and hot-water extract seats, carpets, and mats, then treat pet hair, odors, and allergens.</p>
+       <ul>
+         <li>${ICON.check}Pet hair &amp; odor removal</li>
+         <li>${ICON.check}Allergen reduction</li>
+         <li>${ICON.check}Leather cleaning &amp; conditioning</li>
+         <li>${ICON.check}Mobile or drop-off</li>
+       </ul>
+       <a class="btn btn-primary ho-cta" href="/vehicle-interior-deep-cleaning/">See the offer</a>
+       <a class="ho-alt" href="/carpet-extraction-cleaning/">Also offering carpet &amp; upholstery extraction &rarr;</a>
+     </div>
+   </details>
   </div>
   <button type="button" class="hero-toggle" data-hero-toggle aria-pressed="false" aria-label="Pause slideshow" hidden>
     <svg class="i-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
@@ -615,89 +639,6 @@ function jobGallery(items) {
     <li><img src="/assets/certs/iicrc-certified.webp" alt="IICRC Certified (Institute of Inspection Cleaning and Restoration Certification)" width="754" height="316" decoding="async" /></li>
     ${CREDENTIALS.filter(c => c.img).map(c => `<li><img src="${c.img}" alt="${esc(c.label)}" width="${c.w}" height="${c.h}" decoding="async" /></li>`).join('')}
   </ul>
-</section>
-
-<section class="section offer" aria-labelledby="offer-heading">
-  <div class="container">
-    <div class="offer-head">
-      <p class="eyebrow">Specialty deep cleaning</p>
-      <h2 id="offer-heading">Deep Cleaning for Your Vehicle and Carpets</h2>
-    </div>
-    <div class="offer-tabs" role="tablist" aria-label="Specialty deep cleaning services" data-tabs>
-      <button type="button" role="tab" id="tab-vehicle" aria-controls="panel-vehicle" aria-selected="true">${viIcon('car')}<span>Vehicle Interior Deep Clean</span></button>
-      <button type="button" role="tab" id="tab-carpet" aria-controls="panel-carpet" aria-selected="false">${viIcon('home')}<span>Carpet &amp; Upholstery Extraction</span></button>
-    </div>
-    <div class="offer-panel" role="tabpanel" id="panel-vehicle" aria-labelledby="tab-vehicle">
-      <div class="offer-copy">
-        <span class="offer-badge">Mobile or drop-off · South Florida</span>
-        <h3>Vehicle Interior Deep Clean</h3>
-        <p class="offer-sub">Commercial-grade steam &amp; hot-water extraction</p>
-        <p>More than a detail. We steam-clean and extract your seats, carpets, mats, vents, and every seam, then treat pet hair, odors, and allergens. Ideal for allergy sufferers, pet owners, families, rideshare drivers, and cars headed for sale.</p>
-        <ul class="offer-points">
-          <li>${ICON.check}Commercial-grade steam cleaning</li>
-          <li>${ICON.check}Hot-water extraction of seats &amp; carpets</li>
-          <li>${ICON.check}Pet hair removal</li>
-          <li>${ICON.check}Odor treatment at the source</li>
-          <li>${ICON.check}Allergen reduction</li>
-          <li>${ICON.check}Leather cleaning &amp; conditioning</li>
-        </ul>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="/vehicle-interior-deep-cleaning/#estimate">Get a Vehicle Quote</a>
-          <a class="btn btn-light" href="/vehicle-interior-deep-cleaning/">See what’s included</a>
-        </div>
-      </div>
-      <div class="offer-visual" aria-hidden="true">
-        <svg viewBox="0 0 320 260" role="presentation">
-          <defs><linearGradient id="ov-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00A800" stop-opacity=".35"/><stop offset="1" stop-color="#00A800" stop-opacity=".05"/></linearGradient></defs>
-          <circle cx="160" cy="135" r="118" fill="url(#ov-g)"/>
-          <g fill="none" stroke="#7CE07C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="122" y="48" width="56" height="26" rx="10"/>
-            <path d="M128 74v10M172 74v10"/>
-            <path d="M110 92c0-6 4-10 10-10h60c6 0 10 4 10 10l-6 78H116z"/>
-            <path d="M96 176c0-4 4-8 8-8h112c4 0 8 4 8 8l-4 24c-1 5-5 8-10 8H110c-5 0-9-3-10-8z"/>
-            <path d="M130 208v20M190 208v20"/>
-          </g>
-          <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9" class="ov-steam">
-            <path d="M232 150c-8-10 8-16 0-26s8-16 0-26"/>
-            <path d="M252 158c-8-10 8-16 0-26s8-16 0-26"/>
-            <path d="M272 150c-8-10 8-16 0-26s8-16 0-26"/>
-          </g>
-          <g fill="#fff" class="ov-spark"><path d="M70 70l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M262 54l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M60 170l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/></g>
-        </svg>
-      </div>
-    </div>
-    <div class="offer-panel" role="tabpanel" id="panel-carpet" aria-labelledby="tab-carpet">
-      <div class="offer-copy">
-        <span class="offer-badge">Homes &amp; businesses</span>
-        <h3>Carpet &amp; Upholstery Extraction</h3>
-        <p class="offer-sub">Professional hot-water extraction</p>
-        <p>Pre-treatment and hot-water extraction that rinses deep soil, stains, and odors out of carpets, rugs, and upholstery, not just the surface. Great after pets, spills, a move-out, or a long stretch without a deep clean.</p>
-        <ul class="offer-points">
-          <li>${ICON.check}Hot-water extraction</li>
-          <li>${ICON.check}Stain &amp; traffic-lane pre-treatment</li>
-          <li>${ICON.check}Carpets, area rugs &amp; upholstery</li>
-          <li>${ICON.check}Pet and odor issues</li>
-          <li>${ICON.check}Faster drying, usually within hours</li>
-          <li>${ICON.check}Homes, rentals &amp; offices</li>
-        </ul>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="/carpet-extraction-cleaning/#estimate">Get a Carpet Quote</a>
-          <a class="btn btn-light" href="/carpet-extraction-cleaning/">Learn more</a>
-        </div>
-      </div>
-      <div class="offer-visual" aria-hidden="true">
-        <svg viewBox="0 0 320 260" role="presentation">
-          <defs><linearGradient id="ov-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00A800" stop-opacity=".35"/><stop offset="1" stop-color="#00A800" stop-opacity=".05"/></linearGradient></defs>
-          <circle cx="160" cy="135" r="118" fill="url(#ov-g2)"/>
-          <path d="M60 210l40-120h160l-40 120z" fill="none" stroke="#7CE07C" stroke-width="6" stroke-linejoin="round"/>
-          <g stroke="#7CE07C" stroke-width="5" opacity=".55"><path d="M108 210l40-120M156 210l40-120"/></g>
-          <g stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"><path d="M236 40l-44 120"/><path d="M178 160h30"/></g>
-          <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9" class="ov-steam"><path d="M196 186c-6-8 6-12 0-20"/><path d="M214 186c-6-8 6-12 0-20"/></g>
-          <g fill="#fff" class="ov-spark"><path d="M80 60l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M270 120l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
-        </svg>
-      </div>
-    </div>
-  </div>
 </section>
 
 <section class="section" aria-labelledby="services-heading">

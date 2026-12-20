@@ -418,7 +418,7 @@ body { padding-bottom: 54px; }
 @media (min-width: 700px) { .marquee-track li { width: 320px; } .marquee-track { gap: 1.1rem; } }
 @media (prefers-reduced-motion: reduce) { .marquee-track img, .mq-cap, .mq-btn { transition: none !important; } .marquee-track li:hover img { transform: none; } }
 
-/* ---------- Feature grid, comparison table (vehicle interior + homepage offer) ---------- */
+/* ---------- Feature grid, comparison table (vehicle interior) ---------- */
 .feature-grid { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 1rem; }
 @media (min-width: 640px) { .feature-grid { grid-template-columns: repeat(2, 1fr); } }
 .feature-grid li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.15rem; }
@@ -440,42 +440,43 @@ body { padding-bottom: 54px; }
 .compare td.yes svg { width: 22px; height: 22px; }
 .compare td:last-child { background: #F2FBF2; }
 
-/* ---------- Homepage specialty offer (tabs) ---------- */
-.offer { background: linear-gradient(160deg, var(--navy-900), var(--navy-800)); color: #fff; position: relative; overflow: hidden; }
-.offer::before { content: ''; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(0,168,0,.25), transparent 70%); pointer-events: none; z-index: 0; }
-.offer > .container { position: relative; z-index: 1; }
-.offer h2, .offer h3 { color: #fff; }
-.offer .eyebrow { color: var(--green-light); }
-.offer-head { margin-bottom: 1.25rem; }
-.offer-head h2 { margin: 0; }
-.offer-tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
-.offer-tabs [role=tab] { display: inline-flex; align-items: center; gap: .55rem; min-height: 48px; padding: .6rem 1.1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.06); color: #fff; font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
-.offer-tabs [role=tab] svg { width: 22px; height: 22px; color: var(--green-light); }
-.offer-tabs [role=tab]:hover { background: rgba(255,255,255,.12); }
-.offer-tabs [role=tab][aria-selected=true] { background: #fff; color: var(--navy-900); border-color: #fff; }
-.offer-tabs [role=tab][aria-selected=true] svg { color: var(--green-btn); }
-.offer-panel { display: grid; gap: 1.5rem; align-items: center; }
-.offer-panel + .offer-panel { margin-top: 2.5rem; }
-.js-tabs .offer-panel + .offer-panel { margin-top: 0; }
-.offer-panel[hidden] { display: none; }
-.offer-panel.is-entering { animation: offerIn .45s ease; }
-@keyframes offerIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-@media (min-width: 900px) { .offer-panel { grid-template-columns: 1.25fr .75fr; gap: 3rem; } }
-.offer-badge { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .04em; color: var(--navy-900); background: var(--green-light); padding: .3rem .7rem; border-radius: 999px; margin-bottom: .75rem; }
-.offer-copy h3 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); margin: 0; line-height: 1.15; }
-.offer-sub { color: var(--green-light); font-weight: 700; font-size: 1.05rem; margin: .4rem 0 .9rem; }
-.offer-copy > p:not(.offer-sub) { color: #d6e0ea; max-width: 40rem; }
-.offer-points { list-style: none; padding: 0; margin: 1.1rem 0 1.4rem; display: grid; gap: .5rem .9rem; }
-@media (min-width: 560px) { .offer-points { grid-template-columns: 1fr 1fr; } }
-.offer-points li { display: flex; gap: .5rem; align-items: flex-start; color: #eef3f8; }
-.offer-points svg { flex: none; width: 20px; height: 20px; margin-top: .15rem; color: var(--green-light); }
-.offer-visual { display: none; }
-@media (min-width: 900px) { .offer-visual { display: block; } }
-.offer-visual svg { width: 100%; height: auto; max-width: 340px; margin: 0 auto; display: block; }
-.ov-steam path { animation: steamRise 3s ease-in-out infinite; }
-.ov-steam path:nth-child(2) { animation-delay: .5s; } .ov-steam path:nth-child(3) { animation-delay: 1s; }
-@keyframes steamRise { 0%, 100% { transform: translateY(0); opacity: .9; } 50% { transform: translateY(-8px); opacity: .45; } }
-.ov-spark path { transform-box: fill-box; transform-origin: center; animation: sparkle 2.4s ease-in-out infinite; }
-.ov-spark path:nth-child(2) { animation-delay: .8s; } .ov-spark path:nth-child(3) { animation-delay: 1.6s; }
-@keyframes sparkle { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.6); opacity: .5; } }
-@media (prefers-reduced-motion: reduce) { .ov-steam path, .ov-spark path, .offer-panel.is-entering { animation: none; } }
+/* ---------- Hero offer widget (vehicle interior) ---------- */
+@font-face { font-family: 'Outfit'; src: url('/assets/fonts/outfit-bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+.hero-content { display: grid; gap: 1.75rem; align-items: center; }
+@media (min-width: 1024px) { .hero-content { grid-template-columns: minmax(0, 1fr) 360px; gap: 2.5rem; } }
+.hero-offer { position: relative; border-radius: 18px; color: #fff; background: linear-gradient(150deg, rgba(11,31,51,.92), rgba(6,52,22,.9)); border: 1px solid rgba(124,224,124,.55); box-shadow: 0 18px 40px rgba(0,0,0,.4), 0 0 0 4px rgba(0,168,0,.14); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); overflow: hidden; max-width: 420px; animation: hoIn .7s .3s ease both; }
+.hero-offer::before { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.14) 50%, transparent 65%); transform: translateX(-100%); animation: hoShine 4.5s 1.2s ease-in-out infinite; pointer-events: none; }
+.hero-offer summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: .9rem; padding: 1.05rem 1.1rem; }
+.hero-offer summary::-webkit-details-marker { display: none; }
+.hero-offer summary:focus-visible { outline: 3px solid var(--green-light); outline-offset: -3px; border-radius: 18px; }
+.ho-icon { flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--green-btn); color: #fff; box-shadow: 0 6px 16px rgba(0,138,0,.45); }
+.ho-icon svg { width: 28px; height: 28px; }
+.ho-head { display: grid; gap: .1rem; flex: 1; min-width: 0; }
+.ho-tag { justify-self: start; font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #0B1F33; background: var(--green-light); padding: .12rem .5rem; border-radius: 999px; }
+.ho-title { font-family: 'Outfit', var(--font); font-weight: 700; font-size: 1.32rem; line-height: 1.15; letter-spacing: -.01em; }
+.ho-sub { font-size: .88rem; color: var(--green-light); font-weight: 600; }
+.ho-chev { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.35); transition: transform .25s ease, background .2s; }
+.hero-offer summary:hover .ho-chev { background: rgba(255,255,255,.12); }
+.hero-offer[open] .ho-chev { transform: rotate(180deg); }
+.ho-body { padding: 0 1.1rem 1.15rem; border-top: 1px solid rgba(255,255,255,.12); margin: 0 1.1rem; padding: .9rem 0 1.15rem; }
+.hero-offer[open] .ho-body { animation: hoOpen .3s ease both; }
+.ho-body p { color: #e3eaf2; font-size: .95rem; margin: 0 0 .7rem; }
+.ho-body ul { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .3rem; font-size: .93rem; }
+.ho-body li { display: flex; gap: .45rem; align-items: center; }
+.ho-body li svg { width: 18px; height: 18px; color: var(--green-light); flex: none; }
+.ho-cta { width: 100%; }
+.ho-alt { display: block; margin-top: .75rem; font-size: .88rem; color: #fff; text-align: center; }
+.ho-alt:hover { color: var(--green-light); }
+@keyframes hoIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes hoOpen { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes hoShine { 0%, 60% { transform: translateX(-100%); } 85%, 100% { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .hero-offer, .hero-offer::before, .hero-offer[open] .ho-body { animation: none; } .ho-chev { transition: none; } }
+@media (max-width: 1023px) {
+  .hero-offer { order: -1; max-width: 460px; }
+  .hero-offer summary { padding: .7rem .8rem; gap: .7rem; }
+  .ho-icon { width: 42px; height: 42px; border-radius: 12px; }
+  .ho-icon svg { width: 24px; height: 24px; }
+  .ho-title { font-size: 1.1rem; }
+  .ho-sub { font-size: .8rem; }
+  .ho-body { margin: 0 .8rem; }
+}
