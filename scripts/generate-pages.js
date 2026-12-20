@@ -33,10 +33,11 @@ const CREDENTIALS = [
   { label: 'EPA-registered disinfectants', sub: 'Used per label directions' },
   { label: 'Florida DOH biomedical waste rules', sub: 'Proper packaging and disposal' }
 ];
-function credentialsHtml(heading) {
-  return `<div class="creds">
+function credentialsHtml(heading, imagesOnly) {
+  const items = imagesOnly ? CREDENTIALS.filter(c => c.img) : CREDENTIALS;
+  return `<div class="creds${imagesOnly ? ' creds--badges' : ''}">
   ${heading ? `<h2 class="h3">${heading}</h2>` : ''}
-  <ul class="creds-list">${CREDENTIALS.map(c => c.img
+  <ul class="creds-list">${items.map(c => c.img
     ? `<li class="cred cred--img"><img src="${c.img}" alt="${esc(c.label)}" width="${c.w}" height="${c.h}" loading="lazy" decoding="async" /></li>`
     : `<li class="cred"><strong>${esc(c.label)}</strong><span>${esc(c.sub)}</span></li>`).join('')}</ul>
 </div>`;
@@ -646,7 +647,7 @@ function jobGallery(items) {
       <div class="card"><h3>Done safely</h3><p>Protective equipment, EPA-registered disinfectants, and proper packaging and disposal of contaminated materials.</p></div>
       <div class="card"><h3>Help with paperwork</h3><p>Photos, a written scope, and an itemized invoice you can share with your insurer, landlord, or estate.</p></div>
     </div>
-    ${credentialsHtml('Training and safety standards')}
+    ${credentialsHtml('Safety training', true)}
   </div>
 </section>
 
@@ -684,9 +685,7 @@ function jobGallery(items) {
 <section class="section" aria-labelledby="gallery-heading">
   <div class="container">
     <div class="section-head">
-      <p class="eyebrow">From our jobs</p>
-      <h2 id="gallery-heading">Real photos, no stock images</h2>
-      <p class="muted">We only show photos from our own work, and we never show anything graphic or identifying.</p>
+      <h2 id="gallery-heading">From Our Jobs</h2>
     </div>
     <div class="photo-grid">${homePhotos.map(p => `<figure><img src="${p.thumb}" alt="${esc(p.alt)}" width="640" height="480" loading="lazy" decoding="async" /><figcaption>${esc(p.alt)}</figcaption></figure>`).join('')}</div>
     <p class="mt-1"><a href="/gallery/">View the photo gallery</a></p>
