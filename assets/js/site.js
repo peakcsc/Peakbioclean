@@ -237,6 +237,69 @@
       io.observe(el);
     });
   }
+  /* ---------- Motion layer: parallax, wipes, progress bar, cursor effects (all off for reduced motion) ---------- */
+  if (!reduceMotion) {
+    // Photos wipe open as they scroll in (only ones below the fold, so nothing on screen is hidden).
+    if ('IntersectionObserver' in window) {
+      var wipeIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); wipeIO.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
+      document.querySelectorAll('main .split > figure, main .split > picture, main .owner-bio > figure, main .photo-grid figure').forEach(function (el) {
+        if (el.closest('.hero') || el.getBoundingClientRect().top < window.innerHeight) return;
+        if (el.classList.contains('reveal') && typeof io !== 'undefined') { io.unobserve(el); el.classList.remove('reveal'); }
+        el.classList.add('reveal-wipe'); wipeIO.observe(el);
+      });
+    }
+    // Reading progress bar + parallax, updated once per frame.
+    var bar = document.createElement('div');
+    bar.className = 'scroll-progress'; bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+    var plxEls = Array.prototype.slice.call(document.querySelectorAll('.hero-slides, .page-hero'));
+    var ticking = false;
+    var frame = function () {
+      ticking = false;
+      var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.setProperty('--sp', max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
+      plxEls.forEach(function (el) {
+        if (y > (el.offsetTop + el.offsetHeight + 200)) return;
+        el.style.setProperty('--plx', (y * (el.classList.contains('hero-slides') ? 0.3 : 0.15)).toFixed(1) + 'px');
+      });
+    };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+    window.addEventListener('resize', frame, { passive: true });
+    frame();
+
+    // Cursor effects: only for a mouse or trackpad.
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      document.addEventListener('pointermove', function (e) {
+        var card = e.target.closest && e.target.closest('.card, .side-card');
+        if (card) {
+          var r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        }
+      }, { passive: true });
+      document.querySelectorAll('main .btn-primary, .hero .btn').forEach(function (btn) {
+        btn.classList.add('magnetic');
+        btn.addEventListener('pointermove', function (e) {
+          var r = btn.getBoundingClientRect();
+          var dx = (e.clientX - (r.left + r.width / 2)) / r.width, dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+          btn.style.transform = 'translate(' + (dx * 8).toFixed(1) + 'px,' + (dy * 6).toFixed(1) + 'px)';
+        });
+        btn.addEventListener('pointerleave', function () { btn.style.transform = ''; });
+      });
+      var offer = document.querySelector('.hero-offer');
+      if (offer) {
+        offer.addEventListener('pointermove', function (e) {
+          var r = offer.getBoundingClientRect();
+          offer.style.setProperty('--rx', (((e.clientX - r.left) / r.width - 0.5) * 6).toFixed(2) + 'deg');
+          offer.style.setProperty('--ry', ((0.5 - (e.clientY - r.top) / r.height) * 6).toFixed(2) + 'deg');
+        });
+        offer.addEventListener('pointerleave', function () { offer.style.setProperty('--rx', '0deg'); offer.style.setProperty('--ry', '0deg'); });
+      }
+    }
+  }
+
   /* ---------- Homepage photo strip: continuous scroll you can swipe, drag or pause ---------- */
   var mq = document.querySelector('[data-marquee]');
   if (mq) {

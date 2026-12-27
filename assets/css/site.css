@@ -444,7 +444,7 @@ body { padding-bottom: 54px; }
 @font-face { font-family: 'Outfit'; src: url('/assets/fonts/outfit-bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 .hero-content { display: grid; gap: 1.75rem; align-items: center; }
 @media (min-width: 1024px) { .hero-content { grid-template-columns: minmax(0, 1fr) 360px; gap: 2.5rem; } }
-.hero-offer { position: relative; border-radius: 18px; color: #fff; background: linear-gradient(150deg, rgba(11,31,51,.92), rgba(6,52,22,.9)); border: 1px solid rgba(124,224,124,.55); box-shadow: 0 18px 40px rgba(0,0,0,.4), 0 0 0 4px rgba(0,168,0,.14); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); overflow: hidden; max-width: 420px; animation: hoIn .7s .3s ease both; }
+.hero-offer { position: relative; border-radius: 18px; color: #fff; background: linear-gradient(150deg, rgba(11,31,51,.92), rgba(6,52,22,.9)); border: 1px solid rgba(124,224,124,.55); box-shadow: 0 18px 40px rgba(0,0,0,.4), 0 0 0 4px rgba(0,168,0,.14); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); overflow: hidden; max-width: 420px; animation: hoIn .7s .3s ease backwards; }
 .hero-offer::before { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.14) 50%, transparent 65%); transform: translateX(-100%); animation: hoShine 4.5s 1.2s ease-in-out infinite; pointer-events: none; }
 .hero-offer summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: .9rem; padding: 1.05rem 1.1rem; }
 .hero-offer summary::-webkit-details-marker { display: none; }
@@ -507,3 +507,73 @@ body { padding-bottom: 54px; }
 .author-box p { margin: 0; font-size: .97rem; }
 .author-box .ab-label { font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .3rem; }
 @media (max-width: 520px) { .author-box { flex-direction: column; } }
+
+/* ---------- "Alive" motion layer: page transitions, parallax, section transitions, cursor effects ----------
+   Everything here is off for prefers-reduced-motion and uses only transform/opacity (no layout shift). */
+@media (prefers-reduced-motion: no-preference) {
+  /* Page transitions: browsers that support cross-document view transitions cross-fade between pages;
+     the header stays put. Others simply load the page as before. */
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-old(root) { animation: vtOut .22s ease both; }
+  ::view-transition-new(root) { animation: vtIn .42s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes vtOut { to { opacity: 0; transform: translateY(-10px); } }
+  @keyframes vtIn { from { opacity: 0; transform: translateY(14px); } }
+
+  /* Page hero entrance: eyebrow, heading, text and buttons rise in, one after another. */
+  .page-hero .container > *, .hero-main > * { animation: heroRise .7s cubic-bezier(.2,.7,.2,1) both; }
+  .page-hero .container > :nth-child(2), .hero-main > :nth-child(2) { animation-delay: .08s; }
+  .page-hero .container > :nth-child(3), .hero-main > :nth-child(3) { animation-delay: .16s; }
+  .page-hero .container > :nth-child(4), .hero-main > :nth-child(4) { animation-delay: .24s; }
+  .page-hero .container > :nth-child(n+5), .hero-main > :nth-child(n+5) { animation-delay: .32s; }
+  @keyframes heroRise { from { opacity: .01; transform: translateY(18px); } }
+}
+
+/* Parallax: homepage photos drift slower than the page; inner-page heroes get soft light that moves. */
+.hero-slides { will-change: transform; transform: translate3d(0, var(--plx, 0px), 0) scale(1.08); }
+.page-hero { position: relative; overflow: hidden; isolation: isolate; }
+.page-hero::before, .page-hero::after { content: ''; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; filter: blur(10px); }
+.page-hero::before { width: 520px; height: 520px; right: -140px; top: -220px; background: radial-gradient(circle, rgba(0,168,0,.22), transparent 65%); transform: translate3d(0, calc(var(--plx, 0px) * .9), 0); animation: glowDrift 14s ease-in-out infinite alternate; }
+.page-hero::after { width: 420px; height: 420px; left: -160px; bottom: -260px; background: radial-gradient(circle, rgba(124,224,124,.12), transparent 65%); transform: translate3d(0, calc(var(--plx, 0px) * -.6), 0); }
+@keyframes glowDrift { to { translate: -60px 40px; } }
+
+/* Section transitions: heading accent bar draws in, then title and intro follow. */
+.section-head h2 { position: relative; }
+.section-head h2::after { content: ''; display: block; width: 56px; height: 4px; border-radius: 4px; background: var(--green); margin-top: .6rem; transform-origin: left; transition: transform .7s cubic-bezier(.2,.7,.2,1) .25s; }
+.section-head.reveal:not(.is-in) h2::after { transform: scaleX(0); }
+.section-head.center h2::after, .text-center .section-head h2::after { margin-left: auto; margin-right: auto; transform-origin: center; }
+.section-head.reveal > * { transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.section-head.reveal:not(.is-in) > * { opacity: 0; transform: translateY(14px); }
+.section-head.reveal > :nth-child(2) { transition-delay: .1s; }
+.section-head.reveal > :nth-child(3) { transition-delay: .2s; }
+/* Photos wipe open instead of just fading. */
+.reveal-wipe { overflow: hidden; }
+.reveal-wipe img { clip-path: inset(0 0 0 0); transition: clip-path 1s cubic-bezier(.7,0,.2,1) var(--d, 0s), transform 1.4s cubic-bezier(.2,.7,.2,1) var(--d, 0s); }
+.reveal-wipe:not(.is-in) img { clip-path: inset(0 0 100% 0); transform: scale(1.15); }
+/* Check marks pop in. */
+.check-list li.reveal::before { transition: transform .4s cubic-bezier(.3,1.6,.5,1) calc(var(--d, 0s) + .15s); }
+.check-list li.reveal:not(.is-in)::before { transform: scale(0); }
+/* Reading progress bar along the top of the screen. */
+.scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 200; background: linear-gradient(90deg, var(--green), var(--green-light)); transform-origin: left; transform: scaleX(var(--sp, 0)); pointer-events: none; }
+
+/* Cursor interactions (mouse/trackpad only): light follows the pointer on cards; main buttons lean toward it. */
+@media (hover: hover) and (pointer: fine) {
+  .card, .side-card { position: relative; }
+  .card::after, .side-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s ease;
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(0,168,0,.10), transparent 60%); }
+  .card:hover::after, .side-card:hover::after { opacity: 1; }
+  .card-link:hover { border-color: rgba(0,138,0,.35); }
+  .btn-primary.magnetic, .btn.magnetic { transition: transform .25s cubic-bezier(.2,.7,.2,1), background-color .2s ease, box-shadow .2s ease; }
+  .btn.magnetic:hover { box-shadow: 0 10px 24px rgba(0,138,0,.28); }
+  .hero-offer { transition: transform .4s cubic-bezier(.2,.7,.2,1); transform: perspective(900px) rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slides { transform: none !important; will-change: auto; }
+  .page-hero::before, .page-hero::after { animation: none; transform: none; }
+  .section-head.reveal > *, .reveal-wipe, .reveal-wipe img, .check-list li::before { transition: none !important; opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .section-head h2::after { transform: none !important; }
+  .scroll-progress { display: none; }
+  .card::after, .side-card::after { display: none; }
+  .btn.magnetic, .hero-offer { transform: none !important; }
+}
