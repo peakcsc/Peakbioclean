@@ -304,6 +304,8 @@ p + p { margin-top: .9rem; }
 .mobile-bar .mb-call { background: var(--green-btn); }
 .mobile-bar .mb-call:hover { background: var(--green-700); color: #fff; }
 .mobile-bar .mb-estimate { background: var(--navy-800); }
+.mobile-bar a { text-align: center; line-height: 1.15; padding: 0 .3rem; }
+@media (max-width: 359px) { .mobile-bar a { font-size: .9rem; } }
 body { padding-bottom: 54px; }
 @media (min-width: 1080px) { .mobile-bar { display: none; } body { padding-bottom: 0; } }
 
