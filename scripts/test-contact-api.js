@@ -12,7 +12,7 @@ function call(method, body, type = 'application/json', ip = '1.1.1.1') {
     handler(req, res);
   });
 }
-const good = { name: 'Test Person', phone: '(305) 555-0100', location: '33301', service: 'Biohazard Cleanup', preferredContact: 'Text', email: '', note: 'Condo, 3rd floor', page: '/biohazard-cleanup/', formLocation: 'service:biohazard-cleanup', utm: { utm_source: 'google', utm_medium: 'cpc' } };
+const good = { name: 'Test Person', phone: '(305) 555-0100', service: 'Biohazard Cleanup', preferredContact: 'Text', page: '/biohazard-cleanup/', formLocation: 'service:biohazard-cleanup', utm: { utm_source: 'google', utm_medium: 'cpc' } };
 const results = [];
 const check = (name, cond, detail) => results.push(`${cond ? 'PASS' : 'FAIL'} ${name}${detail ? ' — ' + detail : ''}`);
 (async () => {
@@ -32,18 +32,22 @@ const check = (name, cond, detail) => results.push(`${cond ? 'PASS' : 'FAIL'} ${
   sent.length = 0;
   r = await call('POST', { ...good, phone: '123' }, 'application/json', '9.9.9.4');
   check('invalid phone -> 400, not sent', r.status === 400 && sent.length === 0, r.body);
-  r = await call('POST', { ...good, service: '' , name: ''}, 'application/json', '9.9.9.4');
-  check('missing name+service -> 400', r.status === 400 && /name/.test(r.body) && /service/.test(r.body));
+  r = await call('POST', { ...good, name: '' }, 'application/json', '9.9.9.4');
+  check('missing name -> 400', r.status === 400 && /name/.test(r.body));
+  sent.length = 0;
+  r = await call('POST', { name: 'Only Basics', phone: '3055550100', preferredContact: 'Call' }, 'application/json', '9.9.9.10');
+  check('name + phone + contact method alone is accepted', r.status === 200 && sent.length === 2 && /Preferred contact: Call/.test(sent[0].text), r.body);
+  sent.length = 0;
   r = await call('POST', { ...good, website: 'http://spam' }, 'application/json', '9.9.9.5');
   check('honeypot -> 200 but nothing sent', r.status === 200 && sent.length === 0);
   r = await call('POST', '{bad json', 'application/json', '9.9.9.6');
   check('malformed JSON -> 400', r.status === 400);
-  r = await call('POST', new URLSearchParams({ name: 'No JS', phone: '3055550100', location: 'Miami', service: 'Blood Cleanup' }).toString(), 'application/x-www-form-urlencoded', '9.9.9.7');
+  r = await call('POST', new URLSearchParams({ name: 'No JS', phone: '3055550100', preferredContact: 'Text' }).toString(), 'application/x-www-form-urlencoded', '9.9.9.7');
   check('urlencoded (no-JS) -> 303 /thank-you/', r.status === 303 && r.headers.location === '/thank-you/' && sent.length === 2);
   r = await call('POST', 'name=x', 'application/x-www-form-urlencoded', '9.9.9.7');
   check('urlencoded invalid -> 400 HTML page with phone', r.status === 400 && /407\) 758-0682/.test(r.body));
   sent.length = 0;
-  r = await call('POST', { ...good, name: 'Evil\r\nBcc: x@y.z <script>', location: 'Mia\nmi' }, 'application/json', '9.9.9.8');
+  r = await call('POST', { ...good, name: 'Evil\r\nBcc: x@y.z <script>', service: 'Mia\nmi' }, 'application/json', '9.9.9.8');
   check('header injection neutralized + html escaped', !/[\r\n]/.test(sent[0].subject) && !/<script>/.test(sent[0].html));
   let codes = [];
   for (let i = 0; i < 7; i++) codes.push((await call('POST', good, 'application/json', '7.7.7.7')).status);

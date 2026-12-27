@@ -3,7 +3,8 @@
 // Required Vercel env vars on THIS project (separate from the dashboard project):
 //   GMAIL_USER (info@peakbioclean.com), GMAIL_APP_PASSWORD (16-char app password)
 // Accepts JSON (the site's script) or a normal form post (browsers without JavaScript; answered
-// with a redirect to /thank-you/). Older payloads using `area` instead of `location` still work.
+// with a redirect to /thank-you/). The form asks only for name, phone, and call-or-text; the service
+// comes from the page the form is on. Older payloads with location, email, or note still work.
 const nodemailer = require('nodemailer');
 
 const TO_EMAIL = 'info@peakbioclean.com';
@@ -56,8 +57,6 @@ function validate(p) {
   const errors = [];
   if (lead.name.length < 2) errors.push('Please enter your name.');
   if (lead.phone.replace(/\D/g, '').length < 10) errors.push('Please enter a phone number with area code.');
-  if (lead.location.length < 2) errors.push('Please enter your ZIP code or city.');
-  if (!lead.service) errors.push('Please choose a service.');
   if (lead.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) errors.push('Please check the email address.');
   return { lead, errors };
 }
@@ -104,8 +103,9 @@ async function handler(req, res) {
   const received = new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }) + ' ET';
   const utmText = Object.entries(lead.utm).map(([k, v]) => `${k}=${v}`).join(', ');
   const rows = [
-    ['Name', lead.name], ['Phone', lead.phone], ['ZIP / city', lead.location], ['Service', lead.service],
-    ['Preferred contact', lead.preferredContact], ['Email', lead.email || '—'], ['Note', lead.note || '—'],
+    ['Name', lead.name], ['Phone', lead.phone], ['Preferred contact', lead.preferredContact],
+    ['Service page', lead.service || '—'],
+    ...(lead.location ? [['ZIP / city', lead.location]] : []), ...(lead.email ? [['Email', lead.email]] : []), ...(lead.note ? [['Note', lead.note]] : []),
     ['Page', lead.page || '—'], ['Form', lead.formLocation || '—'], ['Campaign', utmText || '—'], ['Received', received]
   ];
   const text = 'New website estimate request\n\n' + rows.map(([k, v]) => `${k}: ${v}`).join('\n');
@@ -116,7 +116,7 @@ async function handler(req, res) {
     await transporter.sendMail({
       from: `${FROM_NAME} <${GMAIL_USER}>`, to: TO_EMAIL,
       replyTo: lead.email || GMAIL_USER,
-      subject: oneLine(`New lead: ${lead.service} — ${lead.location}`),
+      subject: oneLine(`New lead: ${lead.name} (${lead.preferredContact === 'Text' ? 'text' : 'call'})${lead.service ? ' — ' + lead.service : ''}`),
       text, html
     });
   } catch (e) {
@@ -127,7 +127,7 @@ async function handler(req, res) {
   try {
     await transporter.sendMail({
       from: `${FROM_NAME} <${GMAIL_USER}>`, to: TO_SMS, subject: '',
-      text: oneLine(`New lead: ${lead.service} (${lead.location}). ${lead.name}, ${lead.phone}. Prefers: ${lead.preferredContact}.`).slice(0, 300)
+      text: oneLine(`New lead: ${lead.name}, ${lead.phone}. Prefers: ${lead.preferredContact}.${lead.service ? ' Page: ' + lead.service + '.' : ''}`).slice(0, 300)
     });
   } catch (smsErr) {
     console.error('contact: SMS gateway send failed:', smsErr && smsErr.code);

@@ -330,41 +330,30 @@ function footer() {
 }
 
 // ---------------- Lead form ----------------
-function serviceOptions(preset) {
-  const groups = GROUPS.map(g => `<optgroup label="${esc(g.name)}">${g.slugs.map(s =>
-    `<option value="${esc(svcName(s))}"${s === preset ? ' selected' : ''}>${esc(svcName(s))}</option>`).join('')}</optgroup>`).join('');
-  return `<option value="">Choose a service</option>${groups}<option value="Other / not sure">Other / not sure</option>`;
-}
 function leadForm({ heading, intro, preset, location, headingTag }) {
   const h = headingTag || 'h2';
   return `<div class="lead-form-wrap" data-form-wrap>
   <${h} id="estimate-heading">${esc(heading || 'Request a Confidential Estimate')}</${h}>
-  <p class="form-intro">${esc(intro || 'Tell us the basics and we’ll call you back. For urgent situations, please call ' + PHONE_DISPLAY + '.')}</p>
+  <p class="form-intro">${esc(intro || 'Just your name and number. That’s all we need, and we’ll reach out the way you prefer. If it’s urgent, call ' + PHONE_DISPLAY + ' anytime.')}</p>
   <form class="lead-form" action="/api/contact" method="post" novalidate aria-labelledby="estimate-heading" data-lead-form>
     <div class="form-row">
       <div class="field"><label for="lf-name">Your name</label><input type="text" id="lf-name" name="name" autocomplete="name" required maxlength="80" aria-describedby="lf-name-err" /><p class="field-error" id="lf-name-err"></p></div>
       <div class="field"><label for="lf-phone">Phone number</label><input type="tel" id="lf-phone" name="phone" autocomplete="tel" inputmode="tel" required maxlength="25" aria-describedby="lf-phone-err" /><p class="field-error" id="lf-phone-err"></p></div>
     </div>
-    <div class="form-row">
-      <div class="field"><label for="lf-location">ZIP code or city</label><input type="text" id="lf-location" name="location" autocomplete="postal-code" required maxlength="60" aria-describedby="lf-location-err" /><p class="field-error" id="lf-location-err"></p></div>
-      <div class="field"><label for="lf-service">Service needed</label><select id="lf-service" name="service" required aria-describedby="lf-service-err">${serviceOptions(preset)}</select><p class="field-error" id="lf-service-err"></p></div>
-    </div>
     <fieldset class="field">
-      <legend>Best way to reach you</legend>
+      <legend>How would you like us to contact you?</legend>
       <div class="radio-group">
-        <label><input type="radio" name="preferredContact" value="Call" checked /> Call</label>
-        <label><input type="radio" name="preferredContact" value="Text" /> Text</label>
-        <label><input type="radio" name="preferredContact" value="Email" /> Email</label>
+        <label><input type="radio" name="preferredContact" value="Call" checked /> Call me</label>
+        <label><input type="radio" name="preferredContact" value="Text" /> Text me</label>
       </div>
     </fieldset>
-    <div class="field"><label for="lf-email">Email <span class="opt">(optional)</span></label><input type="email" id="lf-email" name="email" autocomplete="email" maxlength="120" aria-describedby="lf-email-err" /><p class="field-error" id="lf-email-err"></p></div>
-    <div class="field"><label for="lf-note">Anything else we should know? <span class="opt">(optional)</span></label><textarea id="lf-note" name="note" maxlength="500" rows="3" aria-describedby="lf-note-help"></textarea><p class="small muted" id="lf-note-help">General details only, such as property type or timing.</p></div>
     <div class="hp-field" aria-hidden="true"><label for="lf-website">Leave this field empty</label><input type="text" id="lf-website" name="website" tabindex="-1" autocomplete="off" /></div>
     <input type="hidden" name="formLocation" value="${esc(location || 'page')}" />
+    <input type="hidden" name="service" value="${preset ? esc(svcName(preset)) : ''}" />
     <input type="hidden" name="page" value="" />
     <input type="hidden" name="utm" value="" />
-    <button type="submit" class="btn btn-primary btn-block">Send My Request</button>
-    <p class="form-privacy">For your privacy, please don’t include medical information, details about what happened, or photos. We’ll talk through specifics by phone. See our <a href="/privacy-policy/">privacy policy</a>.</p>
+    <button type="submit" class="btn btn-primary btn-block">Please Contact Me</button>
+    <p class="form-privacy">No need to explain anything here. We’ll talk it through privately when we reach you. See our <a href="/privacy-policy/">privacy policy</a>.</p>
     <div class="form-status" role="status" aria-live="polite"></div>
   </form>
 </div>`;
@@ -777,7 +766,7 @@ function jobGallery(items) {
   </div>
 </section>
 
-${estimateSection({ location: 'home', intro: 'Tell us the basics and we’ll call you back. For urgent situations, please call ' + PHONE_DISPLAY + '.' })}
+${estimateSection({ location: 'home', intro: 'Just your name and number. That’s all we need, and we’ll reach out the way you prefer. If it’s urgent, call ' + PHONE_DISPLAY + ' anytime.' })}
 `;
   const business = {
     '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': ORG_ID,
@@ -1460,7 +1449,7 @@ ${pageHero({ crumbs, h1: 'Privacy Policy', lead: 'How Peak Bio Clean handles the
 <section class="section">
   <div class="container container--narrow prose">
     <h2>Information we collect</h2>
-    <p>When you submit our estimate form, we collect the information you enter: your name, phone number, ZIP code or city, the service you need, your preferred contact method, and, if you choose to provide them, your email address and a short note. We also record which page the form was sent from and, if present, campaign details in the page address (such as “utm” tags) so we know how people find us.</p>
+    <p>When you submit our estimate form, we collect the information you enter: your name, your phone number, and whether you would like a call or a text. We also record which page the form was sent from (which tells us the service you were reading about) and, if present, campaign details in the page address (such as “utm” tags) so we know how people find us.</p>
     <p>Please don’t include medical information, details about an incident, or photos in the form. We’ll discuss specifics by phone.</p>
     <h2>How we use it</h2>
     <p>We use your information only to respond to your request, provide an estimate, and deliver the services you ask for. We do not sell your information or share it for advertising.</p>

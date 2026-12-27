@@ -82,10 +82,7 @@
     var v = function (n) { return (form.elements[n].value || '').trim(); };
     var checks = [
       ['name', v('name').length >= 2, 'Please enter your name.'],
-      ['phone', v('phone').replace(/\D/g, '').length >= 10, 'Please enter a phone number with area code.'],
-      ['location', v('location').length >= 2, 'Please enter your ZIP code or city.'],
-      ['service', v('service') !== '', 'Please choose a service, or “Other / not sure”.'],
-      ['email', v('email') === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')), 'Please check the email address, or leave it blank.']
+      ['phone', v('phone').replace(/\D/g, '').length >= 10, 'Please enter a phone number with area code.']
     ];
     checks.forEach(function (c) { setError(form, c[0], c[1] ? '' : c[2]); if (!c[1]) errors.push(c[0]); });
     return errors;
