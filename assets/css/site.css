@@ -532,3 +532,26 @@ body { padding-bottom: 54px; }
   .card::after, .side-card::after { display: none; }
   .btn.magnetic { transform: none !important; }
 }
+
+/* ---------- Homepage service chooser and city links ---------- */
+.pk-choice,.pk-areas{--pk-line:#d7e0e6;--pk-soft:#f1f7f5}
+.pk-choice{padding-block:42px}
+.pk-choice-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:1.15rem}
+.pk-choice h2{margin:0;font-size:clamp(1.5rem,2.5vw,1.95rem);letter-spacing:-.03em}
+.pk-choice-head a{font-size:1rem;text-underline-offset:4px}
+.pk-list{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--pk-line);border-radius:14px}
+.pk-list a{padding:1.35rem;position:relative;text-decoration:none;line-height:1.45;color:var(--navy-900)}
+.pk-list a+a{border-left:1px solid var(--pk-line)}
+.pk-list a::after{content:'↗';color:var(--green-btn);position:absolute;right:1.05rem;top:1.3rem}
+.pk-list b{display:block;padding-right:1rem;letter-spacing:-.02em}
+.pk-list span{display:block;font-size:.95rem;color:#485c6c;margin-top:6px}
+.pk-list a:hover,.pk-town a:hover{background:var(--pk-soft);color:var(--green-700);border-radius:10px}
+.pk-areas{padding-block:3.75rem}
+.pk-counties{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.pk-counties h3{font-size:1.32rem;margin-bottom:1rem}
+.pk-town{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--pk-line);padding:.8rem 0 .55rem;column-gap:6px}
+.pk-town b{grid-column:1/-1}
+.pk-town a{display:flex;align-items:center;min-height:44px;font-size:.93rem;font-weight:550;line-height:1.2;text-underline-offset:3px}
+@media(max-width:1060px){.pk-list{grid-template-columns:1fr 1fr}.pk-list a:nth-child(odd){border-left:none}.pk-list a:nth-child(n+3){border-top:1px solid var(--pk-line)}.pk-counties{gap:1.2rem}}
+@media(max-width:850px){.pk-counties{grid-template-columns:1fr}.pk-areas{padding-block:2.5rem}.pk-choice{padding-block:30px}}
+@media(max-width:540px){.pk-list{display:block}.pk-list a+a{border-left:0;border-top:1px solid var(--pk-line)}.pk-list a{display:block;padding:1rem}.pk-list span{margin-top:.1rem;font-size:.9rem}}

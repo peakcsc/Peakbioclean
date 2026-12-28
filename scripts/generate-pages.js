@@ -645,6 +645,16 @@ function jobGallery(items) {
   </button>
 </section>
 
+<section class="pk-choice container" aria-labelledby="pk-choice-title">
+  <div class="pk-choice-head"><h2 id="pk-choice-title">What do you need help with?</h2><a href="/help-guide/">Unsure where to start?</a></div>
+  <div class="pk-list">
+    <a href="/crime-scene-cleanup/"><b>Crime scene cleanup</b><span>After authorities release the property</span></a>
+    <a href="/biohazard-cleanup/"><b>Biohazard cleanup</b><span>For a home, workplace or vehicle</span></a>
+    <a href="/unattended-death-cleanup/"><b>Unattended death</b><span>Help arranging cleanup after a loss</span></a>
+    <a href="/blood-cleanup/"><b>Blood cleanup</b><span>After an accident or injury</span></a>
+  </div>
+</section>
+
 <section class="trust" aria-label="Certification">
   <ul class="container trust-cert">
     <li><img src="/assets/certs/iicrc-certified.webp" alt="IICRC Certified (Institute of Inspection Cleaning and Restoration Certification)" width="754" height="316" decoding="async" /></li>
@@ -758,19 +768,14 @@ function jobGallery(items) {
   </div>
 </section>
 
-<section class="section" aria-labelledby="areas-heading">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">Service areas</p>
-      <h2 id="areas-heading">Serving three South Florida counties</h2>
-    </div>
-    <div class="grid-3">
-      ${COUNTIES.map(c => `<div class="card area-card"><h3><a href="/${countySlug(c)}/">${esc(c)} County</a></h3>
-        <ul>${CITIES.filter(x => x.county === c).map(x => `<li><a class="pill" href="/biohazard-cleanup-${x.slug}/">${esc(x.name)}</a></li>`).join('')}</ul></div>`).join('')}
-    </div>
-    <p class="mt-1"><a href="/service-areas/">See every city and service we cover</a></p>
-  </div>
-</section>
+<section class="pk-areas container" aria-labelledby="areas-heading"><p class="eyebrow">Service areas</p><h2 id="areas-heading">Find cleanup help in your city</h2><div class="pk-counties">
+${COUNTIES.map(c => `<div><h3><a href="/${countySlug(c)}/">${esc(c)} County</a></h3>
+${CITIES.filter(x => x.county === c).map(x => `<div class="pk-town"><b>${esc(x.name)}</b>
+<a aria-label="Crime scene cleanup in ${esc(x.name)}" href="/crime-scene-cleanup-${x.slug}/">Crime scene <span aria-hidden="true">↗</span></a>
+<a aria-label="Biohazard cleanup in ${esc(x.name)}" href="/biohazard-cleanup-${x.slug}/">Biohazard <span aria-hidden="true">↗</span></a>
+</div>`).join('\n')}
+</div>`).join('\n')}
+</div><p class="mt-1"><a href="/service-areas/">All service areas and services</a></p></section>
 
 <section class="section section--soft" aria-labelledby="faq-heading">
   <div class="container container--narrow">
