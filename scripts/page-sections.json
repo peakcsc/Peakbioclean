@@ -1,0 +1,83 @@
+{
+ "/crime-scene-cleanup-miami/": {
+  "heading": "Who can arrange access to a Miami condo?",
+  "paragraphs": [
+   "The investigator may release the unit while the building still needs to approve contractor access. Ask which rooms have been released and who can let the team in. If a hallway or elevator is involved, tell us so the unit owner and building manager can agree on the scope.",
+   "You can start with a simple request to the front desk. “I need private contractor access to my unit. Who can reserve the service elevator and where should the crew park?” Keep the incident details for a private conversation with the team."
+  ],
+  "href": "/for/property-managers-cams/",
+  "linkText": "Information for managers and condo associations"
+ },
+ "/biohazard-cleanup-miami/": {
+  "heading": "When a shared space in a Miami building is affected",
+  "paragraphs": [
+   "A tenant may be calling about an apartment while the manager is concerned about the lobby or garage. Tell us which spaces are involved and who can approve work for each one. There’s no need to go back inside to check.",
+   "If the building has more than one entrance, give us the street name for the loading area and a private contact at the desk. Ask us to separate the areas in the estimate so each decision-maker knows which work they’re approving."
+  ],
+  "href": "/commercial-biohazard-cleanup/",
+  "linkText": "Cleanup for shared and commercial spaces"
+ },
+ "/crime-scene-cleanup-fort-lauderdale/": {
+  "heading": "What if the property is still with Fort Lauderdale police?",
+  "paragraphs": [
+   "You can call to plan ahead. Ask the investigating agency which areas it has released and whether anyone needs to be there to provide access. We confirm release before cleanup starts.",
+   "For a condo along the beach or Intracoastal, tell us about loading hours and key access. If you’d like a victim advocate, the Broward State Attorney’s directory lists the Fort Lauderdale Police Department and other local agencies."
+  ],
+  "href": "https://browardsao.com/police-agency-victim-advocates/",
+  "linkText": "Broward police victim advocate directory"
+ },
+ "/biohazard-cleanup-fort-lauderdale/": {
+  "heading": "Arranging entry when the building has a staffed desk",
+  "paragraphs": [
+   "For a Fort Lauderdale high-rise, a unit key may only be part of the plan. Ask management whether the service entrance has different hours from the main lobby and whether a vendor needs to be placed on an access list.",
+   "If you’re arranging help from outside Broward, name the person meeting the crew and the person approving the estimate. They can be different people. Tell us who may receive an update and whether to call or text."
+  ],
+  "href": "/insurance-and-cost/",
+  "linkText": "What goes into a written estimate"
+ },
+ "/crime-scene-cleanup-west-palm-beach/": {
+  "heading": "Getting help with paperwork in Palm Beach County",
+  "paragraphs": [
+   "If you’re coordinating a cleanup for family in West Palm Beach, ask the investigating agency about release and keep its case number for your records. Let us know who should receive the written estimate and the itemized invoice.",
+   "Palm Beach County Victim Services offers help with state compensation forms. An advocate can explain the application process. Ask what documents to keep and which deadlines apply to your situation."
+  ],
+  "href": "https://discover.pbc.gov/publicsafety/victimservices/Pages/Advocacy-Services.aspx",
+  "linkText": "Palm Beach County advocacy services"
+ },
+ "/biohazard-cleanup-west-palm-beach/": {
+  "heading": "When you’re away from your West Palm Beach home",
+  "paragraphs": [
+   "If a neighbor, caretaker or property manager called you about an incident, you can start from where you are. Give us the city, a callback number and what you already know. You don’t need to ask someone to go inside for photos.",
+   "For a gated community, check whether the property manager needs to add a vendor to the guest list and how long the pass lasts. Before the visit, decide who can open the property, approve an estimate and receive the final paperwork."
+  ],
+  "href": "/help-guide/",
+  "linkText": "What to do first when arranging help"
+ },
+ "/crime-scene-cleanup/": {
+  "heading": "What can I say on the first call?",
+  "paragraphs": [
+   "“I’m arranging a cleanup in South Florida. The police have released the property and I need to know what happens next.” If you’re unsure about release, just say so. We can discuss timing and who has access while you wait for confirmation.",
+   "If you’re making the call for someone else, tell us who may receive updates and who can approve the estimate. You can also ask about paperwork before deciding whether to proceed."
+  ],
+  "href": "/blog/does-insurance-cover-crime-scene-cleanup/",
+  "linkText": "Questions to ask your insurer about crime scene cleanup"
+ },
+ "/biohazard-cleanup/": {
+  "heading": "Which service should I ask for?",
+  "paragraphs": [
+   "If an accident or medical emergency has left blood in a room, you can ask about blood cleanup. If it happened in a car, mention the vehicle. If an investigator is involved, tell us whether the property has been released.",
+   "You don’t need to identify the material or send photos to ask for help. Start with the property type and your city. We’ll explain which service fits and what we need to know to estimate the work."
+  ],
+  "href": "/help-guide/",
+  "linkText": "Get help choosing the next step"
+ },
+ "/insurance-and-cost/": {
+  "heading": "Three questions to ask before approving an estimate",
+  "paragraphs": [
+   "Ask your insurer which expenses may qualify, whether they need to review a written estimate first and where to send the itemized invoice. Write down the claim number and the name of the person you spoke with.",
+   "If the incident involved a crime, the Florida Attorney General’s Bureau of Victim Compensation publishes program information and application forms. Ask the Bureau or a victim advocate about eligibility and deadlines. Keep copies of your invoices and receipts."
+  ],
+  "href": "https://vanext.myfloridalegal.com/",
+  "linkText": "Florida victim compensation programs and forms"
+ }
+}

@@ -133,11 +133,43 @@ function brandTitle(base, suffix, max) {
   return full.length <= max ? full : base;
 }
 // Trims a meta description to <=158 chars at a word boundary.
-function metaDesc(s) {
-  s = String(s).replace(/\s+/g, ' ').trim();
-  if (s.length <= 158) return s;
-  const cut = s.slice(0, 155);
-  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:—-]+$/, '') + '…';
+// Descriptions are never chopped to a fixed length (that produced endings like "Call (407)…").
+// Long or incomplete copy is reported at build time instead; see checkDescription().
+function metaDesc(s) { return String(s).replace(/\s+/g, ' ').trim(); }
+// Reviewed search descriptions, keyed by canonical path: [description as previously generated, replacement].
+// The replacement is used only while the page still generates the earlier text, so newer copy is never overwritten.
+const META_DESCRIPTIONS = require('./meta-descriptions.json');
+const decodeEntities = t => String(t).replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+// Page-specific sections (heading, two paragraphs, labeled link), keyed by canonical path.
+const PAGE_SECTIONS = require('./page-sections.json');
+function pageSectionHtml(urlPath) {
+  const x = PAGE_SECTIONS[urlPath];
+  if (!x) return '';
+  const ext = /^https?:/.test(x.href);
+  return `<h2>${esc(x.heading)}</h2>
+      ${x.paragraphs.map(t => `<p>${esc(t)}</p>`).join('\n      ')}
+      <p><a href="${esc(x.href)}"${ext ? ' rel="noopener"' : ''}>${esc(x.linkText)}</a></p>
+      `;
+}
+const DESC_REPORT = { replaced: [], alreadyCurrent: [], conflicts: [], warnings: [] };
+function resolveDescription(urlPath, generated) {
+  const entry = META_DESCRIPTIONS[urlPath];
+  const norm = t => decodeEntities(t).replace(/\s+/g, ' ').trim();
+  const g = norm(generated);
+  if (entry) {
+    const [before, after] = entry.map(norm);
+    // Earlier builds cut long text and added an ellipsis; treat that cut version as the same baseline text.
+    const wasBaseline = g === before || (before.endsWith('…') && g.startsWith(before.slice(0, -1).replace(/[\s,;:—-]+$/, '')));
+    if (g === after) { DESC_REPORT.alreadyCurrent.push(urlPath); return after; }
+    if (wasBaseline) { DESC_REPORT.replaced.push(urlPath); return after; }
+    DESC_REPORT.conflicts.push(urlPath);
+  }
+  return g;
+}
+function checkDescription(urlPath, d) {
+  if (d.length > 160) DESC_REPORT.warnings.push(`${urlPath}: description is ${d.length} characters (over 160)`);
+  if (/…$|\.\.\.$/.test(d)) DESC_REPORT.warnings.push(`${urlPath}: description ends with an ellipsis`);
+  if (/Call(\s*\(\d{3}\)?)?\s*$/.test(d)) DESC_REPORT.warnings.push(`${urlPath}: description ends mid call-to-action`);
 }
 function lower(t) { return t.toLowerCase().replace('covid-19', 'COVID-19'); }
 
@@ -412,6 +444,11 @@ ${footer()}
 
 // Writes a page, resolving its lastmod from the <main> content hash.
 function writePage(urlPath, opts, sitemap) {
+  if (opts.description != null && !/noindex/.test(opts.robots || '')) {
+    const description = resolveDescription(urlPath, opts.description);
+    checkDescription(urlPath, description);
+    opts = { ...opts, description };
+  }
   const local = LOCAL_SECTIONS[urlPath];
   if (local) {
     const at = opts.bodyHtml.indexOf(local.before);
@@ -798,7 +835,7 @@ ${pageHero({ crumbs, eyebrow: g.name, h1: `${esc(name)} in South Florida`, lead:
       ${d.intros.map(p => `<p>${esc(p)}</p>`).join('\n      ')}
       ${isEmergency ? `<div class="notice notice--warn"><strong>For your safety:</strong> please don’t try to clean blood or other bodily fluids yourself. Keep the area closed off and keep children and pets away. If anyone is hurt or in danger, call 911 first.</div>` : ''}
       ${isProperty ? `<div class="notice">Every water, mold, and property-damage job is different. We’ll confirm whether the job is a fit, what’s included, and any testing or licensing requirements for your situation before work begins.</div>` : ''}
-      ${det.situations ? `<h2>When to call us</h2><ul class="check-list">${det.situations.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
+      ${pageSectionHtml(urlPath)}${det.situations ? `<h2>When to call us</h2><ul class="check-list">${det.situations.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
       <h2>What’s included</h2>
       <ul class="check-list">${(det.incl || d.incl).map(i => `<li>${esc(i)}</li>`).join('')}</ul>
       <h2>What’s not included</h2>
@@ -1033,10 +1070,10 @@ ${pageHero({ crumbs, eyebrow: `${city.name} · ${city.county} County`, h1: `${es
   <div class="container with-sidebar">
     <div class="prose">
       <p>${esc(d.intros[0])}</p>
-      <p>${esc(city.note)} We work around building rules and schedules and keep every job confidential.</p>
+      ${PAGE_SECTIONS[urlPath] ? '' : `<p>${esc(city.note)} We work around building rules and schedules and keep every job confidential.</p>`}
       ${g && g.key === 'emergency' ? `<div class="notice notice--warn"><strong>For your safety:</strong> please don’t try to clean blood or other bodily fluids yourself. If anyone is hurt or in danger, call 911 first.</div>` : ''}
       ${g && g.key === 'property' && !SC.CONFIRMED_PROPERTY.includes(slug) ? `<div class="notice">Every water, mold, and property-damage job is different. We’ll confirm scope and any testing or licensing requirements for your situation before work begins.</div>` : ''}
-      ${det.situations ? `<h2>When ${esc(city.name)} residents call us</h2><ul class="check-list">${det.situations.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
+      ${pageSectionHtml(urlPath)}${det.situations ? `<h2>When ${esc(city.name)} residents call us</h2><ul class="check-list">${det.situations.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
       <h2>What’s included</h2>
       <ul class="check-list">${d.incl.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
       <h2>How it works</h2>
@@ -1234,7 +1271,7 @@ ${pageHero({ crumbs, eyebrow: 'Insurance & cost', h1: 'Cleanup Costs and Insuran
         <li><strong>Out of pocket.</strong> Many hoarding, odor, and specialty cleaning jobs are paid directly.</li>
       </ul>
       <p>Only your insurer can tell you what your policy covers. Call them or your agent as early as you can and ask for a claim number.</p>
-      <h2>What affects the price</h2>
+      ${pageSectionHtml('/insurance-and-cost/')}<h2>What affects the price</h2>
       <ul>${COST_FACTORS.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
       <h2>What you’ll get from us</h2>
       <ul class="check-list">
@@ -1497,4 +1534,12 @@ ${sitemapUrls.map(u => `  <url>
 const ordered = {};
 Object.keys(newManifest).sort().forEach(k => { ordered[k] = newManifest[k]; });
 fs.writeFileSync(MANIFEST_PATH, JSON.stringify(ordered, null, 1) + '\n');
+{
+  const seen = new Set([...DESC_REPORT.replaced, ...DESC_REPORT.alreadyCurrent, ...DESC_REPORT.conflicts]);
+  const missing = Object.keys(META_DESCRIPTIONS).filter(k => !seen.has(k));
+  console.log(`Descriptions: ${DESC_REPORT.replaced.length} replaced, ${DESC_REPORT.alreadyCurrent.length} already current, ${DESC_REPORT.conflicts.length} conflicts kept as-is, ${missing.length} mapped paths not built`);
+  DESC_REPORT.conflicts.forEach(k => console.log('  conflict (newer copy kept): ' + k));
+  missing.forEach(k => console.log('  not built: ' + k));
+  DESC_REPORT.warnings.forEach(w => console.log('  check: ' + w));
+}
 console.log(`Pages written: ${Object.keys(newManifest).length}; sitemap URLs: ${sitemapUrls.length}; vehicle interior live: ${VEHICLE_INTERIOR_LIVE}`);
