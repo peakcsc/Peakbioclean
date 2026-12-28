@@ -362,14 +362,14 @@ function footer() {
 }
 
 // ---------------- Lead form ----------------
-function leadForm({ heading, intro, preset, location, headingTag, idPrefix }) {
+function leadForm({ heading, intro, preset, location, headingTag, idPrefix, formLabel }) {
   const h = headingTag || 'h2';
   const P = idPrefix || 'lf';
   const headId = P === 'lf' ? 'estimate-heading' : P + '-heading';
   return `<div class="lead-form-wrap" data-form-wrap>
   <${h} id="${headId}">${esc(heading || 'Get an Assessment')}</${h}>
   <p class="form-intro">${esc(intro || 'Just your name and number. That’s all we need, and we’ll reach out the way you prefer. If it’s urgent, call ' + PHONE_DISPLAY + ' anytime.')}</p>
-  <form class="lead-form" action="/api/contact" method="post" novalidate aria-labelledby="${headId}" data-lead-form>
+  <form class="lead-form" action="/api/contact" method="post" novalidate ${formLabel ? `aria-label="${esc(formLabel)}"` : `aria-labelledby="${headId}"`} data-lead-form>
     <div class="form-row">
       <div class="field"><label for="${P}-name">Your name</label><input type="text" id="${P}-name" name="name" autocomplete="name" required maxlength="80" aria-describedby="${P}-name-err" /><p class="field-error" id="${P}-name-err"></p></div>
       <div class="field"><label for="${P}-phone">Phone number</label><input type="tel" id="${P}-phone" name="phone" autocomplete="tel" inputmode="tel" required maxlength="25" aria-describedby="${P}-phone-err" /><p class="field-error" id="${P}-phone-err"></p></div>
@@ -641,7 +641,7 @@ function jobGallery(items) {
     </ul>
    </div>
    <div class="hero-form" id="hero-form">
-    ${leadForm({ heading: 'Get an Assessment', headingTag: 'h2', idPrefix: 'hf', location: 'home_hero', intro: 'Just your name and number. We’ll reach out the way you prefer.' })}
+    ${leadForm({ heading: 'Get an Assessment', headingTag: 'h2', idPrefix: 'hf', formLabel: 'Quick assessment request', location: 'home_hero', intro: 'Just your name and number. We’ll reach out the way you prefer.' })}
    </div>
   </div>
   <button type="button" class="hero-toggle" data-hero-toggle aria-pressed="false" aria-label="Pause slideshow" hidden>
