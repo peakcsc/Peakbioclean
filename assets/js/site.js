@@ -1,14 +1,15 @@
 /* Peak Bio Clean site script: navigation, estimate form, analytics events, gallery.
-   Analytics: events are pushed to window.dataLayer (and sent with gtag() if it exists).
+   Analytics: each event is sent once: with gtag() when a Google tag is installed, otherwise
+   pushed to window.dataLayer (for Tag Manager). Never both, so a page with both can't double count.
    No form contents or other personal information are ever included in events. */
 (function () {
   'use strict';
 
   function track(name, params) {
     params = params || {};
+    if (typeof window.gtag === 'function') { window.gtag('event', name, params); return; }
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push(Object.assign({ event: name }, params));
-    if (typeof window.gtag === 'function') window.gtag('event', name, params);
   }
 
   /* ---------- Navigation ---------- */
