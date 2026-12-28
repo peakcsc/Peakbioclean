@@ -362,15 +362,17 @@ function footer() {
 }
 
 // ---------------- Lead form ----------------
-function leadForm({ heading, intro, preset, location, headingTag }) {
+function leadForm({ heading, intro, preset, location, headingTag, idPrefix }) {
   const h = headingTag || 'h2';
+  const P = idPrefix || 'lf';
+  const headId = P === 'lf' ? 'estimate-heading' : P + '-heading';
   return `<div class="lead-form-wrap" data-form-wrap>
-  <${h} id="estimate-heading">${esc(heading || 'Get an Assessment')}</${h}>
+  <${h} id="${headId}">${esc(heading || 'Get an Assessment')}</${h}>
   <p class="form-intro">${esc(intro || 'Just your name and number. That’s all we need, and we’ll reach out the way you prefer. If it’s urgent, call ' + PHONE_DISPLAY + ' anytime.')}</p>
-  <form class="lead-form" action="/api/contact" method="post" novalidate aria-labelledby="estimate-heading" data-lead-form>
+  <form class="lead-form" action="/api/contact" method="post" novalidate aria-labelledby="${headId}" data-lead-form>
     <div class="form-row">
-      <div class="field"><label for="lf-name">Your name</label><input type="text" id="lf-name" name="name" autocomplete="name" required maxlength="80" aria-describedby="lf-name-err" /><p class="field-error" id="lf-name-err"></p></div>
-      <div class="field"><label for="lf-phone">Phone number</label><input type="tel" id="lf-phone" name="phone" autocomplete="tel" inputmode="tel" required maxlength="25" aria-describedby="lf-phone-err" /><p class="field-error" id="lf-phone-err"></p></div>
+      <div class="field"><label for="${P}-name">Your name</label><input type="text" id="${P}-name" name="name" autocomplete="name" required maxlength="80" aria-describedby="${P}-name-err" /><p class="field-error" id="${P}-name-err"></p></div>
+      <div class="field"><label for="${P}-phone">Phone number</label><input type="tel" id="${P}-phone" name="phone" autocomplete="tel" inputmode="tel" required maxlength="25" aria-describedby="${P}-phone-err" /><p class="field-error" id="${P}-phone-err"></p></div>
     </div>
     <fieldset class="field">
       <legend>How would you like us to contact you?</legend>
@@ -379,7 +381,7 @@ function leadForm({ heading, intro, preset, location, headingTag }) {
         <label><input type="radio" name="preferredContact" value="Text" /> Text me</label>
       </div>
     </fieldset>
-    <div class="hp-field" aria-hidden="true"><label for="lf-website">Leave this field empty</label><input type="text" id="lf-website" name="website" tabindex="-1" autocomplete="off" /></div>
+    <div class="hp-field" aria-hidden="true"><label for="${P}-website">Leave this field empty</label><input type="text" id="${P}-website" name="website" tabindex="-1" autocomplete="off" /></div>
     <input type="hidden" name="formLocation" value="${esc(location || 'page')}" />
     <input type="hidden" name="service" value="${preset ? esc(svcName(preset)) : ''}" />
     <input type="hidden" name="page" value="" />
@@ -630,13 +632,16 @@ function jobGallery(items) {
     <p class="lead">${SUPPORT_LINE}</p>
     <div class="btn-row">
       ${callBtn('hero', 'btn-primary', 'Call Now')}
-      <a href="#estimate" class="btn btn-light">Get an Assessment</a>
+      <a href="#hero-form" class="btn btn-light">Get an Assessment</a>
     </div>
     <ul class="hero-points">
       <li>${ICON.check}<span>Written estimate before any work begins</span></li>
       <li>${ICON.check}<span>Unmarked vehicles and complete confidentiality</span></li>
       <li>${ICON.check}<span>Owner-operated by ${OWNER}</span></li>
     </ul>
+   </div>
+   <div class="hero-form" id="hero-form">
+    ${leadForm({ heading: 'Get an Assessment', headingTag: 'h2', idPrefix: 'hf', location: 'home_hero', intro: 'Just your name and number. We’ll reach out the way you prefer.' })}
    </div>
   </div>
   <button type="button" class="hero-toggle" data-hero-toggle aria-pressed="false" aria-label="Pause slideshow" hidden>
@@ -802,7 +807,7 @@ ${estimateSection({ location: 'home', heading: 'Get an Assessment', intro: 'Just
   writePage('/', {
     title: 'Crime Scene & Biohazard Cleanup in South Florida | Peak Bio Clean',
     description: 'Call Peak Bio Clean 24/7 at (407) 758-0682 for discreet crime scene and biohazard cleanup in Broward, Miami-Dade and Palm Beach counties.',
-    canonical: DOMAIN + '/', bodyHtml, jsonLd: [business, website, faqJsonLd(homeFaq)], estimateHref: '#estimate', outDir: '/'
+    canonical: DOMAIN + '/', bodyHtml, jsonLd: [business, website, faqJsonLd(homeFaq)], estimateHref: '#hero-form', outDir: '/'
   }, { seedDate: null });
 }
 

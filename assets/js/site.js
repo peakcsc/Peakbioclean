@@ -73,7 +73,7 @@
   /* ---------- Estimate form ---------- */
   function setError(form, field, msg) {
     var input = form.elements[field];
-    var err = form.querySelector('#lf-' + field + '-err');
+    var err = input && input.getAttribute('aria-describedby') ? document.getElementById(input.getAttribute('aria-describedby').split(' ')[0]) : null;
     if (!input || !err) return;
     err.textContent = msg || '';
     if (msg) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
