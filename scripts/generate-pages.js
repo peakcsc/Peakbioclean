@@ -565,48 +565,47 @@ function jobGallery(items) {
   // Homepage photo strip: mixes the three galleries so the loop never shows two similar shots in a row.
   const gH = GALLERIES['hoarding-cleanup'], gE = GALLERIES['biohazard-waste-disposal'], gC = GALLERIES['fire-damage-cleanup'];
   const homePhotos = [gE[4], gH[16], gE[0], gC[1], gH[0], gE[3], gC[0], gH[11], gE[1], gH[6], gC[2], gH[13], gE[2], gH[2]].filter(Boolean);
-  const KIT = '/assets/photos/hero/equipment';
-  const arrow = '<span aria-hidden="true">↗</span>';
-  const areasHtml = COUNTIES.map(c => `<div><h3><a href="/${countySlug(c)}/">${esc(c)} County</a></h3>
-${CITIES.filter(x => x.county === c).map(x => `<div class="pk-town"><b>${esc(x.name)}</b>
-<a aria-label="Crime scene cleanup in ${esc(x.name)}" href="/crime-scene-cleanup-${x.slug}/">Crime scene ${arrow}</a>
-<a aria-label="Biohazard cleanup in ${esc(x.name)}" href="/biohazard-cleanup-${x.slug}/">Biohazard ${arrow}</a>
-</div>`).join('\n')}
-</div>`).join('\n');
+  const HERO_SLIDES = [
+    { name: 'equipment', alt: 'Respirators, PPE, sprayers and a HEPA vacuum staged before a Peak Bio Clean biohazard job' },
+    { name: 'van', alt: 'Biohazard waste containers loaded in the back of the Peak Bio Clean service van' },
+    { name: 'equipment-outdoor', alt: 'Biohazard bags, sprayers, a protective suit and gloves laid out outdoors before a Peak Bio Clean job' },
+    { name: 'hoarding', alt: 'A cluttered living room before a Peak Bio Clean hoarding clean-out' }
+  ];
+  const heroSlide = (sl, i) => {
+    const b = `/assets/photos/hero/${sl.name}`;
+    const first = i === 0;
+    const a = (k) => first ? k : `data-${k}`;
+    return `<picture class="hero-slide${first ? ' is-active' : ''}"${first ? '' : ' aria-hidden="true"'}>
+      <source media="(max-width: 767px)" ${a('srcset')}="${b}-m640.webp 640w, ${b}-m1080.webp 1080w" sizes="100vw" type="image/webp" />
+      <img ${a('src')}="${b}-d1280.webp" ${a('srcset')}="${b}-d1280.webp 1280w, ${b}-d1920.webp 1920w" sizes="100vw" alt="${sl.alt}" width="1920" height="1080"${first ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async" />
+    </picture>`;
+  };
   const bodyHtml = `
-<section class="pk-intro" aria-labelledby="pk-title">
-  <div class="container pk-split">
-    <div class="pk-copy">
-      <p class="pk-label">Broward <span>•</span> Miami-Dade <span>•</span> Palm Beach</p>
-      <h1 id="pk-title">Crime Scene &amp; Biohazard Cleanup <span>in South Florida</span></h1>
-      <p class="pk-lede">You don’t have to explain everything. Start with your city and whether you need help today. We’ll talk through the next step with you.</p>
-      <div class="pk-actions">
-        ${callBtn('hero', 'btn-primary', 'Call Now')}
-        <a href="#estimate" class="btn btn-light">Get an Assessment</a>
-      </div>
-      <p class="pk-proof">Unmarked vehicles <span>•</span> Written estimates up front</p>
+<section class="hero hero--slides on-dark" aria-label="Peak Bio Clean">
+  <div class="hero-slides" data-hero-slides>
+    ${HERO_SLIDES.map((sl, i) => heroSlide(sl, i)).join('\n    ')}
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="container hero-content">
+   <div class="hero-main">
+    <p class="eyebrow">South Florida · Phone answered 24/7</p>
+    <h1>Biohazard Cleanup &amp; Specialty Cleaning in South Florida</h1>
+    <p class="lead">${SUPPORT_LINE}</p>
+    <div class="btn-row">
+      ${callBtn('hero', 'btn-primary', 'Call Now')}
+      <a href="#estimate" class="btn btn-light">Get an Assessment</a>
     </div>
-    <aside class="pk-person" aria-label="Your cleanup team">
-      <picture class="pk-kit-wrap">
-        <source media="(min-width: 851px)" srcset="${KIT}-d1280.webp 1280w, ${KIT}-d1920.webp 1920w" sizes="(min-width: 1280px) 520px, 42vw" type="image/webp" />
-        <img class="pk-kit" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="1280" height="720" alt="Peak Bio Clean’s equipment staged before a job" fetchpriority="high" decoding="async" />
-      </picture>
-      <a href="/about/" class="pk-caption">
-        <img src="${OWNER_PHOTO.src}" alt="" width="${OWNER_PHOTO.w}" height="${OWNER_PHOTO.h}" decoding="async" />
-        <span><b>${OWNER}</b><small>Owner and operator</small></span>
-        <span class="pk-meet">Meet Parker ${arrow}</span>
-      </a>
-    </aside>
+    <ul class="hero-points">
+      <li>${ICON.check}<span>Written estimate before any work begins</span></li>
+      <li>${ICON.check}<span>Unmarked vehicles and complete confidentiality</span></li>
+      <li>${ICON.check}<span>Owner-operated by ${OWNER}</span></li>
+    </ul>
+   </div>
   </div>
-</section>
-<section class="pk-choice container" aria-labelledby="pk-choice-title">
-  <div class="pk-choice-head"><h2 id="pk-choice-title">What do you need help with?</h2><a href="/help-guide/">Unsure where to start?</a></div>
-  <div class="pk-list">
-    <a href="/crime-scene-cleanup/"><b>Crime scene cleanup</b><span>After authorities release the property</span></a>
-    <a href="/biohazard-cleanup/"><b>Biohazard cleanup</b><span>For a home, workplace or vehicle</span></a>
-    <a href="/unattended-death-cleanup/"><b>Unattended death</b><span>Help arranging cleanup after a loss</span></a>
-    <a href="/blood-cleanup/"><b>Blood cleanup</b><span>After an accident or injury</span></a>
-  </div>
+  <button type="button" class="hero-toggle" data-hero-toggle aria-pressed="false" aria-label="Pause slideshow" hidden>
+    <svg class="i-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+    <svg class="i-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7 5v14l12-7z"/></svg>
+  </button>
 </section>
 
 <section class="trust" aria-label="Certification">
@@ -614,6 +613,31 @@ ${CITIES.filter(x => x.county === c).map(x => `<div class="pk-town"><b>${esc(x.n
     <li><img src="/assets/certs/iicrc-certified.webp" alt="IICRC Certified (Institute of Inspection Cleaning and Restoration Certification)" width="754" height="316" decoding="async" /></li>
     ${CREDENTIALS.filter(c => c.img).map(c => `<li><img src="${c.img}" alt="${esc(c.label)}" width="${c.w}" height="${c.h}" decoding="async" /></li>`).join('')}
   </ul>
+</section>
+
+<section class="section" aria-labelledby="services-heading">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">What we do</p>
+      <h2 id="services-heading">Cleanup services</h2>
+      <p class="lead">From urgent biohazard situations to specialty cleaning and water, mold, and fire restoration, we handle the work most people never expect to face.</p>
+    </div>
+    <div class="svc-group">
+      <div class="svc-group-head"><div><span class="tag tag--red">Urgent · 24/7</span><h3 class="h2-sm">${esc(em.name)}</h3></div><p>${esc(em.blurb)}</p></div>
+      <div class="grid-3">${svcCards(em)}</div>
+      <p class="mt-1"><a href="/services/#emergency">All emergency cleanup services</a></p>
+    </div>
+    <div class="svc-group">
+      <div class="svc-group-head"><div><span class="tag">Scheduled</span><h3 class="h2-sm">${esc(sp.name)}</h3></div><p>${esc(sp.blurb)}</p></div>
+      <div class="grid-3">${svcCards(sp)}</div>
+      <p class="mt-1"><a href="/services/#specialty">All specialty cleaning services</a></p>
+    </div>
+    <div class="svc-group">
+      <div class="svc-group-head"><div><span class="tag">Restoration</span><h3 class="h2-sm">${esc(pr.name)}</h3></div><p>${esc(pr.blurb)}</p></div>
+      <div class="grid-3">${svcCards(pr)}</div>
+      <p class="mt-1"><a href="/services/#property">All restoration services</a></p>
+    </div>
+  </div>
 </section>
 
 <section class="section section--soft" aria-labelledby="why-heading">
@@ -697,28 +721,17 @@ ${CITIES.filter(x => x.county === c).map(x => `<div class="pk-town"><b>${esc(x.n
   </div>
 </section>
 
-<section class="pk-areas container" aria-labelledby="areas-heading"><p class="eyebrow">Service areas</p><h2 id="areas-heading">Find cleanup help in your city</h2><div class="pk-counties">
-${areasHtml}
-</div><p class="mt-1"><a href="/service-areas/">All service areas and services</a></p></section>
-
-<section class="section" id="specialty" aria-labelledby="services-heading">
+<section class="section" aria-labelledby="areas-heading">
   <div class="container">
     <div class="section-head">
-      <p class="eyebrow">Scheduled services</p>
-      <h2 id="services-heading">Specialty cleaning and restoration</h2>
-      <p class="lead">Looking for a scheduled visit? Explore vehicle interiors, hoarding cleanup and property restoration.</p>
+      <p class="eyebrow">Service areas</p>
+      <h2 id="areas-heading">Serving three South Florida counties</h2>
     </div>
-    <div class="svc-group">
-      <div class="svc-group-head"><div><span class="tag">Scheduled</span><h3 class="h2-sm">${esc(sp.name)}</h3></div><p>${esc(sp.blurb)}</p></div>
-      <div class="grid-3">${svcCards(sp)}</div>
-      <p class="mt-1"><a href="/services/#specialty">All specialty cleaning services</a></p>
+    <div class="grid-3">
+      ${COUNTIES.map(c => `<div class="card area-card"><h3><a href="/${countySlug(c)}/">${esc(c)} County</a></h3>
+        <ul>${CITIES.filter(x => x.county === c).map(x => `<li><a class="pill" href="/biohazard-cleanup-${x.slug}/">${esc(x.name)}</a></li>`).join('')}</ul></div>`).join('')}
     </div>
-    <div class="svc-group">
-      <div class="svc-group-head"><div><span class="tag">Restoration</span><h3 class="h2-sm">${esc(pr.name)}</h3></div><p>${esc(pr.blurb)}</p></div>
-      <div class="grid-3">${svcCards(pr)}</div>
-      <p class="mt-1"><a href="/services/#property">All restoration services</a></p>
-    </div>
-    <p class="mt-1"><a href="/services/">All services, including trauma and suicide cleanup</a></p>
+    <p class="mt-1"><a href="/service-areas/">See every city and service we cover</a></p>
   </div>
 </section>
 

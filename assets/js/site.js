@@ -288,15 +288,6 @@
         });
         btn.addEventListener('pointerleave', function () { btn.style.transform = ''; });
       });
-      var offer = document.querySelector('.hero-offer');
-      if (offer) {
-        offer.addEventListener('pointermove', function (e) {
-          var r = offer.getBoundingClientRect();
-          offer.style.setProperty('--rx', (((e.clientX - r.left) / r.width - 0.5) * 6).toFixed(2) + 'deg');
-          offer.style.setProperty('--ry', ((0.5 - (e.clientY - r.top) / r.height) * 6).toFixed(2) + 'deg');
-        });
-        offer.addEventListener('pointerleave', function () { offer.style.setProperty('--rx', '0deg'); offer.style.setProperty('--ry', '0deg'); });
-      }
     }
   }
 
@@ -372,18 +363,5 @@
       new IntersectionObserver(function (en) { mqVisible = en[0].isIntersecting; }).observe(mq);
     } else { mqVisible = true; }
     requestAnimationFrame(mqFrame);
-  }
-  /* ---------- Hero offer: always open on desktop, tap to open on phones ---------- */
-  var heroOffer = document.querySelector('[data-hero-offer]');
-  if (heroOffer && window.matchMedia) {
-    var hoDesk = window.matchMedia('(min-width: 1024px)');
-    var hoSum = heroOffer.querySelector('summary');
-    var hoSync = function () {
-      if (hoDesk.matches) { heroOffer.open = true; hoSum.tabIndex = -1; }
-      else { hoSum.removeAttribute('tabindex'); }
-    };
-    hoSum.addEventListener('click', function (e) { if (hoDesk.matches) e.preventDefault(); });
-    if (hoDesk.addEventListener) hoDesk.addEventListener('change', hoSync); else if (hoDesk.addListener) hoDesk.addListener(hoSync);
-    hoSync();
   }
 })();
