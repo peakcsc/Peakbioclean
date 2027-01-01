@@ -185,6 +185,8 @@ function fileHash(rel) {
 }
 const CSS_V = fileHash('assets/css/site.css');
 const JS_V = fileHash('assets/js/site.js');
+const REFRESH_CSS_V = fileHash('assets/visual-refresh/refresh.css');
+const REFRESH_JS_V = fileHash('assets/visual-refresh/refresh.js');
 
 // ---------------- lastmod manifest ----------------
 const MANIFEST_PATH = path.join(__dirname, 'lastmod.json');
@@ -395,7 +397,7 @@ function leadForm({ heading, intro, preset, location, headingTag, idPrefix, form
 
 // ---------------- Page shell ----------------
 const sitemapUrls = [];
-function pageShell({ title, description, canonical, bodyHtml, jsonLd, breadcrumb, robots, ogImage, estimateHref }) {
+function pageShell({ title, description, canonical, bodyHtml, jsonLd, breadcrumb, robots, ogImage, estimateHref, visualRefresh }) {
   ogImage = ogImage || DOMAIN + '/og-image.png';
   const ld = [...(jsonLd || []), breadcrumb ? breadcrumbJsonLd(breadcrumb) : null].filter(Boolean)
     .map(j => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n');
@@ -426,7 +428,7 @@ function pageShell({ title, description, canonical, bodyHtml, jsonLd, breadcrumb
 <meta name="twitter:description" content="${esc(description)}" />
 <meta name="twitter:image" content="${ogImage}" />
 <link rel="stylesheet" href="/assets/css/site.css?v=${CSS_V}" />
-${ld}
+${ld}${visualRefresh ? `\n<link rel="stylesheet" href="/assets/visual-refresh/refresh.css?v=${REFRESH_CSS_V}">` : ''}
 </head>
 <body>
 ${header()}
@@ -438,7 +440,7 @@ ${footer()}
   <a href="tel:${PHONE_TEL}" class="mb-call" data-call="mobile_bar">${ICON.phone}Call 24/7</a>
   <a href="${est}" class="mb-estimate">Get an Assessment</a>
 </div>
-<script src="/assets/js/site.js?v=${JS_V}" defer></script>
+<script src="/assets/js/site.js?v=${JS_V}" defer></script>${visualRefresh ? `\n<script defer src="/assets/visual-refresh/refresh.js?v=${REFRESH_JS_V}"></script>` : ''}
 </body>
 </html>
 `;
@@ -640,14 +642,17 @@ function jobGallery(items) {
       <li>${ICON.check}<span>Owner-operated by ${OWNER}</span></li>
     </ul>
    </div>
-   <div class="hero-form" id="hero-form">
-    ${leadForm({ heading: 'Get an Assessment', headingTag: 'h2', idPrefix: 'hf', formLabel: 'Quick assessment request', location: 'home_hero', intro: 'Just your name and number. We’ll reach out the way you prefer.' })}
-   </div>
   </div>
   <button type="button" class="hero-toggle" data-hero-toggle aria-pressed="false" aria-label="Pause slideshow" hidden>
     <svg class="i-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
     <svg class="i-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7 5v14l12-7z"/></svg>
   </button>
+</section>
+
+<section class="hero-form-band" aria-label="Quick assessment request">
+  <div class="container hero-form" id="hero-form">
+    ${leadForm({ heading: 'Get an Assessment', headingTag: 'h2', idPrefix: 'hf', formLabel: 'Quick assessment request', location: 'home_hero', intro: 'Just your name and number. We’ll reach out the way you prefer.' })}
+  </div>
 </section>
 
 <section class="pk-choice container" aria-labelledby="pk-choice-title">
@@ -807,7 +812,7 @@ ${estimateSection({ location: 'home', heading: 'Get an Assessment', intro: 'Just
   writePage('/', {
     title: 'Crime Scene & Biohazard Cleanup in South Florida | Peak Bio Clean',
     description: 'Call Peak Bio Clean 24/7 at (407) 758-0682 for discreet crime scene and biohazard cleanup in Broward, Miami-Dade and Palm Beach counties.',
-    canonical: DOMAIN + '/', bodyHtml, jsonLd: [business, website, faqJsonLd(homeFaq)], estimateHref: '#hero-form', outDir: '/'
+    canonical: DOMAIN + '/', bodyHtml, jsonLd: [business, website, faqJsonLd(homeFaq)], estimateHref: '#hero-form', visualRefresh: true, outDir: '/'
   }, { seedDate: null });
 }
 
